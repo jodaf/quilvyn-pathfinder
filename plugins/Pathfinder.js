@@ -2984,7 +2984,7 @@ Pathfinder.FEATURES = {
   // The Concordance
   'Balanced Offensive':
     'Section=combat ' +
-    'Note="R30\' Ranged touch inflicts 1d6+%{level//2} HP of a choice of nonlethal (plus -2 attacks for 1 rd), acid, fire, cold, or electricity %{level>4?1+level//5+\' times\':\'once\'} per day"',
+    'Note="R30\' Ranged touch attack inflicts 1d6+%{level//2} HP of a choice of nonlethal (plus -2 attacks for 1 rd), acid, fire, cold, or electricity %{level>4?1+level//5+\' times\':\'once\'} per day"',
   'Beastspeaker':
     'Section=skill ' +
     'Note="+1 Wild Empathy, and suffers no penalty when using Wild Empathy with elemental magical beasts"',
