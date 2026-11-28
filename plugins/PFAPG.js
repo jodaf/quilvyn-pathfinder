@@ -1017,13 +1017,13 @@ PFAPG.FEATURES = {
     'Note="+4 mounted charge attack/Suffers no Armor Class penalty from making a mounted charge"',
   'Challenge':
     'Section=combat ' +
-    'Note="Can target a chosen foe, inflicting +%{levels.Cavalier} HP with melee attacks while suffering -2 Armor Class against other foes, until the chosen foe is unconscious or dead or combat ends, %{levels.Cavalier>3?(levels.Cavalier+2)//3+\' times\':\'once\'} per day"',
+    'Note="Can target a chosen foe %{levels.Cavalier>3?(levels.Cavalier+2)//3+\' times\':\'once\'} per day, inflicting +%{levels.Cavalier} HP with melee attacks while suffering -2 Armor Class against other foes, until the chosen foe is unconscious or dead or combat ends"',
   'Demanding Challenge':
     'Section=combat ' +
     'Note="Challenged targets within threat range suffer -2 Armor Class vs. attacks by others"',
   'Expert Trainer':
     'Section=skill ' +
-    'Note="+%{levels.Cavalier//2} Handle Animal with any mount/Can teach any mount in 1/7 the normal time with a +5 DC/Can train multiple mounts simultaneously with a +2 DC per additional mount"',
+    'Note="+%{levels.Cavalier//2} Handle Animal with any mount/Can use Handle Animal with a +5 DC to teach any mount in 1/7 the normal time/Can use Handle Animal with a +2 DC per additional mount to train multiple mounts simultaneously"',
   'Greater Banner':
     'Section=combat ' +
     'Note="R60\' Allies gain +2 saves vs. charm and compulsion when banner is visible, and waving it gives allies an additional save vs. a spell or effect"',
@@ -1039,11 +1039,11 @@ PFAPG.FEATURES = {
       '"+1 Teamwork feat"',
   'Mighty Charge':
     'Section=combat ' +
-    'Note="Doubles critical threat range during a mounted charge/Can make a free Bull Rush, Disarm, Sunder, or Trip attempt without provoking an AOO after a successful mounted charge"',
+    'Note="Wielded weapons have a doubled critical threat range during a mounted charge/Can make a free Bull Rush, Disarm, Sunder, or Trip attempt without provoking an AOO after a successful mounted charge"',
   'Mount':'Section=companion,companion,skill ' +
     'Note=' +
       '"Has the Animal Companion feature with mount/Mount has the Light Armor Proficiency feature but not Share Spells",' +
-      '"Death of mount requires 1 week before acquiring another, and the Link, Evasion, Devotion, and Improved Evasion do not apply to the new mount until the next level of Cavalier",' +
+      '"Death of mount requires 1 week before acquiring another, and Link, Evasion, Devotion, and Improved Evasion do not apply to the new mount until the next level of Cavalier",' +
       '"Suffers no Ride armor penalty with mount"',
   'Order':'Section=feature Note="1 selection"',
   'Tactician':
@@ -1056,20 +1056,19 @@ PFAPG.FEATURES = {
     'Note="Mounted charge inflicts x2 damage, or x3 with a lance/Critical hits from a mounted charge inflict stunned (save Will DC %{baseAttack+10} inflicts staggered) for 1d4 rd"',
   // Order of the Cockatrice
   'Braggart':
-    'Section=combat,feature ' +
+    'Section=combat,combat ' +
     'Note=' +
-      '"+2 attacks vs. demoralized targets",' +
-      '"Has the Dazzling Display feature; may use it when unarmed"',
+      '"Has the Dazzling Display feature",' +
+      '"+2 attacks vs. demoralized targets/Can use Dazzling Display when unarmed"',
   'Moment Of Triumph':
     'Section=combat ' +
     'Note="Can automatically confirm critical hits and gain +%{charismaModifier} on ability checks, attacks, damage, saves, skill checks, and Armor Class for 1 rd once per day"',
   'Order Of The Cockatrice':
-    'Section=combat,feature,skill,skill ' +
+    'Section=combat,feature,skill ' +
     'Note=' +
-      '"Inflicts +%{levels.Cavalier//4+1} HP to a Challenge targets when no others threaten it",' +
+      '"Inflicts +%{levels.Cavalier//4+1} HP to a Challenge target when no others threaten it/Has a +%{charismaModifier} DC vs. attempts to demoralize via Intimidate",' +
       '"Must put own interests above others\'",' +
-      '"Appraise and Perform are class skills",' +
-      '"Foes suffer +%{charismaModifier} DC to demoralize self using Intimidate"',
+      '"Appraise and Perform are class skills"',
   'Steal Glory':
     'Section=combat ' +
     'Note="Can make an AOO against a threatened target when an ally scores a critical hit on it"',
@@ -1089,14 +1088,14 @@ PFAPG.FEATURES = {
       '"+%{levels.Cavalier//2>?1} Survival to provide shelter or gather food and water for allies"',
   'Strategy':
     'Section=combat ' +
-    'Note="R30\' Can give each ally +2 Armor Class for 1 rd, +2 attacks for 1 rd, or an immediate move action once per combat"',
+    'Note="R30\' Can give each ally +2 Armor Class for 1 rd, +2 attacks for 1 rd, or an immediate move action, once per combat"',
   // Order of the Lion
   'For The King':
     'Section=combat ' +
     'Note="R30\' Can use a swift action to give allies +%{charismaModifier} attacks and damage for 1 rd once per combat"',
   "Lion's Call":
     'Section=combat ' +
-    'Note="R60\' Can use a standard action to make a speech that gives allies +%{charismaModifier} saves vs. fear, +1 attacks for %{levels.Cavalier} rd, and an immediate save vs. an existing frightened or panicked condition"',
+    'Note="R60\' Can use a standard action to make a speech that gives allies +%{charismaModifier} saves vs. fear for %{levels.Cavalier} rd, +1 attacks for %{levels.Cavalier} rd, and an immediate save vs. an existing frightened or panicked condition"',
   'Order Of The Lion':
     'Section=combat,feature,skill,skill ' +
     'Note=' +
@@ -1106,7 +1105,7 @@ PFAPG.FEATURES = {
       '"%{$\'skills.Knowledge (Nobility)\'?\'+\'+(levels.Cavalier//2>?1)+\' Knowledge (Nobility) regarding sovereign\':\'Can use Knowledge (Nobility) untrained\'}"',
   'Shield Of The Liege':
     'Section=combat ' +
-    'Note="Adjacent allies gain a +2 shield bonus to Armor Class/Can redirect an attack on an adjacent ally by a foe within reach to self"',
+    'Note="Adjacent allies gain a +2 shield bonus to Armor Class/Can redirect to self an attack on an adjacent ally by a foe within reach"',
   // Order of the Shield
   'Order Of The Shield':
     'Section=combat,feature,skill,skill ' +
@@ -1117,7 +1116,7 @@ PFAPG.FEATURES = {
       '"+%{levels.Cavalier//2>?1} Heal when used on others"',
   'Protect The Meek':
     'Section=combat ' +
-    'Note="Can use an immedate action to move and attack, suffering staggered for 1 rd afterward"',
+    'Note="Can use an immediate action to move and attack, suffering staggered for 1 rd afterward"',
   'Resolute':
     'Section=combat ' +
     'Note="Can convert %{(levels.Cavalier+2)//4} HP of damage suffered per attack to nonlethal when wearing heavy armor"',
@@ -1144,7 +1143,7 @@ PFAPG.FEATURES = {
       '"%{$\'skills.Knowledge (Religion)\'?\'+\'+(levels.Cavalier//2>?1)+\' Knowledge (Religion) regarding own faith\':\'Can use Knowledge (Religion) untrained\'}"',
   'Retribution':
     'Section=combat ' +
-    'Note="Can make a +2 AOO against an adjacent foe who strikes self or an ally of the same faith once per rd; foe critical hits also allow treating the foe as a Challenge target"',
+    'Note="Can make a +2 AOO against an adjacent foe who strikes self or an ally of the same faith once per rd; a critical hit by that foe also allows treating it as a Challenge target"',
   // Order of the Sword
   'By My Honor':
      'Section=save ' +
@@ -1155,7 +1154,7 @@ PFAPG.FEATURES = {
   'Mounted Mastery':
     'Section=combat,feature,skill ' +
     'Note=' +
-      '"+4 Armor Class vs. attacks set against a mounted charge/Inflicts +%{((animalCompanionStats.Str||10)-10)//2} HP with mounted charges",' +
+      '"+4 Armor Class vs. attacks set against a mounted charge/Mounted charge inflicts +%{((animalCompanionStats.Str||10)-10)//2} HP",' +
       '"+1 Order Of The Sword feat",' +
       '"Suffers no Ride armor penalty"',
   'Order Of The Sword':
@@ -2062,7 +2061,7 @@ PFAPG.FEATURES = {
     'Note="Gives the touched target a vision of a possible event within the next year (save Will DC %{hexDC} negates)"',
   'Waxen Image Hex':
     'Section=combat ' +
-    'Note="R30\' Can use a full-round action to create a wax image of a target that can be used %{intelligenceModifier>1?intelligencModifier+\' times\':\'once\'} to force the target to move, attack itself, lie down, or drop an object, or to inflict sickened and staggered on the target for 1 rd (save Will DC %{hexDC} negates; additional saves upon each use end), once per target per day"',
+    'Note="R30\' Can use a full-round action to create a wax image of a target that can be used %{intelligenceModifier>1?intelligenceModifier+\' times\':\'once\'} to force the target to move, attack itself, lie down, or drop an object, or to inflict sickened and staggered on the target for 1 rd (save Will DC %{hexDC} negates; additional saves upon each use end), once per target per day"',
   'Weather Control Hex':
     'Section=magic ' +
     'Note="Can perform a 1 hr ritual to use <i>Control Weather</i> effects once per day" ' +
