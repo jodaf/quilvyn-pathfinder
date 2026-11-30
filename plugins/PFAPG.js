@@ -870,142 +870,137 @@ PFAPG.FEATURES = {
       '"+%V Survival"',
 
   // Alchemist
-  'Acid Bomb':
-    'Section=combat ' +
-    'Note="May create bombs that inflict acid damage instead of fire; a direct hit inflicts an additional 1d6 HP acid the next round"',
   'Alchemy':
     'Section=magic,skill,skill ' +
     'Note=' +
-      '"May infuse extracts that duplicate spell effects on self for 1 dy",' +
+      '"Can use a 1 min process detailed in a formula book to infuse an extract that lasts for 1 day and duplicates spell effects on self when consumed",' +
       '"+%V Craft (Alchemy)",' +
-      '"May use Craft (Alchemy) to identify potions"',
-  'Awakened Intellect':'Section=ability Note="+2 Intelligence"',
+      '"Can use Craft (Alchemy) to identify potions"',
   'Bomb':
     'Section=combat ' +
-    'Note="May create bombs that inflict %{bombDamageDice}+%{intelligenceModifier} HP fire on hit and %{effectiveAlchemistLevel+1)//2+intelligenceModifier} HP fire splash (DC %{10+levels.Alchemist//2+intelligenceModifier} Reflex half) %V/dy"',
-  // 'Brew Potion' in SRD35.js
-  'Combine Extracts':
-    'Section=magic ' +
-    'Note="May spend +2 formula slot to combine two formulas into one extract"',
-  'Concentrate Poison':
-    'Section=feature ' +
-    'Note="1 min process combines two poison doses; result yields +50% frequency and +2 save DC when used within 1 hr"',
-  'Concussive Bomb':
-    'Section=combat ' +
-    'Note="May create bombs that inflict %{(effectiveAlchemistLevel+1)//2}d4 HP sonic instead of fire; a direct hit deafens for 1 min (DC %{10+levels.Alchemist//2+intelligenceModifier} Fortitude negates)"',
-  'Delayed Bomb':
-    'Section=combat ' +
-    'Note="May configure bombs to explode after up to %{levels.Alchemist} rd (<i>Dispel Magic</i> or DC %{10+levels.Alchemist+intelligenceModifier} Disable Device negates)"',
-  'Dilution':
-    'Section=magic Note="May split potion or elixir into two doses 1/dy"',
+    'Note="Can create bombs that inflict %{bombDamageDice}+%{intelligenceModifier} HP fire on a hit, plus %{effectiveAlchemistLevel+1)//2+intelligenceModifier} HP fire splash (save Reflex DC %{10+levels.Alchemist//2+intelligenceModifier} half), %V times per day"',
+  'Brew Potion':Pathfinder.FEATURES['Brew Potion'],
   'Discovery':'Section=feature Note="%V selections"',
-  'Dispelling Bomb':
-    'Section=magic ' +
-    'Note="May create bombs that inflict <i>Dispel Magic</i> effects on hit instead of damage"',
-  'Elixir Of Life':
-    'Section=magic ' +
-    'Note="1 hr process create elixirs that act as <i>True Resurrection</i> or as a readied self <i>Resurrection</i> for %{intelligenceModifier} dy 1/dy"',
-  'Enhance Potion':
-    'Section=magic ' +
-    'Note="May cause imbibed potion to function at caster level %{levels.Alchemist} %{intelligenceModifier}/dy"',
-  'Eternal Potion':
-     'Section=magic ' +
-     'Note="May make effects of 1 imbibed extended potion permanent"',
-  'Eternal Youth':
-    'Section=ability Note="Suffers no ability score penalties from age"',
-  'Explosive Bomb':
-    'Section=combat ' +
-    'Note="Direct hit from bomb inflicts additional 1d6 HP fire/rd until extinguished; splash extends 10\'"',
-  'Extend Potion':
-     'Section=magic ' +
-     'Note="May double duration of imbibed potion %{intelligenceModifier}/dy"',
-  'Fast Bombs':
-    'Section=combat ' +
-    'Note="May use a full-attack action to throw multiple bombs per rd"',
-  'Fast Healing':'Section=combat Note="Regains %V hit points/rd"',
-  'Feral Mutagen':
-    'Section=magic ' +
-    'Note="Mutagen gives 2 claw attacks for 1d%V HP each, 1 bite attack for 1d%1 HP damage, and +2 Intimidate"',
-  'Force Bomb':
-    'Section=combat ' +
-    'Note="May create bombs that inflict %{(effectiveAlchemistLevel+1)//2}d4 HP force instead of fire; a direct hit knocks prone (DC %{10+levels.Alchemist//2+intelligenceModifier} Reflex negates)"',
-  'Frost Bomb':
-    'Section=combat ' +
-    'Note="May create bombs that inflict cold damage instead of fire; a direct hit staggers (DC %{10+levels.Alchemist//2+intelligenceModifier} Fortitude negates)"',
   'Grand Discovery':
     'Section=feature Note="1 selection/+2 Discovery selections"',
-  'Grand Mutagen':
-    'Section=magic ' +
-    'Note="Mutagen gives +6 Armor Class and +8/+6/+4 to choices of Strength, Dexterity, and Constitution and -2 to Intelligence, Wisdom, and Charisma for %{effectiveAlchemistLevel*10} min"',
-  'Greater Mutagen':
-    'Section=magic ' +
-    'Note="Mutagen gives +4 Armor Class and +6/-2 and +4/-2 to Strength/Intelligence, Dexterity/Wisdom, or Constitution/Charisma for %{effectiveAlchemistLevel*10} min"',
-  'Inferno Bomb':
-    'Section=combat ' +
-    'Note="May create bombs that obscure vision and inflict 6d6 HP fire in dbl splash radius (DC %{10+levels.Alchemist//2+intelligenceModifier} Reflex half) for %{levels.Alchemist} rd"',
-  'Infuse Mutagen':
-     'Section=magic ' +
-     'Note="May retain multiple mutagens; suffers -2 Intelligence per additional mutagen"',
-  'Infusion':
-    'Section=magic ' +
-    'Note="Created extracts persist when not held and may be used by others"',
   'Instant Alchemy':
     'Section=combat,magic ' +
     'Note=' +
-      '"May apply poison to a weapon as an immediate action",' +
-      '"May create alchemical items as a full-round action"',
-  'Madness Bomb':
-    'Section=combat ' +
-    'Note="May create bombs that inflict 1d4 points of Wisdom damage, reducing fire damage by 2d6 HP"',
+      '"Has increased Swift Alchemy effects",' +
+      '"Has increased Swift Alchemy effects"',
   'Mutagen':
     'Section=magic ' +
-    'Note="1 hr process creates potions that give self +2 Armor Class and +4/-2 to Strength/Intelligence, Dexterity/Wisdom, or Constitution/Charisma for %V min"',
-  'Persistent Mutagen':
-    'Section=magic Note="Mutagen effects last %{effectiveAlchemistLevel} hr"',
-  "Philosopher's Stone":
-    'Section=magic ' +
-    'Note="1 dy process creates stones that turn base metals into silver and gold and can be used for <i>True Resurrection</i> effects"',
-  'Poison Bomb':
-    'Section=combat ' +
-    'Note="May create bombs that kill creatures up to 6 HD (DC %{10+levels.Alchemist//2+intelligenceModifier} Fortitude 1d4 Constitution damage for 4-6 HD) and inflict 1d4 Constitution damage on higher HD creatures (DC %{10+levels.Alchemist//2+intelligenceModifier} Fortitude half) in dbl splash radius for %{levels.Alchemist} rd"',
-  'Poison Resistance':'Section=save Note="%V to poison"',
-  'Poison Touch':
-    'Section=combat ' +
-    'Note="Touch inflicts 1d3 Constitution damage/rd for 6 rd (DC %{10+levels.Alchemist//2+intelligenceModifier} Constitution negates)"',
-  // 'Poison Use' in Pathfinder
-  'Precise Bombs':
-    'Section=combat ' +
-    'Note="May specify %{intelligenceModifier} squares in bomb splash radius that are unaffected"',
-  'Shock Bomb':
-    'Section=combat ' +
-    'Note="May create bombs that inflict electricity damage instead of fire; a direct hit dazzles for 1d4 rd"',
-  'Smoke Bomb':
-    'Section=combat ' +
-    'Note="May create bombs that obscure vision in dbl splash radius for %{levels.Alchemist} rd"',
-  'Sticky Bomb':
-    'Section=combat ' +
-    'Note="A direct hit by a bomb inflicts splash damage the following rd"',
-  'Sticky Poison':
-    'Section=combat ' +
-    'Note="Poison applied to a weapon remains effective for %{intelligenceModifier} strikes"',
-  'Stink Bomb':
-    'Section=combat ' +
-    'Note="May create bombs that nauseate for 1d4+1 rd (DC %{10+levels.Alchemist//2+intelligenceModifier} Fortitude negates) in dbl splash radius for 1 rd"',
+    'Note="Can use a 1 hr process to create a dose of liquid that gives self a +%{combatNotes.grandMutagen?6:combatNotes.greaterMutagen?4:2} natural armor bonus to Armor Class and a choice of: +%{combatNotes.greaterMutagen?6:4} Strength and -2 Intelligence; +%{combatNotes.greaterMutagen?6:4} Dexterity and -2 Wisdom; +%{combatNotes.greaterMutagen?6:4} Constitution and -2 Charisma, %{combatNotes.grandMutagen?\'or +8, +6, and +4 to \'+(magicNotes.trueMutagen?\'\':\'choices of \')+\'Strength, Dexterity, and Constitution and -2 to Intelligence, Wisdom, and Charisma, \':\'\'}for %{effectiveAlchemistLevel*10*(magicNotes.extendedMutagen?2:1)} %{magicNotes.persistentMutagen?\'hr\':\'min\'}"',
+  'Persistent Mutagen':'Section=magic Note="Has increased Mutagen effects"',
+  'Poison Resistance':'Section=save Note="Has %V to poison"',
+  'Poison Use':Pathfinder.FEATURES['Poison Use'],
   'Swift Alchemy':
     'Section=combat,magic ' +
     'Note=' +
-      '"May apply poison to a weapon as a move action",' +
-      '"May create alchemical items in half normal time"',
-  'Swift Poisoning':
-    'Section=combat Note="May apply poison to a weapon as a swift action"',
+      '"Can use a %{combatNotes.instantAlchemy?\'an immediate\':combatNotes.swiftPoisoning?\'a swift\':\'a move\'} action to apply poison to a weapon",' +
+      '"Can create alchemical items %{magicNotes.instantAlchemy?\'as a full-rd action\':\'in half the normal time\'}"',
+  'Swift Poisoning':'Section=combat Note="Has increased Swift Alchemy effects"',
   'Throw Anything (Alchemist)':
-    'Section=combat,feature ' +
+    'Section=combat,combat ' +
     'Note=' +
-      '"Splash weapons inflict +%{intelligenceModifier} HP damage",' +
-      '"Has Throw Anything feature"',
-  'True Mutagen':
+      '"Has the Throw Anything feature",' +
+      '"Splash weapons inflict +%{intelligenceModifier} HP damage"',
+  // Discoveries
+  'Acid Bomb':
+    'Section=combat ' +
+    'Note="Can create bombs that inflict acid damage instead of fire; a direct hit inflicts an additional 1d6 HP acid in the next rd"',
+  'Combine Extracts':
     'Section=magic ' +
-    'Note="Mutagen gives +8 Armor Class, +8 to Strength, Dexterity, and Constitution, and -2 Intelligence, Wisdom, and Charisma for %{effectiveAlchemistLevel*10} min"',
+    'Note="Can use a formula slot 2 levels higher than normal to combine two formulas into one extract"',
+  'Concentrate Poison':
+    'Section=feature ' +
+    'Note="Can use a 1 min process to combine two poison doses; the result must be used within 1 hr and yields +50% frequency and a +2 save DC"',
+  'Concussive Bomb':
+    'Section=combat ' +
+    'Note="Can create bombs that inflict %{(effectiveAlchemistLevel+1)//2}d4 HP sonic instead of fire; a direct hit also inflicts deafened for 1 min (save Fortitude DC %{10+levels.Alchemist//2+intelligenceModifier} negates)"',
+  'Delayed Bomb':
+    'Section=combat ' +
+    'Note="Can configure bombs to explode after up to %{levels.Alchemist} rd; can have only 1 delayed bomb active at a time, and <i>Dispel Magic</i> or a successful DC %{10+levels.Alchemist+intelligenceModifier} Disable Device disables it"',
+  'Dilution':
+    'Section=magic ' +
+    'Note="Can split a potion or elixir into 2 doses once per day; the process costs 1/4 of the potion\'s market value"',
+  'Dispelling Bomb':
+    'Section=magic ' +
+    'Note="Can create bombs that inflict <i>Dispel Magic</i> effects on a hit instead of fire damage"',
+  'Elixir Of Life':
+    'Section=magic ' +
+    'Note="Can use a 1 hr process and spend 25K GP to an create elixir that acts as <i>True Resurrection</i>, or as a readied self <i>Resurrection</i> for %{intelligenceModifier} days, once per day"',
+  'Enhance Potion':
+    'Section=magic ' +
+    'Note="Can cause an imbibed potion to function at caster level %{levels.Alchemist} %{intelligenceModifier!=1?intelligenceModifier+\' times\':\'once\'} per day"',
+  'Eternal Potion':
+     'Section=magic ' +
+     'Note="Can make the effects of an imbibed extended potion permanent; can have only 1 permanent potion active at a time"',
+  'Explosive Bomb':
+    'Section=combat ' +
+    'Note="Direct hit with a bomb inflicts an additional 1d6 HP fire per rd until extinguished, and bomb splash extends to 10\'"',
+  'Extend Potion':
+     'Section=magic ' +
+     'Note="Can double the duration of an imbibed potion %{intelligenceModifier!=1?intelligenceModifier+\' times\:\'once\'} per day"',
+  'Fast Bombs':
+    'Section=combat ' +
+    'Note="Can use a full-attack action to throw multiple bombs per rd"',
+  'Feral Mutagen':
+    'Section=magic ' +
+    'Note="Imbibing a mutagen gives 2 claw attacks that inflict 1d%{(size==\'Small\'?4:6)+(combatNotes.furiousMutagen?2:0)} HP each, 1 bite attack that inflicts 1d%{(size==\'Small\'?6:8)+(combatNotes.furiousMutagen?2:0)} HP, and +2 Intimidate"',
+  'Force Bomb':
+    'Section=combat ' +
+    'Note="Can create bombs that inflict %{(effectiveAlchemistLevel+1)//2}d4 HP force instead of fire; a direct hit knocks prone (save Reflex DC %{10+levels.Alchemist//2+intelligenceModifier} negates)"',
+  'Frost Bomb':
+    'Section=combat ' +
+    'Note="Can create bombs that inflict cold damage instead of fire; a direct hit inflicts staggered (save Fortitude DC %{10+levels.Alchemist//2+intelligenceModifier} negates)"',
+  'Grand Mutagen':'Section=magic Note="Has increased Mutagen effects"',
+  'Greater Mutagen':'Section=magic Note="Has increased Mutagen effects"',
+  'Inferno Bomb':
+    'Section=combat ' +
+    'Note="Can create bombs that obscure vision and inflict 6d6 HP fire in a double splash radius (save Reflex DC %{10+levels.Alchemist//2+intelligenceModifier} half) for %{levels.Alchemist} rd"',
+  'Infuse Mutagen':
+     'Section=magic ' +
+     'Note="Can retain multiple mutagens; preparation of each additional mutagen costs 1,000 GP and inflicts -2 points of Intelligence damage"',
+  'Infusion':
+    'Section=magic ' +
+    'Note="Created extracts persist when not held and can be used by others"',
+  'Madness Bomb':
+    'Section=combat ' +
+    'Note="Can create bombs that inflict 2d6 HP less damage than normal but also inflict 1d4 points of Wisdom damage; repeated hits with Madness Bombs in a 24 hr period cumulatively reduce the Wisdom damage by 1 for each bomb after the first"',
+  'Poison Bomb':
+    'Section=combat ' +
+    'Note="Can create bombs that kill creatures up to 6 HD (save Fortitude DC %{10+levels.Alchemist//2+intelligenceModifier} for those with 4-6 HD inflicts 1d4 Constitution damage) and inflict 1d4 Constitution damage on those with more HD (save Fortitude DC %{10+levels.Alchemist//2+intelligenceModifier} half) in a double splash radius for %{levels.Alchemist} rd"',
+  'Precise Bombs':
+    'Section=combat ' +
+    'Note="Can specify %{intelligenceModifier} squares in a bomb splash radius that are unaffected by it"',
+  'Shock Bomb':
+    'Section=combat ' +
+    'Note="Can create bombs that inflict electricity damage instead of fire; a direct hit inflicts dazzled for 1d4 rd"',
+  'Smoke Bomb':
+    'Section=combat ' +
+    'Note="Can create bombs that obscure vision in double splash radius for %{levels.Alchemist} rd"',
+  'Sticky Bomb':
+    'Section=combat ' +
+    'Note="Direct hits by bombs inflict splash damage 1 rd later"',
+  'Sticky Poison':
+    'Section=combat ' +
+    'Note="Poison applied to a weapon remains effective for %{intelligenceModifier} strike%{intelligenceModifier!=1?\'s\':\'\'}"',
+  'Stink Bomb':
+    'Section=combat ' +
+    'Note="Can create bombs that nauseate for 1d4+1 rd (save Fortitude DC %{10+levels.Alchemist//2+intelligenceModifier} negates) in a double splash radius for 1 rd"',
+  // Grand Discoveries
+  'Awakened Intellect':'Section=ability Note="+2 Intelligence"',
+  'Eternal Youth':
+    'Section=ability Note="Suffers no ability score penalties from age"',
+  'Fast Healing':'Section=combat Note="Regains 5 hit points per rd"',
+  "Philosopher's Stone":
+    'Section=magic ' +
+    'Note="Can use a 1 day process to create a stone that turns base metals into silver and gold and can be used for <i>True Resurrection</i> effects"',
+  'Poison Touch':
+    'Section=combat ' +
+    'Note="Touch inflicts 1d3 Constitution damage per rd for 6 rd (save Fortitude DC %{10+levels.Alchemist//2+intelligenceModifier} negates)"',
+  'True Mutagen':'Section=magic Note="Has increased Mutagen effects"',
 
   // Cavalier
   'Banner':
@@ -1967,7 +1962,7 @@ PFAPG.FEATURES = {
   // Hexes
   'Blight Hex':
     'Section=magic ' +
-    'Note="Can use touch to kill vegetation in a %{levels.Witch * 10}\' radius over the course of a week or use a melee touch attack to impose a curse on an animal or plant creature (save Will DC %{hexDC} negates) that inflicts 1 point of Constitution damage each day; can have only one Blight curse active at a time"',
+    'Note="Can use touch to kill vegetation in a %{levels.Witch * 10}\' radius over the course of a week or use a melee touch attack to impose a curse on an animal or plant creature (save Will DC %{hexDC} negates) that inflicts 1 point of Constitution damage each day; can have only 1 Blight curse active at a time"',
   'Cackle Hex':
     'Section=combat ' +
     'Note="R30\' Can use a move action to extend self Agony, Charm, Evil Eye, Fortune, and Misfortune hex effects for 1 rd"',
@@ -2029,7 +2024,7 @@ PFAPG.FEATURES = {
     'SpellLevel=levels.Witch',
   'Ward Hex':
     'Section=combat ' +
-    'Note="Gives the target +%{levels.Witch>=16?4:levels.Witch>=8?3:2} Armor Class and saves until it fails a save or a foe hits it; can have only one Ward hex active at a time"',
+    'Note="Gives the target +%{levels.Witch>=16?4:levels.Witch>=8?3:2} Armor Class and saves until it fails a save or a foe hits it; can have only 1 Ward hex active at a time"',
   // Major Hexes
   'Agony Hex':
     'Section=combat ' +
@@ -9322,7 +9317,6 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
       classLevel, '=', null,
       'intelligenceModifier', '+', null
     );
-    rules.defineRule('combatNotes.fastHealing', classLevel, '+=', '5');
     rules.defineRule('effectiveAlchemistLevel', classLevel, '=', null);
     rules.defineRule('featureNotes.discovery',
       classLevel, '=', 'Math.floor(source / 2) + (source==20 ? 1 : 0)'
@@ -9330,18 +9324,8 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     rules.defineRule('features.Throw Anything',
       'featureNotes.throwAnything(Alchemist)', '=', '1'
     );
-    rules.defineRule('magicNotes.feralMutagen',
-      '', '=', '6',
-      'features.Small', '+', '-2'
-    );
-    rules.defineRule('magicNotes.feralMutagen.1',
-      '', '=', '8',
-      'features.Small', '+', '-2'
-    );
-    rules.defineRule
-      ('magicNotes.mutagen', 'effectiveAlchemistLevel', '=', 'source * 10');
     rules.defineRule('saveNotes.poisonResistance',
-      classLevel, '=', 'source<10 ? "Resistance " + (source>=8 ? 6 : source>=6 ? 4 : 2) : "Immune"'
+      classLevel, '=', 'source<10 ? "resistance " + (source>=8 ? 6 : source>=6 ? 4 : 2) : "immunity"'
     );
     rules.defineRule('selectableFeatureCount.Alchemist (Discovery)',
       'featureNotes.discovery', '=', null
@@ -11966,12 +11950,6 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     rules.defineRule('magicNotes.casterLevelBonus',
       classLevel, '+=', 'source - 1 - Math.floor(source / 4)'
     );
-    rules.defineRule
-      ('magicNotes.feralMutagen', 'combatNotes.furiousMutagen', '+', '2');
-    rules.defineRule
-      ('magicNotes.feralMutagen.1', 'combatNotes.furiousMutagen', '+', '2');
-    rules.defineRule
-      ('magicNotes.mutagen', 'magicNotes.extendedMutagen', '*', '2');
     rules.defineRule('selectableFeatureCount.Master Chymist (Advanced Mutagen)',
       'featureNotes.advancedMutagen', '=', null
     );
