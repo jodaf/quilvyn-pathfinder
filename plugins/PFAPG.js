@@ -890,7 +890,7 @@ PFAPG.FEATURES = {
       '"Has increased Swift Alchemy effects"',
   'Mutagen':
     'Section=magic ' +
-    'Note="Can use a 1 hr process to create a dose of liquid that gives self a +%{combatNotes.grandMutagen?6:combatNotes.greaterMutagen?4:2} natural armor bonus to Armor Class and a choice of: +%{combatNotes.greaterMutagen?6:4} Strength and -2 Intelligence; +%{combatNotes.greaterMutagen?6:4} Dexterity and -2 Wisdom; +%{combatNotes.greaterMutagen?6:4} Constitution and -2 Charisma, %{combatNotes.grandMutagen?\'or +8, +6, and +4 to \'+(magicNotes.trueMutagen?\'\':\'choices of \')+\'Strength, Dexterity, and Constitution and -2 to Intelligence, Wisdom, and Charisma, \':\'\'}for %{effectiveAlchemistLevel*10*(magicNotes.extendedMutagen?2:1)} %{magicNotes.persistentMutagen?\'hr\':\'min\'}"',
+    'Note="Can use a 1 hr process to create a dose of liquid that gives self a +%{magicNotes.trueMutagen?8:magicNotes.grandMutagen?6:magicNotes.greaterMutagen?4:2} natural armor bonus to Armor Class and a choice of: +4 Strength and -2 Intelligence; +4 Dexterity and -2 Wisdom; +4 Constitution and -2 Charisma%{magicNotes.greaterMutagen?\'; +6 to one physical ability score, +4 to a second, and -2 to each associated mental ability score\':\'\'}%{magicNotes.grandMutagen?(magicNotes.trueMutagen?\'; +8 to each physical ability score\':\'; +8, +6, and +4 distributed among physical ability acores\')+\' and -2 to each mental ability score\':\'\'}, for %{effectiveAlchemistLevel*(magicNotes.persistentMutagen?1:10)*(magicNotes.extendedMutagen?2:1)+(magicNotes.persistentMutagen?\' hr\':\' min\')}"',
   'Persistent Mutagen':'Section=magic Note="Has increased Mutagen effects"',
   'Poison Resistance':'Section=save Note="Has %V to poison"',
   'Poison Use':Pathfinder.FEATURES['Poison Use'],
@@ -929,7 +929,7 @@ PFAPG.FEATURES = {
     'Note="Can create bombs that inflict <i>Dispel Magic</i> effects on a hit instead of fire damage"',
   'Elixir Of Life':
     'Section=magic ' +
-    'Note="Can use a 1 hr process and spend 25K GP to an create elixir that acts as <i>True Resurrection</i>, or as a readied self <i>Resurrection</i> for %{intelligenceModifier} days, once per day"',
+    'Note="Can use a 1 hr process and spend 25K GP to create an elixir that acts as <i>True Resurrection</i>, or as a readied self <i>Resurrection</i> for %{intelligenceModifier} days, once per day"',
   'Enhance Potion':
     'Section=magic ' +
     'Note="Can cause an imbibed potion to function at caster level %{levels.Alchemist} %{intelligenceModifier!=1?intelligenceModifier+\' times\':\'once\'} per day"',
@@ -941,7 +941,7 @@ PFAPG.FEATURES = {
     'Note="Direct hit with a bomb inflicts an additional 1d6 HP fire per rd until extinguished, and bomb splash extends to 10\'"',
   'Extend Potion':
      'Section=magic ' +
-     'Note="Can double the duration of an imbibed potion %{intelligenceModifier!=1?intelligenceModifier+\' times\:\'once\'} per day"',
+     'Note="Can double the duration of an imbibed potion %{intelligenceModifier!=1?intelligenceModifier+\' times\':\'once\'} per day"',
   'Fast Bombs':
     'Section=combat ' +
     'Note="Can use a full-attack action to throw multiple bombs per rd"',
@@ -970,7 +970,7 @@ PFAPG.FEATURES = {
     'Note="Can create bombs that inflict 2d6 HP less damage than normal but also inflict 1d4 points of Wisdom damage; repeated hits with Madness Bombs in a 24 hr period cumulatively reduce the Wisdom damage by 1 for each bomb after the first"',
   'Poison Bomb':
     'Section=combat ' +
-    'Note="Can create bombs that kill creatures up to 6 HD (save Fortitude DC %{10+levels.Alchemist//2+intelligenceModifier} for those with 4-6 HD inflicts 1d4 Constitution damage) and inflict 1d4 Constitution damage on those with more HD (save Fortitude DC %{10+levels.Alchemist//2+intelligenceModifier} half) in a double splash radius for %{levels.Alchemist} rd"',
+    'Note="Can create bombs that kill creatures with up to 6 HD (save Fortitude DC %{10+levels.Alchemist//2+intelligenceModifier} for those with 4-6 HD inflicts 1d4 Constitution damage) and inflict 1d4 Constitution damage on those with more HD (save Fortitude DC %{10+levels.Alchemist//2+intelligenceModifier} half) in a double splash radius for %{levels.Alchemist} rd"',
   'Precise Bombs':
     'Section=combat ' +
     'Note="Can specify %{intelligenceModifier} squares in a bomb splash radius that are unaffected by it"',
@@ -979,7 +979,7 @@ PFAPG.FEATURES = {
     'Note="Can create bombs that inflict electricity damage instead of fire; a direct hit inflicts dazzled for 1d4 rd"',
   'Smoke Bomb':
     'Section=combat ' +
-    'Note="Can create bombs that obscure vision in double splash radius for %{levels.Alchemist} rd"',
+    'Note="Can create bombs that obscure vision in a double splash radius for %{levels.Alchemist} rd"',
   'Sticky Bomb':
     'Section=combat ' +
     'Note="Direct hits by bombs inflict splash damage 1 rd later"',
@@ -999,7 +999,7 @@ PFAPG.FEATURES = {
     'Note="Can use a 1 day process to create a stone that turns base metals into silver and gold and can be used for <i>True Resurrection</i> effects"',
   'Poison Touch':
     'Section=combat ' +
-    'Note="Touch inflicts 1d3 Constitution damage per rd for 6 rd (save Fortitude DC %{10+levels.Alchemist//2+intelligenceModifier} negates)"',
+    'Note="Touch inflicts 1d3 Constitution damage per rd for 6 rd (save Fortitude DC %{10+levels.Alchemist//2+intelligenceModifier} negates; additional saves each rd end)"',
   'True Mutagen':'Section=magic Note="Has increased Mutagen effects"',
 
   // Cavalier

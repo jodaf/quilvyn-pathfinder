@@ -119,9 +119,7 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Grand Discovery: 1 selection/+2 Discovery selections</i></td>
       </tr><tr style="text-align:center">
-        <td><i>Throw Anything (Alchemist): Has Throw Anything feature</i></td>
-      </tr><tr style="text-align:center">
-        <td>Concentrate Poison: 1 min process combines two poison doses; result yields +50% frequency and +2 save DC when used within 1 hr</td>
+        <td>Concentrate Poison: Can use a 1 min process to combine two poison doses; the result must be used within 1 hr and yields +50% frequency and a +2 save DC</td>
       </tr></table>
 </td>
     </tr></table>
@@ -184,7 +182,7 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Skilled: +20 Skill ranks</i></td>
       </tr><tr style="text-align:center">
-        <td>Alchemy: May use Craft (Alchemy) to identify potions</td>
+        <td>Alchemy: Can use Craft (Alchemy) to identify potions</td>
       </tr></table>
 </td>
     </tr></table>
@@ -232,57 +230,59 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Dodge: +1 dodge bonus to Armor Class</i></td>
       </tr><tr style="text-align:center">
+        <td><i>Instant Alchemy: Has increased Swift Alchemy effects</i></td>
+      </tr><tr style="text-align:center">
         <td><i>Strength Attack Adjustment: +2</i></td>
       </tr><tr style="text-align:center">
         <td><i>Strength Damage Adjustment: +2</i></td>
       </tr><tr style="text-align:center">
+        <td><i>Swift Poisoning: Has increased Swift Alchemy effects</i></td>
+      </tr><tr style="text-align:center">
+        <td><i>Throw Anything (Alchemist): Has the Throw Anything feature</i></td>
+      </tr><tr style="text-align:center">
         <td><i>Two-Handed Wield Damage Adjustment: +1</i></td>
       </tr><tr style="text-align:center">
-        <td>Acid Bomb: May create bombs that inflict acid damage instead of fire; a direct hit inflicts an additional 1d6 HP acid the next round</td>
+        <td>Acid Bomb: Can create bombs that inflict acid damage instead of fire; a direct hit inflicts an additional 1d6 HP acid in the next rd</td>
       </tr><tr style="text-align:center">
-        <td>Bomb: May create bombs that inflict 10d6+4 HP fire on hit and 14 HP fire splash (DC 24 Reflex half) 24/dy</td>
+        <td>Bomb: Can create bombs that inflict 10d6+4 HP fire on a hit, plus 14 HP fire splash (<b>save Reflex</b> DC 24 half), 24 times per day</td>
       </tr><tr style="text-align:center">
-        <td>Concussive Bomb: May create bombs that inflict 10d4 HP sonic instead of fire; a direct hit deafens for 1 min (DC 24 Fortitude negates)</td>
+        <td>Concussive Bomb: Can create bombs that inflict 10d4 HP sonic instead of fire; a direct hit also inflicts deafened for 1 min (<b>save Fortitude</b> DC 24 negates)</td>
       </tr><tr style="text-align:center">
-        <td>Delayed Bomb: May configure bombs to explode after up to 20 rd (<i>Dispel Magic</i> or DC 34 Disable Device negates)</td>
+        <td>Delayed Bomb: Can configure bombs to explode after up to 20 rd; can have only 1 delayed bomb active at a time, and <i>Dispel Magic</i> or a successful DC 34 Disable Device disables it</td>
       </tr><tr style="text-align:center">
-        <td>Explosive Bomb: Direct hit from bomb inflicts additional 1d6 HP fire/rd until extinguished; splash extends 10'</td>
+        <td>Explosive Bomb: Direct hit with a bomb inflicts an additional 1d6 HP fire per rd until extinguished, and bomb splash extends to 10'</td>
       </tr><tr style="text-align:center">
-        <td>Fast Bombs: May use a full-attack action to throw multiple bombs per rd</td>
+        <td>Fast Bombs: Can use a full-attack action to throw multiple bombs per rd</td>
       </tr><tr style="text-align:center">
-        <td>Fast Healing: Regains 5 hit points/rd</td>
+        <td>Fast Healing: Regains 5 hit points per rd</td>
       </tr><tr style="text-align:center">
-        <td>Force Bomb: May create bombs that inflict 10d4 HP force instead of fire; a direct hit knocks prone (DC 24 Reflex negates)</td>
+        <td>Force Bomb: Can create bombs that inflict 10d4 HP force instead of fire; a direct hit knocks prone (<b>save Reflex</b> DC 24 negates)</td>
       </tr><tr style="text-align:center">
-        <td>Frost Bomb: May create bombs that inflict cold damage instead of fire; a direct hit staggers (DC 24 Fortitude negates)</td>
+        <td>Frost Bomb: Can create bombs that inflict cold damage instead of fire; a direct hit inflicts staggered (<b>save Fortitude</b> DC 24 negates)</td>
       </tr><tr style="text-align:center">
-        <td>Inferno Bomb: May create bombs that obscure vision and inflict 6d6 HP fire in dbl splash radius (DC 24 Reflex half) for 20 rd</td>
+        <td>Inferno Bomb: Can create bombs that obscure vision and inflict 6d6 HP fire in a double splash radius (<b>save Reflex</b> DC 24 half) for 20 rd</td>
       </tr><tr style="text-align:center">
-        <td>Instant Alchemy: May apply poison to a weapon as an immediate action</td>
+        <td>Madness Bomb: Can create bombs that inflict 2d6 HP less damage than normal but also inflict 1d4 points of Wisdom damage; repeated hits with Madness Bombs in a 24 hr period cumulatively reduce the Wisdom damage by 1 for each bomb after the first</td>
       </tr><tr style="text-align:center">
-        <td>Madness Bomb: May create bombs that inflict 1d4 points of Wisdom damage, reducing fire damage by 2d6 HP</td>
+        <td>Poison Bomb: Can create bombs that kill creatures with up to 6 HD (<b>save Fortitude</b> DC 24 for those with 4-6 HD inflicts 1d4 Constitution damage) and inflict 1d4 Constitution damage on those with more HD (<b>save Fortitude</b> DC 24 half) in a double splash radius for 20 rd</td>
       </tr><tr style="text-align:center">
-        <td>Poison Bomb: May create bombs that kill creatures up to 6 HD (DC 24 Fortitude 1d4 Constitution damage for 4-6 HD) and inflict 1d4 Constitution damage on higher HD creatures (DC 24 Fortitude half) in dbl splash radius for 20 rd</td>
-      </tr><tr style="text-align:center">
-        <td>Poison Touch: Touch inflicts 1d3 Constitution damage/rd for 6 rd (DC 24 Constitution negates)</td>
+        <td>Poison Touch: Touch inflicts 1d3 Constitution damage per rd for 6 rd (<b>save Fortitude</b> DC 24 negates; additional saves each rd end)</td>
       </tr><tr style="text-align:center">
         <td>Poison Use: Has no risk of self-poisoning when applying poison to a weapon</td>
       </tr><tr style="text-align:center">
-        <td>Precise Bombs: May specify 4 squares in bomb splash radius that are unaffected</td>
+        <td>Precise Bombs: Can specify 4 squares in a bomb splash radius that are unaffected by it</td>
       </tr><tr style="text-align:center">
-        <td>Shock Bomb: May create bombs that inflict electricity damage instead of fire; a direct hit dazzles for 1d4 rd</td>
+        <td>Shock Bomb: Can create bombs that inflict electricity damage instead of fire; a direct hit inflicts dazzled for 1d4 rd</td>
       </tr><tr style="text-align:center">
-        <td>Smoke Bomb: May create bombs that obscure vision in dbl splash radius for 20 rd</td>
+        <td>Smoke Bomb: Can create bombs that obscure vision in a double splash radius for 20 rd</td>
       </tr><tr style="text-align:center">
-        <td>Sticky Bomb: A direct hit by a bomb inflicts splash damage the following rd</td>
+        <td>Sticky Bomb: Direct hits by bombs inflict splash damage 1 rd later</td>
       </tr><tr style="text-align:center">
         <td>Sticky Poison: Poison applied to a weapon remains effective for 4 strikes</td>
       </tr><tr style="text-align:center">
-        <td>Stink Bomb: May create bombs that nauseate for 1d4+1 rd (DC 24 Fortitude negates) in dbl splash radius for 1 rd</td>
+        <td>Stink Bomb: Can create bombs that nauseate for 1d4+1 rd (<b>save Fortitude</b> DC 24 negates) in a double splash radius for 1 rd</td>
       </tr><tr style="text-align:center">
-        <td>Swift Alchemy: May apply poison to a weapon as a move action</td>
-      </tr><tr style="text-align:center">
-        <td>Swift Poisoning: May apply poison to a weapon as a swift action</td>
+        <td>Swift Alchemy: Can use a an immediate action to apply poison to a weapon</td>
       </tr><tr style="text-align:center">
         <td>Throw Anything (Alchemist): Splash weapons inflict +4 HP damage</td>
       </tr><tr style="text-align:center">
@@ -302,7 +302,7 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Dexterity Reflex Adjustment: +2</i></td>
       </tr><tr style="text-align:center">
-        <td>Poison Resistance: Immune to poison</td>
+        <td>Poison Resistance: Has immunity to poison</td>
       </tr></table>
 </td>
     </tr></table>
@@ -325,13 +325,23 @@ var attributes = {
   </tr><tr style="text-align:center">
     <td><b>Magic Notes</b>:     <table id="MagicNotes" style="width:100%">
     <tr style="text-align:center">
+      <td><i>Grand Mutagen: Has increased Mutagen effects</i></td>
+    </tr><tr style="text-align:center">
+      <td><i>Greater Mutagen: Has increased Mutagen effects</i></td>
+    </tr><tr style="text-align:center">
+      <td><i>Instant Alchemy: Has increased Swift Alchemy effects</i></td>
+    </tr><tr style="text-align:center">
       <td><i>Intelligence Alchemist Spell Slot Bonus: Spell level Alchemist1, Alchemist2, Alchemist3, Alchemist4</i></td>
     </tr><tr style="text-align:center">
-      <td>Alchemy: May infuse extracts that duplicate spell effects on self for 1 dy</td>
+      <td><i>Persistent Mutagen: Has increased Mutagen effects</i></td>
+    </tr><tr style="text-align:center">
+      <td><i>True Mutagen: Has increased Mutagen effects</i></td>
+    </tr><tr style="text-align:center">
+      <td>Alchemy: Can use a 1 min process detailed in a formula book to infuse an extract that lasts for 1 day and duplicates spell effects on self when consumed</td>
     </tr><tr style="text-align:center">
       <td>Brew Potion: Can create potions for known, targeted spells of up to 3rd level</td>
     </tr><tr style="text-align:center">
-      <td>Combine Extracts: May spend +2 formula slot to combine two formulas into one extract</td>
+      <td>Combine Extracts: Can use a formula slot 2 levels higher than normal to combine two formulas into one extract</td>
     </tr><tr style="text-align:center">
       <td>Craft Magic Arms And Armor: Can create and mend magic weapons, armor, and shields</td>
     </tr><tr style="text-align:center">
@@ -341,39 +351,29 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td>Craft Wand: Can create wands for known spells of up to 4th level</td>
     </tr><tr style="text-align:center">
-      <td>Dilution: May split potion or elixir into two doses 1/dy</td>
+      <td>Dilution: Can split a potion or elixir into 2 doses once per day; the process costs 1/4 of the potion's market value</td>
     </tr><tr style="text-align:center">
-      <td>Dispelling Bomb: May create bombs that inflict <i>Dispel Magic</i> effects on hit instead of damage</td>
+      <td>Dispelling Bomb: Can create bombs that inflict <i>Dispel Magic</i> effects on a hit instead of fire damage</td>
     </tr><tr style="text-align:center">
-      <td>Elixir Of Life: 1 hr process create elixirs that act as <i>True Resurrection</i> or as a readied self <i>Resurrection</i> for 4 dy 1/dy</td>
+      <td>Elixir Of Life: Can use a 1 hr process and spend 25K GP to create an elixir that acts as <i>True Resurrection</i>, or as a readied self <i>Resurrection</i> for 4 days, once per day</td>
     </tr><tr style="text-align:center">
-      <td>Enhance Potion: May cause imbibed potion to function at caster level 20 4/dy</td>
+      <td>Enhance Potion: Can cause an imbibed potion to function at caster level 20 4 times per day</td>
     </tr><tr style="text-align:center">
-      <td>Eternal Potion: May make effects of 1 imbibed extended potion permanent</td>
+      <td>Eternal Potion: Can make the effects of an imbibed extended potion permanent; can have only 1 permanent potion active at a time</td>
     </tr><tr style="text-align:center">
-      <td>Extend Potion: May double duration of imbibed potion 4/dy</td>
+      <td>Extend Potion: Can double the duration of an imbibed potion 4 times per day</td>
     </tr><tr style="text-align:center">
-      <td>Feral Mutagen: Mutagen gives 2 claw attacks for 1d6 HP each, 1 bite attack for 1d8 HP damage, and +2 Intimidate</td>
+      <td>Feral Mutagen: Imbibing a mutagen gives 2 claw attacks that inflict 1d6 HP each, 1 bite attack that inflicts 1d8 HP, and +2 Intimidate</td>
     </tr><tr style="text-align:center">
-      <td>Grand Mutagen: Mutagen gives +6 Armor Class and +8/+6/+4 to choices of Strength, Dexterity, and Constitution and -2 to Intelligence, Wisdom, and Charisma for 200 min</td>
+      <td>Infuse Mutagen: Can retain multiple mutagens; preparation of each additional mutagen costs 1,000 GP and inflicts -2 points of Intelligence damage</td>
     </tr><tr style="text-align:center">
-      <td>Greater Mutagen: Mutagen gives +4 Armor Class and +6/-2 and +4/-2 to Strength/Intelligence, Dexterity/Wisdom, or Constitution/Charisma for 200 min</td>
+      <td>Infusion: Created extracts persist when not held and can be used by others</td>
     </tr><tr style="text-align:center">
-      <td>Infuse Mutagen: May retain multiple mutagens; suffers -2 Intelligence per additional mutagen</td>
+      <td>Mutagen: Can use a 1 hr process to create a dose of liquid that gives self a +8 natural armor bonus to Armor Class and a choice of: +4 Strength and -2 Intelligence; +4 Dexterity and -2 Wisdom; +4 Constitution and -2 Charisma; +6 to one physical ability score, +4 to a second, and -2 to each associated mental ability score; +8 to each physical ability score and -2 to each mental ability score, for 20 hr</td>
     </tr><tr style="text-align:center">
-      <td>Infusion: Created extracts persist when not held and may be used by others</td>
+      <td>Philosopher's Stone: Can use a 1 day process to create a stone that turns base metals into silver and gold and can be used for <i>True Resurrection</i> effects</td>
     </tr><tr style="text-align:center">
-      <td>Instant Alchemy: May create alchemical items as a full-round action</td>
-    </tr><tr style="text-align:center">
-      <td>Mutagen: 1 hr process creates potions that give self +2 Armor Class and +4/-2 to Strength/Intelligence, Dexterity/Wisdom, or Constitution/Charisma for 200 min</td>
-    </tr><tr style="text-align:center">
-      <td>Persistent Mutagen: Mutagen effects last 20 hr</td>
-    </tr><tr style="text-align:center">
-      <td>Philosopher's Stone: 1 dy process creates stones that turn base metals into silver and gold and can be used for <i>True Resurrection</i> effects</td>
-    </tr><tr style="text-align:center">
-      <td>Swift Alchemy: May create alchemical items in half normal time</td>
-    </tr><tr style="text-align:center">
-      <td>True Mutagen: Mutagen gives +8 Armor Class, +8 to Strength, Dexterity, and Constitution, and -2 Intelligence, Wisdom, and Charisma for 200 min</td>
+      <td>Swift Alchemy: Can create alchemical items as a full-rd action</td>
     </tr></table>
 </td>
   </tr></table>

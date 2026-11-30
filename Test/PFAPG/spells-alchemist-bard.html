@@ -137,8 +137,6 @@ var attributes = {
         <td><i>Bonus Feat (Human): +1 General Feat</i></td>
       </tr><tr style="text-align:center">
         <td><i>Discovery: 5 selections</i></td>
-      </tr><tr style="text-align:center">
-        <td><i>Throw Anything (Alchemist): Has Throw Anything feature</i></td>
       </tr></table>
 </td>
     </tr></table>
@@ -209,7 +207,7 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Skilled: +20 Skill ranks</i></td>
       </tr><tr style="text-align:center">
-        <td>Alchemy: May use Craft (Alchemy) to identify potions</td>
+        <td>Alchemy: Can use Craft (Alchemy) to identify potions</td>
       </tr><tr style="text-align:center">
         <td>Bardic Performance: Can use Bardic Performance effects 25 rd per day, starting or changing each as a move action</td>
       </tr><tr style="text-align:center">
@@ -271,6 +269,10 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Strength Damage Adjustment: -2</i></td>
       </tr><tr style="text-align:center">
+        <td><i>Swift Poisoning: Has increased Swift Alchemy effects</i></td>
+      </tr><tr style="text-align:center">
+        <td><i>Throw Anything (Alchemist): Has the Throw Anything feature</i></td>
+      </tr><tr style="text-align:center">
         <td><i>Unproficient Weapon Penalty.Bardiche: -4 attack</i></td>
       </tr><tr style="text-align:center">
         <td><i>Unproficient Weapon Penalty.Light Hammer: -4 attack</i></td>
@@ -279,17 +281,15 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>Arcane Strike: Can use a swift action to make weapons magic with a +5 damage bonus for 1 rd</td>
       </tr><tr style="text-align:center">
-        <td>Bomb: May create bombs that inflict 5d6+1 HP fire on hit and 6 HP fire splash (DC 16 Reflex half) 11/dy</td>
+        <td>Bomb: Can create bombs that inflict 5d6+1 HP fire on a hit, plus 6 HP fire splash (<b>save Reflex</b> DC 16 half), 11 times per day</td>
       </tr><tr style="text-align:center">
-        <td>Concussive Bomb: May create bombs that inflict 5d4 HP sonic instead of fire; a direct hit deafens for 1 min (DC 16 Fortitude negates)</td>
+        <td>Concussive Bomb: Can create bombs that inflict 5d4 HP sonic instead of fire; a direct hit also inflicts deafened for 1 min (<b>save Fortitude</b> DC 16 negates)</td>
       </tr><tr style="text-align:center">
-        <td>Delayed Bomb: May configure bombs to explode after up to 10 rd (<i>Dispel Magic</i> or DC 21 Disable Device negates)</td>
+        <td>Delayed Bomb: Can configure bombs to explode after up to 10 rd; can have only 1 delayed bomb active at a time, and <i>Dispel Magic</i> or a successful DC 21 Disable Device disables it</td>
       </tr><tr style="text-align:center">
         <td>Poison Use: Has no risk of self-poisoning when applying poison to a weapon</td>
       </tr><tr style="text-align:center">
-        <td>Swift Alchemy: May apply poison to a weapon as a move action</td>
-      </tr><tr style="text-align:center">
-        <td>Swift Poisoning: May apply poison to a weapon as a swift action</td>
+        <td>Swift Alchemy: Can use a a swift action to apply poison to a weapon</td>
       </tr><tr style="text-align:center">
         <td>Throw Anything (Alchemist): Splash weapons inflict +1 HP damage</td>
       </tr><tr style="text-align:center">
@@ -307,7 +307,7 @@ var attributes = {
       <tr style="text-align:center">
         <td><i>Constitution Fortitude Adjustment: +2</i></td>
       </tr><tr style="text-align:center">
-        <td>Poison Resistance: Immune to poison</td>
+        <td>Poison Resistance: Has immunity to poison</td>
       </tr></table>
 </td>
     </tr></table>
@@ -521,7 +521,7 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td><i>Simple Somatics: Suffers no arcane spell failure risk from wearing light armor</i></td>
     </tr><tr style="text-align:center">
-      <td>Alchemy: May infuse extracts that duplicate spell effects on self for 1 dy</td>
+      <td>Alchemy: Can use a 1 min process detailed in a formula book to infuse an extract that lasts for 1 day and duplicates spell effects on self when consumed</td>
     </tr><tr style="text-align:center">
       <td>Arcane Bond (Bard): May cast known spell through object</td>
     </tr><tr style="text-align:center">
@@ -529,7 +529,7 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td>Brew Potion: Can create potions for known, targeted spells of up to 3rd level</td>
     </tr><tr style="text-align:center">
-      <td>Combine Extracts: May spend +2 formula slot to combine two formulas into one extract</td>
+      <td>Combine Extracts: Can use a formula slot 2 levels higher than normal to combine two formulas into one extract</td>
     </tr><tr style="text-align:center">
       <td>Craft Wand: Can create wands for known spells of up to 4th level</td>
     </tr><tr style="text-align:center">
@@ -537,7 +537,7 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td>Elemental Focus (Acid): +2 save DC on spells that inflict acid damage</td>
     </tr><tr style="text-align:center">
-      <td>Enhance Potion: May cause imbibed potion to function at caster level 10 1/dy</td>
+      <td>Enhance Potion: Can cause an imbibed potion to function at caster level 10 once per day</td>
     </tr><tr style="text-align:center">
       <td>Enlarge Spell: Can cast a spell using a spell slot 1 level higher than normal to double its range</td>
     </tr><tr style="text-align:center">
@@ -545,11 +545,11 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td>Extended Performance: May expend a spell slot to extend Bardic Performance effects 1 rd/spell level</td>
     </tr><tr style="text-align:center">
-      <td>Feral Mutagen: Mutagen gives 2 claw attacks for 1d6 HP each, 1 bite attack for 1d8 HP damage, and +2 Intimidate</td>
+      <td>Feral Mutagen: Imbibing a mutagen gives 2 claw attacks that inflict 1d6 HP each, 1 bite attack that inflicts 1d8 HP, and +2 Intimidate</td>
     </tr><tr style="text-align:center">
       <td>Improved Counterspell: Can counterspell using a higher-level spell from the same school</td>
     </tr><tr style="text-align:center">
-      <td>Mutagen: 1 hr process creates potions that give self +2 Armor Class and +4/-2 to Strength/Intelligence, Dexterity/Wisdom, or Constitution/Charisma for 100 min</td>
+      <td>Mutagen: Can use a 1 hr process to create a dose of liquid that gives self a +2 natural armor bonus to Armor Class and a choice of: +4 Strength and -2 Intelligence; +4 Dexterity and -2 Wisdom; +4 Constitution and -2 Charisma, for 100 min</td>
     </tr><tr style="text-align:center">
       <td>Silent Spell: Can cast a spell using a spell slot 1 level higher than normal to cast it without verbal components</td>
     </tr><tr style="text-align:center">
@@ -557,7 +557,7 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td>Suggestion: Can use <i>Suggestion</i> effects on 1 fascinated creature</td>
     </tr><tr style="text-align:center">
-      <td>Swift Alchemy: May create alchemical items in half normal time</td>
+      <td>Swift Alchemy: Can create alchemical items in half the normal time</td>
     </tr><tr style="text-align:center">
       <td>Wand Mastery: Uses Charisma bonus to calculate save DC of spells cast from wands</td>
     </tr><tr style="text-align:center">
