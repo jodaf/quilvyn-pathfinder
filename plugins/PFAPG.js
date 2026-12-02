@@ -3227,7 +3227,7 @@ PFAPG.FEATURES = {
     'Section=combat,feature ' +
     'Note=' +
       '"Min 1 drunken Ki Point allows spending 1 Ki Point to move 5\' as a swift action w/out provoking AOO",' +
-      '"Gains %V drunken Ki Points for 1 hr from each alcoholic drink (%{(levels.Monk-1)//2} max)"',
+      '"Can use a %{featureNotes.fastDrinker?\'swift\':\'standard\'} action to gains %V drunken Ki Points for 1 hr from an alcoholic drink (%{(levels.Monk-1)//2} max)"',
   'Drunken Resilience':
     'Section=combat ' +
     'Note="Min 1 drunken Ki Point gives DR %{(levels.Monk-10)//3}/-"',
@@ -4877,66 +4877,69 @@ PFAPG.FEATURES = {
   'Additional Traits':'Section=feature Note="+2 Trait Count"',
   'Allied Spellcaster':
     'Section=magic ' +
-    'Note="+2 to overcome spell resistance when an adjacent ally has this feat; +4 and +1 caster level when the ally has the same spell"',
+    'Note="+2 to overcome spell resistance when an adjacent ally also has this feat, or +4 to overcome and +1 caster level for variable effects when the ally also has the same spell"',
   'Arcane Blast':
     'Section=magic ' +
-    'Note="R30\' Ranged touch attack spends a spell slot (level 1 minimum) to inflict 2d6 HP + 1d6 HP/slot level"',
+    'Note="Can use a standard action and sacrifice a spell slot to make a R30\' ranged touch attack that inflicts 2d6 HP + 1d6 HP per slot level"',
   'Arcane Shield':
     'Section=magic ' +
-    'Note="May use a spell slot to gain +1 Armor Class/slot level for 1 rd"',
-  'Arcane Talent':'Section=magic Note="May cast chosen Talent0 spell 3/dy"',
+    'Note="Can sacrifice a spell slot to gain a deflection bonus to Armor Class equal to the slot level for 1 rd"',
+  'Arcane Talent':
+    'Section=magic ' +
+    'Note="Can cast a chosen Talent0 spell as a spell-like ability 3 times per day"',
   'Aspect Of The Beast (Claws Of The Beast)':
-    'Section=combat ' +
-    'Note="Claws inflict %{features.Small ? \'1d3\' : \'1d4\'} HP damage"',
+    'Section=combat Note="Has claws that inflict 1d%{size==\'Small\'?3:4} HP"',
   'Aspect Of The Beast (Night Senses)':'Section=feature Note="%V"',
   "Aspect Of The Beast (Predator's Leap)":
-    'Section=skill Note="May jump from a standing start w/out increased DC"',
+    'Section=skill Note="Can make a running jump from a standing start"',
   'Aspect Of The Beast (Wild Instinct)':
     'Section=combat,skill ' +
     'Note=' +
       '"+2 Initiative",' +
       '"+2 Survival"',
   'Bashing Finish':
-    'Section=combat Note="May make a free shield bash after crit"',
+    'Section=combat ' +
+    'Note="Can make a free Shield Bash after a melee critical hit"',
   'Bloody Assault':
     'Section=combat ' +
-    'Note="May suffer -5 attack to inflict 1d4 HP/rd bleed damage (DC 15 Heal or magical healing ends)"',
+    'Note="Can suffer -5 attacks and combat maneuver checks until the start of the next turn to have hits also inflict 1d4 HP bleed per rd (magical healing or a DC 15 Heal ends)"',
   'Bodyguard':
     'Section=combat ' +
-    'Note="May use AOO for an aid another action that gives an adjacent ally +2 Armor Class"',
+    'Note="Can use an AOO when an adjacent ally is attacked for an Aid Another action that gives it +2 Armor Class"',
   'Bouncing Spell':
     'Section=magic ' +
-    'Note="May spend +1 spell slot to redirect an ineffective spell to another target"',
+    'Note="Can cast a spell using a spell slot 1 level higher than normal to allow redirecting it to a second target if it fails to affect the first"',
   'Breadth Of Experience':
     'Section=skill,skill ' +
     'Note=' +
-      '"+2 all Knowledge/+2 all Profession",' +
-      '"May use Knowledge and Profession untrained"',
+      '"+2 Knowledge/+2 Profession",' +
+      '"Can use Knowledge and Profession untrained"',
   'Bull Rush Strike':
-    'Section=combat Note="May push foe on a crit confirm that exceeds foe CMD"',
+    'Section=combat ' +
+    'Note="Can push a foe with a melee critical hit that exceeds its CMD"',
   'Charge Through':
     'Section=combat ' +
-    'Note="May attempt a free overrun during charge; failure ends charge"',
+    'Note="Can attempt a free Overrun during a charge; failure ends the charge"',
   'Childlike':
     'Section=skill ' +
-    'Note="May take 10 on Bluff (appear innocent)/+2 Disguise (human child)"',
+    'Note="Can take 10 on Bluff to appear innocent/Has +2 Disguise to impersonate a human child and ignores the normal penalties for impersonating a different race and age"',
   'Cloud Step':
-    'Section=ability Note="May walk %{levels.Monk//2*5<?50}\' on air for 1 rd"',
+    'Section=ability Note="Can walk %{levels.Monk//2*5<?50}\' on air for 1 rd"',
   'Cockatrice Strike':
     'Section=combat ' +
-    'Note="Crit on a full-round unarmed attack petrifies dazed, flat-footed, paralyzed, staggered, stunned, or unconscious foe (DC %{10 + level//2 + wisdomModifier} Fortitude negates)"',
+    'Note="A critical hit on a single unarmed strike petrifies a dazed, flat-footed, paralyzed, staggered, stunned, or unconscious foe (save Fortitude DC %{10 + level//2 + wisdomModifier} negates)"',
   'Combat Patrol':
     'Section=combat ' +
-    'Note="May use a full-round action to increase threat area by %{baseAttack//5*5}\'"',
+    'Note="Can use a full-round action to increase AOO threat area by %{baseAttack//5*5}\' until the beginning of the next turn"',
   'Cooperative Crafting':
     'Section=skill ' +
-    'Note="Assisting another gives +2 Craft or Spellcraft and dbl daily output"',
+    'Note="Assisting another gives +2 Craft or Spellcraft and doubles the daily GP value of crafted items"',
   'Coordinated Defense':
     'Section=combat ' +
-    'Note="+2 CMD (+4 vs. larger foe) when an adjacent ally has this feat"',
+    'Note="+2 CMD, or +4 vs. larger foe, when an adjacent ally also has this feat"',
   'Coordinated Maneuvers':
     'Section=combat ' +
-    'Note="+2 CMB, +2 CMD, and +4 vs. grapple when an adjacent ally has this feat"',
+    'Note="+2 CMB, +2 CMD, and +4 to break a grapple when an adjacent ally also has this feat"',
   'Cosmopolitan':
     'Section=skill,skill ' +
     'Note=' +
@@ -4944,229 +4947,265 @@ PFAPG.FEATURES = {
       '"Choice of 2 Intelligence, Wisdom, or Charisma skills are class skills"',
   'Covering Defense':
     'Section=combat ' +
-    'Note="Total defense action gives +%{shield==\'Tower\' ? 4 : shield=~\'Heavy\' ? 2 : shield==\'None\' ? 0 : 1} Armor Class to an adjacent ally"',
+    'Note="Total defense action gives to an adjacent ally a +%{armorClassArmorModifier} cover bonus to Armor Class until the beginning of the next turn"',
   'Crippling Critical':
     'Section=combat ' +
-    'Note="Crit reduces foe speed by half for 1 min (DC %{10 + baseAttack} Fortitude 1d4 rd)"',
+    'Note="Critical hits reduce the target\'s speed by half for 1 min (save Fortitude DC %{10+baseAttack} effects last for 1d4 rd)"',
   'Crossbow Mastery':
     'Section=combat ' +
-    'Note="May reload a crossbow as a free action w/out provoking AOO"',
+    'Note="Can reload a crossbow as a free action without provoking AOO"',
   'Dastardly Finish':
     'Section=combat ' +
-    'Note="May deliver coups de grace to cowering or stunned targets"',
+    'Note="Can deliver coups de grace to cowering or stunned targets"',
   'Dazing Assault':
     'Section=combat ' +
-    'Note="May suffer -5 attack to daze w/hit (DC %{10 + baseAttack} Fortitude negates)"',
+    'Note="Can suffer -5 attacks and combat maneuver checks until the start of the next turn to have hits also inflict dazed for 1 rd (save Fortitude DC %{baseAttack+10} negates)"',
   'Dazing Spell':
     'Section=magic ' +
-    'Note="May use +3 spell slot w/damaging spell to daze target (spell save or Will negates) for spell level rd"',
-  'Deep Drinker':'Section=feature Note="Increased Drunken Ki effects"',
-  'Deepsight':'Section=feature Note="120\' Darkvision"',
+    'Note="Can cast a damaging spell using a spell slot 3 levels higher than normal to have it also inflict dazed for a number of rd equal to the spell level (<b>save</b> negates&mdash;the spell save if it allows one and Will otherwise)"',
+  'Deep Drinker':'Section=feature Note="Has increased Drunken Ki effects"',
+  'Deepsight':'Section=feature Note="Extends Darkvision range to 120\'"',
   'Disarming Strike':
     'Section=combat ' +
-    'Note="May disarm foe on a crit confirm that exceeds foe CMD"',
+    'Note="Can disarm a foe with a melee critical hit that exceeds its CMD"',
   'Disrupting Shot':
     'Section=combat ' +
-     'Note="R30\' Casting opponent suffers +4 concentration DC from a successful readied ranged attack"',
+     'Note="R30\' Successful readied ranged attacks inflict a +4 concentration DC on targets who are casting a spell"',
   'Disruptive Spell':
     'Section=magic ' +
-    'Note="May spend +1 spell slot to inflict a concentration check to use a spell or spell-like ability for 1 rd"',
+    'Note="Can cast a spell using a spell slot 1 level higher than normal to inflict concentration checks on those affected when they use spells and spell-like abilities for 1 rd; the concentration DC equals the Disruptive Spell save DC plus the level of the spell or spell-like ability being cast"',
   "Diviner's Delving":
     'Section=magic ' +
-    'Note="Gives +2 checks to overcome divination spell resistance, and concentration divinations require 1 fewer rd"',
+    'Note="Gives +2 checks to overcome divination SR and reduces by 1 the number of rd required for concentration divinations"',
   'Dreadful Carnage':
     'Section=combat ' +
-    'Note="R30\' Successful Intimidation check demoralizes foes after reducing a foe to 0 or negative hit points"',
+    'Note="Can use a free action after reducing a foe to 0 or negative hit points to make an Intimidation check that demoralizes foes within 30\' who can see it"',
   'Duck And Cover':
     'Section=combat,save ' +
     'Note=' +
-      '"+2 Armor Class vs. ranged if an adjacent ally w/a shield has this feat",' +
-      '"May use rolled Reflex save die of an adjacent ally who has this feat; knocked prone afterward"',
+      '"+2 cover bonus to Armor Class vs. ranged if an adjacent ally with a shield also has this feat",' +
+      '"Can use the rolled Reflex save die of an adjacent ally who also has this feat, suffering knocked prone (or staggered if already prone) afterward"',
   'Eagle Eyes':
     'Section=skill Note="Ignores -5 distance penalties on visual Perception"',
-  'Eclectic':'Section=feature Note="May choose 1 additional favored class"',
+  'Eclectic':'Section=feature Note="Can choose an additional favored class"',
   'Ectoplasmic Spell':
     'Section=magic ' +
-    'Note="May spend +1 spell slot to target an incorporeal or ethereal creature"',
+    'Note="Can cast a spell using a spell slot 1 level higher than normal to give it full effects vs. incorporeal and ethereal creatures"',
   'Eldritch Claws':
     'Section=combat ' +
     'Note="Natural weapons are considered magic and silver for overcoming DR"',
   'Elemental Fist':
     'Section=combat ' +
-    'Note="Unarmed hit inflicts +%Vd6 HP of choice of energy type 1/rd %1/dy"',
+    'Note="Can have an Unarmed Strike inflict +%{1+(fourWindsLevel//5||0)}d6 HP of choice of acid, cold, electricity, or fire once per rd %{(levels.Monk||0)+(level-(levels.Monk||0))//4} times per day"',
   'Elemental Focus (Acid)':
-    'Section=magic Note="+%V save DC on spells that inflict acid damage"',
+    'Section=magic ' +
+    'Note="+%{1+($\'magicNotes.greaterElementalFocus(Acid)\'||0)} save DC on spells that inflict acid damage"',
   'Elemental Focus (Cold)':
-    'Section=magic Note="+%V save DC on spells that inflict cold damage"',
+    'Section=magic ' +
+    'Note="+%{1+($\'magicNotes.greaterElementalFocus(Cold)\'||0)} save DC on spells that inflict cold damage"',
   'Elemental Focus (Electricity)':
     'Section=magic ' +
-    'Note="+%V save DC on spells that inflict electricity damage"',
+    'Note="+%{1+($\'magicNotes.greaterElementalFocus(Electricity)\'||0)} save DC on spells that inflict electricity damage"',
   'Elemental Focus (Fire)':
-    'Section=magic Note="+%V save DC on spells that inflict fire damage"',
+    'Section=magic ' +
+    'Note="+%{1+($\'magicNotes.greaterElementalFocus(Fire)\'||0)} save DC on spells that inflict fire damage"',
   'Elemental Spell (Acid)':
     'Section=magic ' +
-    'Note="May use +1 spell slot to convert half or all spell damage to acid damage"',
+    'Note="Can cast a spell using a spell slot 1 level higher than normal to convert half or all of its damage to acid damage"',
   'Elemental Spell (Cold)':
     'Section=magic ' +
-    'Note="May use +1 spell slot to convert half or all spell damage to cold damage"',
+    'Note="Can cast a spell using a spell slot 1 level higher than normal to convert half or all of its damage to cold damage"',
   'Elemental Spell (Electricity)':
     'Section=magic ' +
-    'Note="May use +1 spell slot to convert half or all spell damage to electricity damage"',
+    'Note="Can cast a spell using a spell slot 1 level higher than normal to convert half or all of its damage to electricity damage"',
   'Elemental Spell (Fire)':
     'Section=magic ' +
-    'Note="May use +1 spell slot to convert half or all spell damage to fire damage"',
+    'Note="Can cast a spell using a spell slot 1 level higher than normal to convert half or all of its damage to fire damage"',
   'Elven Accuracy':
-    'Section=combat Note="May reroll a bow miss due to concealment"',
+    'Section=combat ' +
+    'Note="Can reroll a bow attack that misses due to concealment"',
   'Enforcer':
     'Section=combat ' +
-    'Note="Successful Intimidation after inflicting nonlethal damage shakes foe for 1 rd/HP damage; crit also frightens 1 rd"',
+    'Note="Can use a free action after inflicting nonlethal damage with a melee weapon to make an Intimidation check; success frightens the target for 1 rd if the hit was critical and inflicts shaken for a number of rd equal to the damage"',
   'Expanded Arcana':
-    'Section=magic Note="+%V spells known, or +%1 of lower than max level"',
-  'Extra Bombs':'Section=combat Note="+%V/dy"',
-  'Extra Discovery':'Section=feature Note="+%V selections"',
-  'Extra Hex':'Section=feature Note="+%V selections"',
-  'Extra Rage Power':'Section=feature Note="+%V selections"',
-  'Extra Revelation':'Section=feature Note="+%V selections"',
-  'Extra Rogue Talent':'Section=feature Note="+%V selections"',
-  'Fast Drinker':
-    'Section=feature Note="May drink for temporary Ki as a swift action"',
+    'Section=magic Note="+%{$\'feats.Expanded Arcana\'} spells known, or +%{$\'feats.Expanded Arcana\'*2} of lower than max level"',
+  'Extra Bombs':
+    'Section=combat Note="Can use Bombs an additional %V times per day"',
+  'Extra Discovery':
+    'Section=feature ' +
+    'Note="+%V selection%{featureNotes.extraDiscovery>1?\'s\':\'\'}"',
+  'Extra Hex':
+    'Section=feature Note="+%V selection%{featureNotes.extraHex>1?\'s\':\'\'}"',
+  'Extra Rage Power':
+    'Section=feature ' +
+    'Note="+%V selection%{featureNotes.extraRagePower>1?\'s\':\'\'}"',
+  'Extra Revelation':
+    'Section=feature ' +
+    'Note="+%V selection%{featureNotes.extraRevelation>1?\'s\':\'\'}"',
+  'Extra Rogue Talent':
+    'Section=feature ' +
+    'Note="+%V selection%{featureNotes.extraRogueTalent>1?\'s\':\'\'}"',
+  'Fast Drinker':'Section=feature Note="Has increased Drunken Ki effects"',
   'Fast Healer':
     'Section=combat ' +
-    'Note="Any healing restores %{constitutionModifier//2>?1} additional hit points"',
+    'Note="Regains %{constitutionModifier//2>?1} additional hit points from natural or magical healing"',
   'Favored Defense':
     'Section=combat ' +
-    'Note="Adds half favored enemy bonus to Armor Class and CMD vs. %V chosen favored enemy"',
+    'Note="Adds half of favored enemy bonus to Armor Class and CMD vs. %{$\'feats.Favored Defense\'} chosen favored %{$\'feats.Favored Defense\'>1?\'enemies\':\'enemy\'}"',
   'Fight On':
     'Section=combat ' +
-    'Note="May gain %{constitutionModifier} temporary hit points for 1 min when brought to 0 or negative hit points 1/dy"',
+    'Note="Can gain %{constitutionModifier} temporary hit points for 1 min when brought to 0 or negative hit points once per day"',
+  // From Bestiary; needed for Eagle Shaman
   'Flyby Attack':
-    'Section=combat Note="May take action any time during fly move"',
+    'Section=combat Note="Can take a standard action during a fly move"',
   'Focused Shot':
     'Section=combat ' +
-    'Note="R30\' +%{intelligenceModifier} HP damage on a bow or crossbow attack"',
+    'Note="Standard action bow and crossbow attacks within 30\' inflict +%{intelligenceModifier} HP"',
   'Focused Spell':
     'Section=magic ' +
-    'Note="May spend +1 spell slot to inflict +2 save DC on one chosen target of a multi-target spell"',
-  'Following Step':'Section=combat Note="May use Step Up to move 10\'"',
+    'Note="Can cast a multi-target spell using a spell slot 1 level higher than normal to inflict +2 save DC on a chosen target"',
+  'Following Step':
+    'Section=combat ' +
+    'Note="Can use Step Up to move 10\', and using Step Up does not impose a loss of movement during the next turn"',
   'Furious Focus':
     'Section=combat ' +
-    'Note="Suffers no penalty on first attack using two-handed Power Attack"',
+    'Note="Suffers no penalty on the first attack when using a two-handed Power Attack"',
   'Gang Up':
     'Section=combat ' +
     'Note="Always considered flanking when two allies threaten the same foe"',
   'Gnome Trickster':
     'Section=magic ' +
-    'Note="May cast <i>Mage Hand</i> and <i>Prestidigitation</i> 1/dy" ' +
+    'Note="Can cast <i>Mage Hand</i> and <i>Prestidigitation</i> once per day" ' +
     'Spells="Mage Hand","Prestidigitation" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=level',
   'Go Unnoticed':
     'Section=skill ' +
-    'Note="May use Stealth to hide from flat-footed foes during the first rd of combat"',
+    'Note="Can use Stealth to hide from flat-footed foes during the first rd of combat"',
   'Greater Blind-Fight':
-    'Section=combat ' +
-    'Note="Suffers no miss chance from foe concealment, 20% miss chance from total concealment; located unseen attacker gains no ranged attack bonus"',
+    'Section=combat Note="Has increased Improved Blind-Fight effects"',
   'Greater Dirty Trick':
-    'Section=combat ' +
-    'Note="+2 dirty trick CMB%{$\'features.Improved Dirty Trick\' ? \' (+4 total w/Improved Dirty Trick)\' : \'\'}/Dirty Trick penalty lasts 1d4 rd + 1 rd/5 over target CMD and requires a standard action to remove"',
+    'Section=combat,combat ' +
+    'Note=' +
+      '"Has increased Improved Dirty Trick effects",' +
+      '"Dirty Trick condition requires a standard action to remove, and the penalty lasts for 1d4 rd + 1 rd for every 5 by which the attack exceeds the target CMD"',
   'Greater Drag':
-    'Section=combat ' +
-    'Note="+2 drag CMB%{$\'features.Improved Drag\' ? \' (+4 total w/Improved Drag)\' : \'\'}/Drag target provokes AOO"',
+    'Section=combat,combat ' +
+    'Note=' +
+      '"Has increased Improved Drag effects",' +
+      '"Drag target provokes ally AOO"',
   'Greater Elemental Focus (Acid)':
-    'Section=magic Note="Increased Elemental Focus (Acid) effects"',
+    'Section=magic Note="Has increased Elemental Focus (Acid) effects"',
   'Greater Elemental Focus (Cold)':
-    'Section=magic Note="Increased Elemental Focus (Cold) effects"',
+    'Section=magic Note="Has increased Elemental Focus (Cold) effects"',
   'Greater Elemental Focus (Electricity)':
-    'Section=magic Note="Increased Elemental Focus (Electricity) effects"',
+    'Section=magic Note="Has increased Elemental Focus (Electricity) effects"',
   'Greater Elemental Focus (Fire)':
-    'Section=magic Note="Increased Elemental Focus (Fire) effects"',
+    'Section=magic Note="Has increased Elemental Focus (Fire) effects"',
   'Greater Reposition':
-    'Section=combat ' +
-    'Note="+2 reposition CMB%{$\'features.Improved Reposition\' ? \' (+4 total w/Improved Reposition)\' : \'\'}/Reposition target provokes AOO"',
+    'Section=combat,combat ' +
+    'Note=' +
+      '"Has increased Improved Reposition effects",' +
+      '"Reposition target provokes ally AOO"',
   'Greater Shield Specialization (Buckler)':
-    'Section=combat ' +
-    'Note="+2 Armor Class vs. crit%{$\'features.Shield Specialization (Buckler)\' ? \' (+4 total w/Shield Specialization (Buckler))\' : \'\'}; may negate crit 1/dy"',
+    'Section=combat,combat ' +
+    'Note=' +
+      '"Has increased Shield Specialization (Buckler) effects",' +
+      '"Can negate a foe critical hit once per day"',
   'Greater Shield Specialization (Heavy)':
-    'Section=combat ' +
-    'Note="+2 Armor Class vs. crit%{$\'features.Shield Specialization (Heavy)\' ? \' (+4 total w/Shield Specialization (Heavy))\' : \'\'}; may negate crit 1/dy"',
+    'Section=combat,combat ' +
+    'Note=' +
+      '"Has increased Shield Specialization (Heavy) effects",' +
+      '"Can negate a foe critical hit once per day"',
   'Greater Shield Specialization (Light)':
-    'Section=combat ' +
-    'Note="+2 Armor Class vs. crit%{$\'features.Shield Specialization (Light)\' ? \' (+4 total w/Shield Specialization (Light))\' : \'\'}; may negate crit 1/dy"',
+    'Section=combat,combat ' +
+    'Note=' +
+      '"Has increased Shield Specialization (Light) effects",' +
+      '"Can negate a foe critical hit once per day"',
   'Greater Shield Specialization (Tower)':
-    'Section=combat ' +
-    'Note="+2 Armor Class vs. crit%{$\'features.Shield Specialization (Tower)\' ? \' (+4 total w/Shield Specialization (Tower))\' : \'\'}; may negate crit 1/dy"',
+    'Section=combat,combat ' +
+    'Note=' +
+      '"Has increased Shield Specialization (Tower) effects",' +
+      '"Can negate a foe critical hit once per day"',
   'Greater Steal':
-    'Section=combat ' +
-    'Note="+2 steal CMB%{$\'features.Improved Steal\' ? \' (+4 total w/Improved Steal)\' : \'\'}/Target does not notice a successful steal until after combat"',
+    'Section=combat,combat ' +
+    'Note=' +
+      '"Has increased Improved Steal effects",' +
+      '"Target does not notice a successful Steal until after combat or until it tries to use the item"',
   'Groundling':
     'Section=magic ' +
-    'Note="May use <i>Speak With Animals</i> w/burrowing animals at will"',
+    'Note="Can use <i>Speak With Animals</i> with burrowing animals at will"',
   'Heroic Defiance':
-    'Section=combat Note="May delay effects of a harmful condition 1 rd 1/dy"',
+    'Section=combat ' +
+    'Note="Can delay the effects of a harmful condition until the end of the next turn once per day"',
   'Heroic Recovery':
     'Section=save ' +
-    'Note="May roll an additional Fortitude save vs. a harmful condition 1/dy"',
+    'Note="Can roll an additional Fortitude save toward ending a harmful condition once per day"',
   'Improved Blind-Fight':
     'Section=combat ' +
-    'Note="Suffers no miss chance from foe concealment; R30\' located unseen attacker gains no ranged attack bonus"',
+    'Note="Suffers no miss chance from foe concealment%{$\'combatNotes.greaterBlind-Fight\'?\' and 20% from total concealment\':\'\'}, and located unseen attackers%{$\'combatNotes.greaterBlind-Fight\'?\'\':\\" within 30\'\\"} gain no advantages on ranged attacks"',
   'Improved Dirty Trick':
     'Section=combat ' +
-    'Note="May perform a dirty trick w/out provoking AOO/+2 dirty trick CMB and CMD"',
+    'Note="Can attempt a Dirty Trick without provoking AOO/+%{combatNotes.greaterDirtyTrick?4:2} Dirty Trick CMB and CMD"',
   'Improved Drag':
     'Section=combat ' +
-    'Note="May perform drag w/out provoking AOO/+2 drag CMB and CMD"',
+    'Note="Can attempt a Drag without provoking AOO/+%{combatNotes.greaterDrag?4:2} Drag CMB and CMD"',
   'Improved Ki Throw':
-    'Section=feature ' +
-    'Note="May use Ki Throw for a -4 bull rush on another target"',
+    'Section=combat ' +
+    'Note="Can use Ki Throw for a -4 Bull Rush on another creature"',
   'Improved Reposition':
     'Section=combat ' +
-    'Note="May perform reposition w/out provoking AOO/+2 reposition CMB and CMD"',
+    'Note="Can attempt a Reposition without provoking AOO/+%{combatNotes.greaterReposition?4:2} reposition CMB and CMD"',
   'Improved Second Chance':
     'Section=combat ' +
-    'Note="May make remaining attacks of a full-attack action after Second Chance, suffering a -5 penalty"',
+    'Note="Can attempt any remaining attacks of a full-attack action after using Second Chance, suffering a -5 penalty to each"',
   'Improved Share Spells':
     'Section=companion ' +
-    'Note="R5\' May share non-instantaneous self spells w/companion; halves spell effects duration"',
+    'Note="Can share non-instantaneous self spells with companion, reducing the duration by half; effects on the companion end if it moves more than 5\' away"',
   'Improved Sidestep':
-    'Section=combat Note="May move normally on next rd after Sidestep"',
+    'Section=combat ' +
+    'Note="Can move normally on the next turn after using Sidestep"',
   'Improved Steal':
     'Section=combat ' +
-    'Note="May perform a steal w/out provoking AOO/+2 Steal CMB and CMD"',
-  'Improved Stonecunning':'Section=skill Note="Increased Stonecunning effects"',
+    'Note="Can attemt a Steal without provoking AOO/+%{combatNotes.greaterSteal?4:2} Steal CMB and CMD"',
+  'Improved Stonecunning':
+    'Section=skill Note="Has increased Stonecunning effects"',
   "In Harm's Way":
     'Section=combat ' +
-    'Note="May suffer all damage from an attack aimed at an adjacent ally when using aid another"',
+    'Note="Can suffer all the damage from an attack aimed at an adjacent ally when using Aid Another to improve the ally\'s Armor Class"',
   'Intensified Spell':
     'Section=magic ' +
-    'Note="May spend +1 spell slot to raise the spell damage cap by 5 HD"',
+    'Note="Can cast a spell using a spell slot 1 level higher than normal to raise the spell damage cap by 5 HD"',
   'Ironguts':
     'Section=save,skill ' +
     'Note=' +
       '"+2 vs. ingested poisons, nauseated, and sickened",' +
-      '"+2 Survival (find food for self)"',
-  'Ironhide':'Section=combat Note="+1 Armor Class"',
-  'Keen Scent':'Section=feature Note="Has Scent feature"',
+      '"+2 Survival to find food for self"',
+  'Ironhide':'Section=combat Note="+1 natural armor bonus to Armor Class"',
+  'Keen Scent':'Section=feature Note="Has the Scent feature"',
   'Ki Throw':
     'Section=feature ' +
-    'Note="May throw foe into an adjacent unoccupied square w/out provoking AOO after a successful unarmed trip"',
+    'Note="Successful unarmed Trip against a %{size} or smaller creature allows throwing the target into an adjacent unoccupied square without provoking AOO"',
   'Leaf Singer':
-    'Section=feature ' +
-    'Note="Dbl range or area of effect of audible Bardic Performance in forest/+2 Bardic Performance DC vs. feys"',
+    'Section=skill ' +
+    'Note="Doubles the range or area of effect of audible Bardic Performance in forests/+2 Bardic Performance DC vs. feys"',
   'Light Step':
     'Section=ability ' +
     'Note="Treats difficult terrain as normal terrain in natural environments"',
   'Lingering Performance':
     'Section=feature ' +
-    'Note="Bardic Performance effects continue for 2 rd after performance ends"',
+    'Note="Bardic Performance effects continue for 2 rd after the performance ends; starting a new Bardic Performance ends"',
   'Lingering Spell':
     'Section=magic ' +
-    'Note="May spend +1 spell slot to cast an instantaneous spell w/duration 1"',
+    'Note="Can cast an instantaneous spell using a spell slot 1 level higher than normal to have its effects last until the start of the next turn"',
   'Lookout':
     'Section=combat ' +
-    'Note="When an adjacent ally has this feat, may take move and standard actions in the surprise round if both self and ally can act; if only ally can act, self gains a surprise round action after ally"',
-  'Low Profile':'Section=combat Note="+1 Armor Class vs. ranged"',
+    'Note="When an adjacent ally also has this feat, allows taking a full-rd action or a move and standard action during the surprise round when both self and the ally can act; if only the ally can act, allows taking a surprise round action immediately after the ally"',
+  'Low Profile':
+    'Section=combat ' +
+    'Note="+1 dodge bonus to Armor Class vs. ranged attacks/Does not provide others with soft cover vs. ranged attacks"',
   'Lucky Halfling':
-    'Section=save Note="R30\' May reroll an ally saving throw 1/dy"',
+    'Section=save Note="R30\' Can reroll an ally saving throw once per day"',
   'Major Spell Expertise':
     'Section=magic ' +
     'Note="May use %V chosen spell of 5th level or lower as a spell-like ability 2/dy"',
@@ -5262,22 +5301,22 @@ PFAPG.FEATURES = {
     'Section=combat,combat ' +
     'Note=' +
       '"+%V CMD",' +
-      '"+2 Armor Class vs. crit"',
+      '"+%{$\'combatNotes.shieldSpecialization(Buckler)?4:2} Armor Class vs. crit"',
   'Shield Specialization (Heavy)':
     'Section=combat,combat ' +
     'Note=' +
       '"+%V CMD",' +
-      '"+2 Armor Class vs. crit"',
+      '"+%{$\'combatNotes.shieldSpecialization(Heavy)?4:2} Armor Class vs. crit"',
   'Shield Specialization (Light)':
     'Section=combat,combat ' +
     'Note=' +
       '"+%V CMD",' +
-      '"+2 Armor Class vs. crit"',
+      '"+%{$\'combatNotes.shieldSpecialization(Light)?4:2} Armor Class vs. crit"',
   'Shield Specialization (Tower)':
     'Section=combat,combat ' +
     'Note=' +
       '"+%V CMD",' +
-      '"+2 Armor Class vs. crit"',
+      '"+%{$\'combatNotes.shieldSpecialization(Tower)?4:2} Armor Class vs. crit"',
   'Shield Wall':
     'Section=combat ' +
     'Note="+1 shield Armor Class bonus when an adjacent ally has this feat and a buckler or light shield; +2 w/a heavy or tower shield"',
@@ -10995,10 +11034,6 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
       'monkFeatures.Monk Of The Four Winds', '?', null,
       classLevel, '=', null
     );
-    rules.defineRule('combatNotes.elementalFist',
-      '', '=', '1',
-      'fourWindsLevel', '+', 'Math.floor(source / 5)'
-    );
     rules.defineRule('selectableFeatureCount.Monk (Aspect)',
       'features.Monk Of The Four Winds', '?', null,
       classLevel, '=', 'source>=17 ? 1 : null'
@@ -12094,8 +12129,8 @@ PFAPG.featRulesExtra = function(rules, name) {
       (rules, 'Claws', 'Unarmed', 'Unarmed', 'd4', 20, 2, null, ['Natural']);
   } else if(name == 'Aspect Of The Beast (Night Senses)') {
     rules.defineRule('featureNotes.aspectOfTheBeast(NightSenses)',
-      '', '=', '"x2 normal distance in poor light"',
-      'features.Low-Light Vision', '=', '"30\' b/w vision in darkness"',
+      '', '=', '"Can see double the normal distance in poor light"',
+      'features.Low-Light Vision', '=', '"R30\' has black and white vision in complete darkness"',
       'features.Darkvision', '=', '"+30\' Darkvision"'
     );
   } else if(name == 'Breadth Of Experience') {
@@ -12104,35 +12139,6 @@ PFAPG.featRulesExtra = function(rules, name) {
         rules.defineRule
           ('skillModifier.' + s, 'skillNotes.breadthOfExperience', '+', '2');
     });
-  } else if((matchInfo = name.match(/^Elemental Focus .(Acid|Cold|Electricity|Fire).$/)) != null) {
-    let energy = matchInfo[1];
-    rules.defineRule('magicNotes.elementalFocus(' + energy + ')',
-      '', '=', '1',
-      'magicNotes.greaterElementalFocus(' + energy + ')', '+', '1'
-    );
-  } else if(name == 'Elemental Fist') {
-    rules.defineRule('combatNotes.elementalFist', '', '=', '1');
-    rules.defineRule('combatNotes.elementalFist.1',
-      'features.Elemental Fist', '?', null,
-      'level', '=', 'Math.floor(source / 4)',
-      'combatNotes.elementalFist.2', '^', null
-    );
-    rules.defineRule('combatNotes.elementalFist.2',
-      'features.Elemental Fist', '?', null,
-      'levels.Monk', '=', null,
-      'combatNotes.elementalFist.3', '+', 'Math.floor(source / 4)'
-    );
-    rules.defineRule('combatNotes.elementalFist.3',
-      'features.Elemental Fist', '?', null,
-      'level', '=', null,
-      'levels.Monk', '+', '-source'
-    );
-  } else if(name == 'Expanded Arcana') {
-    rules.defineRule
-      ('magicNotes.expandedArcana', 'feats.Expanded Arcana', '=', null);
-    rules.defineRule('magicNotes.expandedArcana.1',
-      'feats.Expanded Arcana', '=', 'source * 2'
-    );
   } else if(name == 'Extra Bombs') {
     rules.defineRule('combatNotes.bomb', 'combatNotes.extraBombs', '+', null);
     rules.defineRule
@@ -12143,26 +12149,23 @@ PFAPG.featRulesExtra = function(rules, name) {
     rules.defineRule
       ('featureNotes.extraDiscovery', 'feats.Extra Discovery', '=', null);
   } else if(name == 'Extra Hex') {
-    rules.defineRule('featureNotes.hex', 'featureNotes.extraHex', '+', null);
     rules.defineRule('featureNotes.extraHex', 'feats.Extra Hex', '=', null);
+    rules.defineRule('featureNotes.hex', 'featureNotes.extraHex', '+', null);
   } else if(name == 'Extra Rage Power') {
     rules.defineRule
-      ('featureNotes.ragePowers', 'featureNotes.extraRagePower', '+', null);
-    rules.defineRule
       ('featureNotes.extraRagePower', 'feats.Extra Rage Power', '=', null);
+    rules.defineRule
+      ('featureNotes.ragePowers', 'featureNotes.extraRagePower', '+', null);
   } else if(name == 'Extra Revelation') {
     rules.defineRule
-      ('featureNotes.revelation', 'featureNotes.extraRevelation', '+', null);
-    rules.defineRule
       ('featureNotes.extraRevelation', 'feats.Extra Revelation', '=', null);
+    rules.defineRule
+      ('featureNotes.revelation', 'featureNotes.extraRevelation', '+', null);
   } else if(name == 'Extra Rogue Talent') {
     rules.defineRule
-      ('featureNotes.rogueTalents', 'featureNotes.extraRogueTalent', '+', null);
-    rules.defineRule
       ('featureNotes.extraRogueTalent', 'feats.Extra Rogue Talent', '=', null);
-  } else if(name == 'Favored Defense') {
     rules.defineRule
-      ('combatNotes.favoredDefense', 'feats.Favored Defense', '=', null);
+      ('featureNotes.rogueTalents', 'featureNotes.extraRogueTalent', '+', null);
   } else if(name == 'Improved Stonecunning') {
     rules.defineRule
       ('skillNotes.stonecunning', 'skillNotes.improvedStonecunning', '+', '2');
