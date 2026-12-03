@@ -3227,7 +3227,7 @@ PFAPG.FEATURES = {
     'Section=combat,feature ' +
     'Note=' +
       '"Min 1 drunken Ki Point allows spending 1 Ki Point to move 5\' as a swift action w/out provoking AOO",' +
-      '"Can use a %{featureNotes.fastDrinker?\'swift\':\'standard\'} action to gains %V drunken Ki Points for 1 hr from an alcoholic drink (%{(levels.Monk-1)//2} max)"',
+      '"Can use a %{featureNotes.fastDrinker?\'swift\':\'standard\'} action to gain %V drunken Ki Points for 1 hr from an alcoholic drink (%{(levels.Monk-1)//2} max)"',
   'Drunken Resilience':
     'Section=combat ' +
     'Note="Min 1 drunken Ki Point gives DR %{(levels.Monk-10)//3}/-"',
@@ -4886,7 +4886,7 @@ PFAPG.FEATURES = {
     'Note="Can sacrifice a spell slot to gain a deflection bonus to Armor Class equal to the slot level for 1 rd"',
   'Arcane Talent':
     'Section=magic ' +
-    'Note="Can cast a chosen Talent0 spell as a spell-like ability 3 times per day"',
+    'Note="Can use a chosen Talent0 spell as a spell-like ability 3 times per day"',
   'Aspect Of The Beast (Claws Of The Beast)':
     'Section=combat Note="Has claws that inflict 1d%{size==\'Small\'?3:4} HP"',
   'Aspect Of The Beast (Night Senses)':'Section=feature Note="%V"',
@@ -4912,7 +4912,7 @@ PFAPG.FEATURES = {
   'Breadth Of Experience':
     'Section=skill,skill ' +
     'Note=' +
-      '"+2 Knowledge/+2 Profession",' +
+      '"+2 all Knowledge/+2 all Profession",' +
       '"Can use Knowledge and Profession untrained"',
   'Bull Rush Strike':
     'Section=combat ' +
@@ -4947,7 +4947,7 @@ PFAPG.FEATURES = {
       '"Choice of 2 Intelligence, Wisdom, or Charisma skills are class skills"',
   'Covering Defense':
     'Section=combat ' +
-    'Note="Total defense action gives to an adjacent ally a +%{armorClassArmorModifier} cover bonus to Armor Class until the beginning of the next turn"',
+    'Note="Total defense action gives to an adjacent ally a +%{armorClassShieldModifier} cover bonus to Armor Class until the beginning of the next turn"',
   'Crippling Critical':
     'Section=combat ' +
     'Note="Critical hits reduce the target\'s speed by half for 1 min (save Fortitude DC %{10+baseAttack} effects last for 1d4 rd)"',
@@ -5048,7 +5048,7 @@ PFAPG.FEATURES = {
   'Fast Drinker':'Section=feature Note="Has increased Drunken Ki effects"',
   'Fast Healer':
     'Section=combat ' +
-    'Note="Regains %{constitutionModifier//2>?1} additional hit points from natural or magical healing"',
+    'Note="Regains %{constitutionModifier//2>?1} additional hit point%{constitutionModifier>3?\'s\':\'\'} from natural or magical healing"',
   'Favored Defense':
     'Section=combat ' +
     'Note="Adds half of favored enemy bonus to Armor Class and CMD vs. %{$\'feats.Favored Defense\'} chosen favored %{$\'feats.Favored Defense\'>1?\'enemies\':\'enemy\'}"',
@@ -5184,7 +5184,7 @@ PFAPG.FEATURES = {
   'Ironhide':'Section=combat Note="+1 natural armor bonus to Armor Class"',
   'Keen Scent':'Section=feature Note="Has the Scent feature"',
   'Ki Throw':
-    'Section=feature ' +
+    'Section=combat ' +
     'Note="Successful unarmed Trip against a %{size} or smaller creature allows throwing the target into an adjacent unoccupied square without provoking AOO"',
   'Leaf Singer':
     'Section=skill ' +
@@ -5208,26 +5208,29 @@ PFAPG.FEATURES = {
     'Section=save Note="R30\' Can reroll an ally saving throw once per day"',
   'Major Spell Expertise':
     'Section=magic ' +
-    'Note="May use %V chosen spell of 5th level or lower as a spell-like ability 2/dy"',
+    'Note="Can use %{$\'features.Major Spell Expertise\'} chosen spell%{$\'features.Major Spell Expertise\'>1?\'s\':\'\'} of up to level 5 as %{$\'features.Major Spell Expertise\'>1?\'spell-like abilities\':\'a spell-like ability\'} 2 times per day"',
   'Master Alchemist':
     'Section=skill,skill ' +
     'Note=' +
       '"+2 Craft (Alchemy)",' +
-      '"May create %{intelligenceModifier>?1} potion doses simultaneously/May craft alchemical items for 1/10 cost"',
+      '"Can create %{intelligenceModifier>?1} potion dose%{intelligenceModifier>1?\'s\':\'\'} simultaneously/Can use an alchemical item\'s GP value directly, instead of multiplying it by 10, when determing Crafting progress"',
   'Merciful Spell':
-    'Section=magic Note="May cast spells to inflict nonlethal damage"',
+    'Section=magic Note="Can cast spells to inflict nonlethal damage"',
   'Minor Spell Expertise':
     'Section=magic ' +
-    'Note="May use %V chosen spell of 1st level as a spell-like ability 2/dy"',
+    'Note="Can use %{$\'features.Minor Spell Expertise\'} chosen level 1 spell%{$\'features.Minor Spell Expertise\'>1?\'s\':\'\'} 5 as %{$\'features.Minor Spell Expertise\'>1?\'spell-like abilities\':\'a spell-like ability\'} 2 times per day"',
   'Missile Shield':
-    'Section=combat Note="Suffers no damage from a ranged hit 1/rd"',
+    'Section=combat ' +
+    'Note="Can use a shield to deflect a ranged hit once per rd"',
   'Mounted Shield':
-    'Section=combat Note="+%V mount Armor Class and Ride checks to avoid mount damage"',
+    'Section=combat ' +
+    'Note="+%V mount Armor Class%{combatNotes.mountedCombat?\' and Ride checks to negate a hit on mount\':\'\'}"',
   'Mounted Skirmisher':
-    'Section=combat Note="May take a full-attack action during mount move"',
+    'Section=combat ' +
+    'Note="Can take a full-attack action after mount moves its Speed"',
   'Outflank':
     'Section=combat ' +
-    'Note="+4 flanking attack when an ally has this feat; crit gives ally AOO"',
+    'Note="Gains an additional +2 flanking bonus when the flanking ally also has this feat, and a critical hit gives the ally an AOO"',
   'Paired Opportunists':
     'Section=combat ' +
     'Note="+4 AOO and may share ally AOO when an adjacent ally has this feat and threatens the same foe"',
@@ -5301,22 +5304,22 @@ PFAPG.FEATURES = {
     'Section=combat,combat ' +
     'Note=' +
       '"+%V CMD",' +
-      '"+%{$\'combatNotes.shieldSpecialization(Buckler)?4:2} Armor Class vs. crit"',
+      '"+%{$\'combatNotes.shieldSpecialization(Buckler)\'?4:2} Armor Class vs. crit"',
   'Shield Specialization (Heavy)':
     'Section=combat,combat ' +
     'Note=' +
       '"+%V CMD",' +
-      '"+%{$\'combatNotes.shieldSpecialization(Heavy)?4:2} Armor Class vs. crit"',
+      '"+%{$\'combatNotes.shieldSpecialization(Heavy)\'?4:2} Armor Class vs. crit"',
   'Shield Specialization (Light)':
     'Section=combat,combat ' +
     'Note=' +
       '"+%V CMD",' +
-      '"+%{$\'combatNotes.shieldSpecialization(Light)?4:2} Armor Class vs. crit"',
+      '"+%{$\'combatNotes.shieldSpecialization(Light)\'?4:2} Armor Class vs. crit"',
   'Shield Specialization (Tower)':
     'Section=combat,combat ' +
     'Note=' +
       '"+%V CMD",' +
-      '"+%{$\'combatNotes.shieldSpecialization(Tower)?4:2} Armor Class vs. crit"',
+      '"+%{$\'combatNotes.shieldSpecialization(Tower)\'?4:2} Armor Class vs. crit"',
   'Shield Wall':
     'Section=combat ' +
     'Note="+1 shield Armor Class bonus when an adjacent ally has this feat and a buckler or light shield; +2 w/a heavy or tower shield"',
@@ -12171,10 +12174,6 @@ PFAPG.featRulesExtra = function(rules, name) {
       ('skillNotes.stonecunning', 'skillNotes.improvedStonecunning', '+', '2');
   } else if(name == 'Keen Scent') {
     rules.defineRule('features.Scent', 'featureNotes.keenScent', '=', '1');
-  } else if(name == 'Major Spell Expertise') {
-    rules.defineRule('magicNotes.majorSpellExpertise',
-      'feats.Major Spell Expertise', '=', null
-    );
   } else if(name == 'Minor Spell Expertise') {
     rules.defineRule('magicNotes.minorSpellExpertise',
       'feats.Minor Spell Expertise', '=', null
