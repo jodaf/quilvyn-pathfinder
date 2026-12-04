@@ -5233,105 +5233,111 @@ PFAPG.FEATURES = {
     'Note="Gains an additional +2 flanking bonus when the flanking ally also has this feat, and a critical hit gives the ally an AOO"',
   'Paired Opportunists':
     'Section=combat ' +
-    'Note="+4 AOO and may share ally AOO when an adjacent ally has this feat and threatens the same foe"',
-  'Parry Spell':'Section=magic Note="Countered spell turns back on caster"',
+    'Note="+4 AOO when an adjacent ally also has this feat, and can make an AOO after the ally when both threaten the same foe"',
+  'Parry Spell':
+    'Section=magic Note="Countered spells turn back on their casters"',
   'Parting Shot':
     'Section=combat ' +
-    'Note="May make a ranged attack during withdraw action 1/encounter"',
+    'Note="Can make a ranged attack during a withdraw action once per encounter"',
   'Pass For Human':
-    'Section=skill Note="+10 Disguise (pass as human); may take 10 on check"',
+    'Section=skill ' +
+    'Note="+10 Disguise to pass as human and can take 10 on the check"',
   'Perfect Strike':
     'Section=combat ' +
-    'Note="May use the best of %V rolls when attacking w/a %1 %2/dy"',
+    'Note="Can use the best of %{2+((weaponAdeptLevel||0)>9?1:0)} rolls, using the other as needed for a critical confirmation roll, when attacking with a %{$\'features.Zen Archer\'?\'bow\':\'kama, nunchaku, quarterstaff, sai, siangham\'}, %{(levels.Monk||0)+(level-(levels.Monk||0))//4} time%{levels.Monk>1||level>7||(levels.Monk==1&&level>4)?\'s\':\'\'} per day"',
   'Persistent Spell':
     'Section=magic ' +
-    'Note="May spend +2 spell slot to force target to take worse of 2 saving throws"',
+    'Note="Can cast a spell using a spell slot 2 levels higher than normal to force the target to take the worse of 2 saving throws"',
   'Point-Blank Master':
     'Section=combat ' +
-    'Note="Using chosen ranged weapon while threatened provokes no AOO"',
-  'Practiced Tactician':
-    'Section=combat Note="May use Tactician feature +%V/dy"',
+    'Note="Using a chosen ranged weapon while threatened provokes no AOO"',
+  'Practiced Tactician':'Section=combat Note="Has increased Tactician effects"',
   'Precise Strike':
-    'Section=combat Note="+1d6 HP damage when flanking ally has this feat"',
+    'Section=combat ' +
+    'Note="Inficts +1d6 HP damage when flanking ally also has this feat"',
   'Preferred Spell':
     'Section=magic ' +
-    'Note="May cast %V chosen spell in place of prepared spell"',
+    'Note="Can cast %V chosen spell%{magicNotes.preferredSpells>1?\'s\':\'\'} in place of a prepared spell"',
   'Punishing Kick':
     'Section=combat ' +
-    'Note="Successful kick attack inflicts choice of %V\' push or %{$\'features.Hungry Ghost Monk\' ? \\"5\' push and \\" : \'\'}knocked prone (DC %{10+level//2+wisdomModifier} negates) %1/dy"',
+    'Note="Successful kick attack inflicts a choice of a %V\' Push or %{$\'features.Hungry Ghost Monk\' ? \\"a 5\' push and \\" : \'\'}knocked prone (save Fortitude DC %{10+level//2+wisdomModifier} negates) %{(levels.Monk||0)+(level-(levels.Monk||0))//4} time{levels.Monk>1||level>7||(levels.Monk==1&&level)>4?\'s\':\'\'} per day"',
   'Pushing Assault':
     'Section=combat ' +
-    'Note="May trade Power Attack damage bonus for 5\' push (crit 10\')"',
+    'Note="Successful Power Attack can push the target 5\', or 10\' on a critical hit, instead of inflicting additional damage"',
   'Racial Heritage':
     'Section=feature ' +
-    'Note="Counts as both human and chosen race for racial effects"',
+    'Note="Counts as both human and a chosen race for racial effects"',
   'Raging Vitality':
     'Section=combat ' +
-    'Note="+2 Constitution during rage; rage continues while unconscious"',
+    'Note="+2 Constitution during rage, and rage continues while unconscious"',
   'Ray Shield':
-    'Section=combat Note="Shield absorbs damage from a ranged touch attack hit 1/rd"',
+    'Section=combat ' +
+    'Note="Can use a shield to absorb damage from a ranged touch attack hit once per rd"',
   'Razortusk':
-    'Section=combat Note="Bite inflicts 1d4+%{strengthModifier} HP damage"',
+    'Section=combat ' +
+    'Note="Bite inflicts 1d4+%{strengthModifier} HP, or 1d4+%{strengthModifier//2} HP as part of a full-attack action"',
   'Reach Spell':
     'Section=magic ' +
-    'Note="May cast touch, close, or medium range spell at longer range; uses +1 spell slot/range increase"',
+    'Note="Can cast a spell with increased range; requires using a slot 1 level higher per range increment increase"',
   'Rending Claws':
     'Section=combat ' +
-    'Note="Second claw hit in 1 rd inflicts +1d6 HP damage 1/rd"',
+    'Note="Second claw hit in a turn inflicts +1d6 HP once per rd"',
   'Repositioning Strike':
-    'Section=combat Note="May move foe w/crit confirm that exceeds foe CMD"',
+    'Section=combat ' +
+    'Note="Can Reposition a foe with a melee critical hit that exceeds its CMD"',
   'Saving Shield':
-    'Section=combat Note="May use shield to give an adjacent ally +2 Armor Class"',
+    'Section=combat ' +
+    'Note="Can use an immediate reaction with a shield to give an adjacent ally a +2 shield bonus to Armor Class"',
   'Second Chance':
     'Section=combat ' +
-    'Note="May forego additional attacks of a full-attack action to reroll a miss on the first attack"',
+    'Note="Can forego additional attacks of a full-attack action to reroll a miss on the first attack"',
   'Selective Spell':
     'Section=magic ' +
     // Can't incorporate ability modifier value, since feat can be applied to
     // spells from different sources.
-    'Note="May spend +1 spell slot to protect creatures in spell effect area from damage"',
+    'Note="Can cast an instantaneous spell with an area effect using a spell slot 1 level higher than normal to protect creatures in area from damage"',
   'Shadow Strike':
     'Section=combat ' +
-    'Note="May inflict precision damage on targets w/concealment"',
+    'Note="Can inflict precision damage on targets with concealment"',
   'Shared Insight':
     'Section=skill ' +
-    'Note="R30\' May use move to give allies +2 Perception for %{wisdomModifier>?1} rd"',
-  'Sharp Senses':'Section=skill Note="Increased Keen Senses effects"',
+    'Note="R30\' Can use a move action to give allies +2 Perception for %{wisdomModifier>?1} rd"',
+  'Sharp Senses':'Section=skill Note="Has increased Keen Senses effects"',
   'Shield Of Swings':
     'Section=combat ' +
-    'Note="May reduce two-handed weapon full-attack action damage by half to gain +4 Armor Class and CMD"',
+    'Note="Can reduce two-handed weapon full-attack action damage by half to gain a +4 shield bonus to Armor Class and CMD"',
   'Shield Specialization (Buckler)':
     'Section=combat,combat ' +
     'Note=' +
       '"+%V CMD",' +
-      '"+%{$\'combatNotes.shieldSpecialization(Buckler)\'?4:2} Armor Class vs. crit"',
+      '"+%{$\'combatNotes.greaterShieldSpecialization(Buckler)\'?4:2} Armor Class vs. critical confirmation"',
   'Shield Specialization (Heavy)':
     'Section=combat,combat ' +
     'Note=' +
       '"+%V CMD",' +
-      '"+%{$\'combatNotes.shieldSpecialization(Heavy)\'?4:2} Armor Class vs. crit"',
+      '"+%{$\'combatNotes.greaterShieldSpecialization(Heavy)\'?4:2} Armor Class vs. critical confirmation"',
   'Shield Specialization (Light)':
     'Section=combat,combat ' +
     'Note=' +
       '"+%V CMD",' +
-      '"+%{$\'combatNotes.shieldSpecialization(Light)\'?4:2} Armor Class vs. crit"',
+      '"+%{$\'combatNotes.greaterShieldSpecialization(Light)\'?4:2} Armor Class vs. critical confirmation"',
   'Shield Specialization (Tower)':
     'Section=combat,combat ' +
     'Note=' +
       '"+%V CMD",' +
-      '"+%{$\'combatNotes.shieldSpecialization(Tower)\'?4:2} Armor Class vs. crit"',
+      '"+%{$\'combatNotes.greaterShieldSpecialization(Tower)\'?4:2} Armor Class vs. critical confirmation"',
   'Shield Wall':
     'Section=combat ' +
-    'Note="+1 shield Armor Class bonus when an adjacent ally has this feat and a buckler or light shield; +2 w/a heavy or tower shield"',
+    'Note="+1 shield bonus to Armor Class when an adjacent ally also has this feat and a buckler or light shield, or +2 if the ally has a heavy or tower shield"',
   'Shielded Caster':
     'Section=magic ' +
-    'Note="+4 concentration when an adjacent ally has this feat and no shield, +5 w/a buckler or light shield, +6 w/a heavy or tower shield/Suffer half concentration DC from foe Disruptive or similar feature"',
+    'Note="+4 concentration when an adjacent ally also has this feat and no shield, +5 if the ally has a buckler or light shield, +6 if the ally has a heavy or tower shield, or half the bonus if the foe has Disruptive or similar feature"',
   'Sickening Spell':
     'Section=magic ' +
-    'Note="May spend +2 spell slot to sicken target (spell save or Fortitude negates) for spell level rd"',
+    'Note="Can cast a damaging spell using a spell slot 2 levels higher than normal to have it also inflict sickened for a number of rd equal to the spell level (<b>save</b> negates&mdash;the spell save if it allows one and Fortitude otherwise)"',
   'Sidestep':
     'Section=combat ' +
-    'Note="May move 5\' w/in threatened area w/out provoking AOO after a foe miss; suffers -5\' move next rd"',
+    'Note="Can move 5\' after a foe miss, staying within its threatened area, without provoking AOO; requires foregoing a 5\' step or subtracting 5\' from movement during the next turn"',
   'Smash':
     'Section=ability,combat ' +
     'Note=' +
@@ -5339,16 +5345,16 @@ PFAPG.FEATURES = {
       '"Attacks on inanimate, unattended objects ignore 5 points of hardness"',
   'Smell Fear':
     'Section=skill ' +
-    'Note="+4 Perception (smell shaken, frightened, and panicked creatures); may use Perception instead of Sense Motive with such creatures"',
+    'Note="+4 Perception to smell shaken, frightened, and panicked creatures, and can use Perception instead of Sense Motive with such creatures"',
   'Sociable':
     'Section=skill ' +
-    'Note="R30\' May use move to give allies +2 Diplomacy for %{charismaModifier>?1} rd"',
+    'Note="R30\' Can use a move action to give allies +2 Diplomacy for %{charismaModifier>?1} rd"',
   'Spell Perfection':
     'Section=magic ' +
-    'Note="May use metamagic feat for one chosen spell w/out cost; spell gains dbl other feat bonuses"',
+    'Note="Can use a metamagic feat for a chosen spell without changing its level or casting time, and the spell gains double bonuses from other feats"',
   'Spider Step':
     'Section=ability ' +
-    'Note="May move %{levels.Monk//2*5<?50}\' across walls, ceiling, and unsupportive surfaces for 1 rd"',
+    'Note="Can move %{levels.Monk//2*5<?50}\' across walls, ceilings, and unsupportive surfaces for 1 rd"',
   'Stabbing Shot':
     'Section=combat ' +
     'Note="May use first bow attack of a full-attack action to stab and push an adjacent foe 5\'; all attacks suffer -2 penalty"',
@@ -11081,8 +11087,6 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     rules.defineRule('monkHasEvasion',
       'weaponAdeptLevel', '=', 'source<9 ? 0 : null'
     );
-    rules.defineRule
-      ('combatNotes.perfectStrike', 'weaponAdeptLevel', '+', 'source>=10 ? 1 : null');
     rules.defineRule('featCounts.General',
       'featureNotes.wayOfTheWeaponMaster', '+', '1',
       'featureNotes.wayOfTheWeaponMaster.1', '+', 'source.includes("+1") ? 1 : null'
@@ -11093,7 +11097,6 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     );
 
     // Zen Archer
-    // combatNotes.perfectStrike as Weapon Adept
     rules.defineRule('combatNotes.zenArchery',
       'wisdomModifier', '=', null,
       'dexterityModifier', '+', '-source'
@@ -12183,28 +12186,6 @@ PFAPG.featRulesExtra = function(rules, name) {
       'shield', '=', 'source=="None" ? 0 : source.match(/Heavy/) ? 2 : source.match(/Tower/) ? 4 : 1',
       'combatNotes.shieldFocus', '+', '1',
       'combatNotes.greaterShieldFocus', '+', '1'
-    );
-  } else if(name == 'Perfect Strike') {
-    rules.defineRule('combatNotes.perfectStrike', '', '=', '2');
-    rules.defineRule('combatNotes.perfectStrike.1',
-      'features.Perfect Strike', '?', null,
-      '', '=', '"kama, nunchaku, quarterstaff, sai, or siangham"',
-      'features.Zen Archer', '=', '"bow"'
-    );
-    rules.defineRule('combatNotes.perfectStrike.2',
-      'features.Perfect Strike', '?', null,
-      'level', '=', 'Math.floor(source / 4)',
-      'combatNotes.perfectStrike.3', '^', null
-    );
-    rules.defineRule('combatNotes.perfectStrike.3',
-      'features.Perfect Strike', '?', null,
-      'levels.Monk', '=', null,
-      'combatNotes.perfectStrike.4', '+', 'Math.floor(source / 4)'
-    );
-    rules.defineRule('combatNotes.perfectStrike.4',
-      'features.Perfect Strike', '?', null,
-      'level', '=', null,
-      'levels.Monk', '+', '-source'
     );
   } else if(name == 'Point-Blank Master') {
     let allWeapons = rules.getChoices('weapons');
