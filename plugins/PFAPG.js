@@ -1073,7 +1073,7 @@ PFAPG.FEATURES = {
     'Note="R30\' Can use a standard action to give self and allies an immediate move, +2 melee attack, and a +2 dodge bonus to Armor Class for 1 rd, once per combat"',
   'Aid Allies (Cavalier)':
     'Section=combat ' +
-    'Note="Using Aid Another gives the ally +%{(levels.Cavalier+4)//6+2} to its Armor Class, attack, save, or skill check"',
+    'Note="Using aid another gives the ally +%{(levels.Cavalier+4)//6+2} to its Armor Class, attack, save, or skill check"',
   'Order Of The Dragon':
     'Section=combat,feature,skill,skill ' +
     'Note=' +
@@ -1977,7 +1977,7 @@ PFAPG.FEATURES = {
   'Coven Hex':
     'Section=combat,feature ' +
     'Note=' +
-      '"R30\' Can use Aid Another to give a target with the Coven hex +1 caster level for 1 rd",' +
+      '"R30\' Can use aid another to give a target with the Coven hex +1 caster level for 1 rd",' +
       '"Can participate in a hag coven"',
   'Disguise Hex':
     'Section=magic ' +
@@ -4905,7 +4905,7 @@ PFAPG.FEATURES = {
     'Note="Can suffer -5 attacks and combat maneuver checks until the start of the next turn to have hits also inflict 1d4 HP bleed per rd (magical healing or a DC 15 Heal ends)"',
   'Bodyguard':
     'Section=combat ' +
-    'Note="Can use an AOO when an adjacent ally is attacked for an Aid Another action that gives it +2 Armor Class"',
+    'Note="Can use an AOO when an adjacent ally is attacked for an aid another action that gives it +2 Armor Class"',
   'Bouncing Spell':
     'Section=magic ' +
     'Note="Can cast a spell using a spell slot 1 level higher than normal to allow redirecting it to a second target if it fails to affect the first"',
@@ -5172,7 +5172,7 @@ PFAPG.FEATURES = {
     'Section=skill Note="Has increased Stonecunning effects"',
   "In Harm's Way":
     'Section=combat ' +
-    'Note="Can suffer all the damage from an attack aimed at an adjacent ally when using Aid Another to improve the ally\'s Armor Class"',
+    'Note="Can suffer all the damage from an attack aimed at an adjacent ally when using aid another to improve the ally\'s Armor Class"',
   'Intensified Spell':
     'Section=magic ' +
     'Note="Can cast a spell using a spell slot 1 level higher than normal to raise the spell damage cap by 5 HD"',
@@ -5244,7 +5244,7 @@ PFAPG.FEATURES = {
     'Note="+10 Disguise to pass as human and can take 10 on the check"',
   'Perfect Strike':
     'Section=combat ' +
-    'Note="Can use the best of %{2+((weaponAdeptLevel||0)>9?1:0)} rolls, using the other as needed for a critical confirmation roll, when attacking with a %{$\'features.Zen Archer\'?\'bow\':\'kama, nunchaku, quarterstaff, sai, siangham\'}, %{(levels.Monk||0)+(level-(levels.Monk||0))//4} time%{levels.Monk>1||level>7||(levels.Monk==1&&level>4)?\'s\':\'\'} per day"',
+    'Note="Can use the best of %{2+((weaponAdeptLevel||0)>9?1:0)} rolls, using the other as needed for a critical confirmation roll, when attacking with a %{$\'features.Zen Archer\'?\'bow\':\'kama, nunchaku, quarterstaff, sai, or siangham\'} %{(levels.Monk||0)+(level-(levels.Monk||0))//4} time%{levels.Monk>1||level>7||(levels.Monk==1&&level>4)?\'s\':\'\'} per day"',
   'Persistent Spell':
     'Section=magic ' +
     'Note="Can cast a spell using a spell slot 2 levels higher than normal to force the target to take the worse of 2 saving throws"',
@@ -5254,13 +5254,13 @@ PFAPG.FEATURES = {
   'Practiced Tactician':'Section=combat Note="Has increased Tactician effects"',
   'Precise Strike':
     'Section=combat ' +
-    'Note="Inficts +1d6 HP damage when flanking ally also has this feat"',
+    'Note="Inficts +1d6 HP damage when a flanking ally also has this feat"',
   'Preferred Spell':
     'Section=magic ' +
-    'Note="Can cast %V chosen spell%{magicNotes.preferredSpells>1?\'s\':\'\'} in place of a prepared spell"',
+    'Note="Can choose %V spell%{magicNotes.preferredSpells>1?\'s\':\'\'} that can be cast in place of a prepared spell"',
   'Punishing Kick':
     'Section=combat ' +
-    'Note="Successful kick attack inflicts a choice of a %V\' Push or %{$\'features.Hungry Ghost Monk\' ? \\"a 5\' push and \\" : \'\'}knocked prone (save Fortitude DC %{10+level//2+wisdomModifier} negates) %{(levels.Monk||0)+(level-(levels.Monk||0))//4} time{levels.Monk>1||level>7||(levels.Monk==1&&level)>4?\'s\':\'\'} per day"',
+    'Note="Successful kick attack inflicts a choice of a %V\' Push or %{$\'features.Hungry Ghost Monk\'?\\"a 5\' push and \\":\'\'}knocked prone (save Fortitude DC %{10+level//2+wisdomModifier} negates) %{(levels.Monk||0)+(level-(levels.Monk||0))//4} time%{levels.Monk>1||level>7||(levels.Monk==1&&level)>4?\'s\':\'\'} per day"',
   'Pushing Assault':
     'Section=combat ' +
     'Note="Successful Power Attack can push the target 5\', or 10\' on a critical hit, instead of inflicting additional damage"',
@@ -5275,10 +5275,10 @@ PFAPG.FEATURES = {
     'Note="Can use a shield to absorb damage from a ranged touch attack hit once per rd"',
   'Razortusk':
     'Section=combat ' +
-    'Note="Bite inflicts 1d4+%{strengthModifier} HP, or 1d4+%{strengthModifier//2} HP as part of a full-attack action"',
+    'Note="Bite inflicts 1d4%{strengthModifier>0?\'+\'+strengthModifier:strengthModifier<0?strengthModifier:\'\'} HP, or 1d4%{strengthModifier>1?\'+\'+strengthModifier//2:strengthModifier<-1?strengthModifier:\'\'} HP as part of a full-attack action"',
   'Reach Spell':
     'Section=magic ' +
-    'Note="Can cast a spell with increased range; requires using a slot 1 level higher per range increment increase"',
+    'Note="Can cast a spell with increased range; requires using a spell slot 1 level higher than normal per range increment increase"',
   'Rending Claws':
     'Section=combat ' +
     'Note="Second claw hit in a turn inflicts +1d6 HP once per rd"',
@@ -5290,7 +5290,7 @@ PFAPG.FEATURES = {
     'Note="Can use an immediate reaction with a shield to give an adjacent ally a +2 shield bonus to Armor Class"',
   'Second Chance':
     'Section=combat ' +
-    'Note="Can forego additional attacks of a full-attack action to reroll a miss on the first attack"',
+    'Note="Can forego the additional attacks of a full-attack action to reroll a miss on the first attack"',
   'Selective Spell':
     'Section=magic ' +
     // Can't incorporate ability modifier value, since feat can be applied to
@@ -5331,7 +5331,7 @@ PFAPG.FEATURES = {
     'Note="+1 shield bonus to Armor Class when an adjacent ally also has this feat and a buckler or light shield, or +2 if the ally has a heavy or tower shield"',
   'Shielded Caster':
     'Section=magic ' +
-    'Note="+4 concentration when an adjacent ally also has this feat and no shield, +5 if the ally has a buckler or light shield, +6 if the ally has a heavy or tower shield, or half the bonus if the foe has Disruptive or similar feature"',
+    'Note="+4 concentration when an adjacent ally also has this feat and no shield, +5 if the ally has a buckler or light shield, or +6 if the ally has a heavy or tower shield; a foe who has Disruptive or a similar feature reduces the bonus by half"',
   'Sickening Spell':
     'Section=magic ' +
     'Note="Can cast a damaging spell using a spell slot 2 levels higher than normal to have it also inflict sickened for a number of rd equal to the spell level (<b>save</b> negates&mdash;the spell save if it allows one and Fortitude otherwise)"',
@@ -5357,77 +5357,80 @@ PFAPG.FEATURES = {
     'Note="Can move %{levels.Monk//2*5<?50}\' across walls, ceilings, and unsupportive surfaces for 1 rd"',
   'Stabbing Shot':
     'Section=combat ' +
-    'Note="May use first bow attack of a full-attack action to stab and push an adjacent foe 5\'; all attacks suffer -2 penalty"',
-  'Steel Soul':'Section=save Note="Increased Hardy effects"',
-  'Step Up And Strike':'Section=combat Note="May make AOO after Step Up"',
+    'Note="Can use the first bow attack of a full-attack action to stab and push an adjacent foe 5\'; all attacks suffer a -2 penalty"',
+  'Steel Soul':'Section=save Note="Has increased Hardy effects"',
+  'Step Up And Strike':
+    'Section=combat ' +
+    'Note="Can make a melee AOO after using Step Up or Following Step"',
   'Stone Sense':
     'Section=feature ' +
-    'Note="R10\' May sense location of creatures in contact with the ground"',
+    'Note="10\' tremorsense allows detecting creatures that are in contact with the ground"',
   'Stone Singer':
     'Section=feature ' +
-    'Note="Dbl range or area of effect of audible Bardic Performance underground, also affecting creatures w/tremorsense/+2 Bardic Performance DC vs. earth creatures"',
+    'Note="Audible Bardic Performance has double the normal range or area of effect underground and can affect deaf creatures with tremorsense/+2 Bardic Performance save DC vs. earth creatures"',
   'Stone-Faced':
     'Section=skill ' +
-    'Note="+4 Bluff (lying and concealing feelings or motives), foe suffers +5 Sense Motive DC"',
+    'Note="+4 Bluff to lie or conceal feelings or motives, and others have a 25 DC when using Sense Motive to get a hunch about self"',
   'Stunning Assault':
     'Section=combat ' +
-    'Note="May suffer -5 attack to inflict 1 rd stun (DC %{10+baseAttack} Fortitude negates)"',
+    'Note="Can suffer -5 attacks and combat maneuver checks until the start of the next turn to have melee attacks also inflict stunned for 1 rd (save Fortitude DC %{10+baseAttack} negates)"',
   "Summoner's Call":
     'Section=companion ' +
     'Note="Summoned eidolon gains choice of +2 Strength, Dexterity, or Constitution for 10 min"',
   'Sundering Strike':
     'Section=combat ' +
-    'Note="May damage foe weapon w/crit confirm that exceeds foe CMD"',
+    'Note="Can Sunder a foe\'s weapon with a melee critical hit that exceeds its CMD"',
   'Swap Places':
     'Section=combat ' +
-    'Note="May swap places w/an adjacent ally who has this feat; ally suffers no AOO"',
+    'Note="Can swap places with an adjacent ally who also has this feat; the ally provokes no AOO"',
   'Swift Aid':
     'Section=combat ' +
-    'Note="Aid another as a swift action gives ally +1 Armor Class or +1 on next attack"',
+    'Note="Can use a swift action for an aid another that gives the ally +1 Armor Class or +1 on its next attack"',
   'Taunt':
-    'Section=skill Note="May use Bluff w/out size penalty to demoralize foes"',
+    'Section=skill ' +
+    'Note="Can use Bluff to demoralize a foe, suffering no size penalty for being smaller than the target"',
   'Team Up':
     'Section=combat ' +
-    'Note="May use aid another as a move action when self and 2 allies threaten same foe"',
+    'Note="Can use a move action to aid another when self and 2 allies threaten the same foe"',
   'Teleport Tactician':
     'Section=combat ' +
-    'Note="Foe teleporting to or from a threatened square provokes AOO"',
+    'Note="Foes teleporting to or from a threatened square provoke AOO"',
   'Tenacious Transmutation':
     'Section=magic ' +
-    'Note="Self transmutation spell gains +2 DC to dispel, and effects continue 1 rd after a successful dispel"',
+    'Note="Self transmutation spells gain +2 DC to dispel, and their effects continue for 1 rd after a successful dispel"',
   'Thundering Spell':
     'Section=magic ' +
-    'Note="May spend +2 spell slot to deafen target (spell save or Fortitude negates) for spell level rd"',
+    'Note="Can cast a damaging spell using a spell slot 2 levels higher than normal to have it also inflict deafened for a number of rd equal to the spell level (<b>save</b> negates&mdash;the spell save it it allows one and Fortitude otherwise)"',
   'Touch Of Serenity':
     'Section=combat ' +
-    'Note="May forego attack damage to prevent a foe from attacking or spellcasting for %V rd (DC %{10+level//2+wisdomModifier} Will negates) %1/dy"',
+    'Note="Can forego attack damage to prevent a foe from attacking or spellcasting for %{1+($\'features.Monk Of The Lotus\'?levels.Monk//6:0)} rd (save Will DC %{10+level//2+wisdomModifier} negates) %{(levels.Monk||0)+(level-(levels.Monk||0))//4} time%{levels.Monk>1||level>7||(levels.Monk==1&&level)>4?\'s\':\'\'} per day"',
   'Trick Riding':
     'Section=combat,skill ' +
     'Note=' +
-      '"In light or no armor, may negate 2 hits on mount/rd using Mounted Combat",' +
+      '"In light or no armor, can use Mounted Combat to negate 2 hits on mount per rd",' +
       '"In light or no armor, gains automatic success on DC 15 or lower Ride checks and suffers no penalty for bareback riding"',
   'Tripping Strike':
     'Section=combat ' +
-    'Note="May inflict trip w/crit confirm that exceeds foe CMD"',
+    'Note="Can Trip a foe with a melee critical hit that exceeds its CMD and can drop weapon to avoid being tripped in turn after a failed Trip attempt"',
   'Under And Over':
     'Section=combat ' +
-    'Note="May make an immediate +2 trip maneuver w/out provoking AOO after a larger foe grapple attempt fails"',
+    'Note="Can make an immediate +2 Trip attempt without provoking AOO after a larger foe fails a grapple attempt"',
   'Underfoot':
     'Section=combat,skill ' +
     'Note=' +
-      '"+2 Armor Class vs. AOO from moving through larger foe threat area",' +
-      '"+4 Acrobatics (move past larger foes w/out provoking AOO)"',
+      '"+2 Armor Class vs. AOO from moving through a larger foe\'s threat area",' +
+      '"+4 Acrobatics to move past larger foes without provoking AOO"',
   'Vermin Heart':
     'Section=magic,skill ' +
     'Note=' +
-      '"May target vermin with animal spells and abilities",' +
-      '"May use Wild Empathy w/vermin"',
+      '"Can target vermin with animal spells and abilities",' +
+      '"Can use Wild Empathy with vermin"',
   'War Singer':
     'Section=feature ' +
-    'Note="Dbl range or area of effect of audible Bardic Performance in a melee of 12 or more combatants/+2 Bardic Performance DC vs. orcs"',
+    'Note="Audible Bardic Performance has double the normal range or area of effect in a melee of 12 or more combatants/+2 Bardic Performance save DC vs. orcs"',
   'Well-Prepared':
     'Section=skill ' +
-    'Note="May use choice of Sleight Of Hand or Survival (DC 10 + GP cost) to produce required mundane item 1/dy"'
+    'Note="Can use a choice of Sleight Of Hand or Survival (DC 10 + GP cost) to produce a required mundane item once per day"'
 
 };
 PFAPG.RACES = {
@@ -11049,13 +11052,6 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     );
 
     // Monk Of The Lotus
-    rules.defineRule('lotusLevel',
-      'monkFeatures.Monk Of The Lotus', '?', null,
-      classLevel, '=', null
-    );
-    rules.defineRule('combatNotes.touchOfSerenity',
-      'lotusLevel', '+', 'Math.floor(source / 6)'
-    );
     rules.defineRule('skillNotes.learnedMaster.1',
       'features.Learned Master', '?', null,
       'wisdomModifier', '=', null,
@@ -12235,23 +12231,6 @@ PFAPG.featRulesExtra = function(rules, name) {
       'shield', '=', 'source=="None" ? 0 : source.match(/Heavy/) ? 2 : source.match(/Tower/) ? 4 : 1',
       'features.Shield Focus', '+', '1',
       'features.Greater Shield Focus', '+', '1'
-    );
-  } else if(name == 'Touch Of Serenity') {
-    rules.defineRule('combatNotes.touchOfSerenity', '', '=', '1');
-    rules.defineRule('combatNotes.touchOfSerenity.1',
-      'features.Touch Of Serenity', '?', null,
-      'level', '=', 'Math.floor(source / 4)',
-      'combatNotes.touchOfSerenity.2', '^', null
-    );
-    rules.defineRule('combatNotes.touchOfSerenity.2',
-      'features.Touch Of Serenity', '?', null,
-      'levels.Monk', '=', null,
-      'combatNotes.touchOfSerenity.3', '+', 'Math.floor(source / 4)'
-    );
-    rules.defineRule('combatNotes.touchOfSerenity.3',
-      'features.Touch Of Serenity', '?', null,
-      'level', '=', null,
-      'levels.Monk', '+', '-source'
     );
   }
 };
