@@ -890,7 +890,7 @@ PFAPG.FEATURES = {
       '"Has increased Swift Alchemy effects"',
   'Mutagen':
     'Section=magic ' +
-    'Note="Can use a 1 hr process to create a dose of liquid that gives self a +%{magicNotes.trueMutagen?8:magicNotes.grandMutagen?6:magicNotes.greaterMutagen?4:2} natural armor bonus to Armor Class and a choice of: +4 Strength and -2 Intelligence; +4 Dexterity and -2 Wisdom; +4 Constitution and -2 Charisma%{magicNotes.greaterMutagen?\'; +6 to one physical ability score, +4 to a second, and -2 to each associated mental ability score\':\'\'}%{magicNotes.grandMutagen?(magicNotes.trueMutagen?\'; +8 to each physical ability score\':\'; +8, +6, and +4 distributed among physical ability acores\')+\' and -2 to each mental ability score\':\'\'}, for %{effectiveAlchemistLevel*(magicNotes.persistentMutagen?1:10)*(magicNotes.extendedMutagen?2:1)+(magicNotes.persistentMutagen?\' hr\':\' min\')}"',
+    'Note="Can use a 1 hr process to create a dose of liquid that gives self a +%{magicNotes.trueMutagen?8:magicNotes.grandMutagen?6:magicNotes.greaterMutagen?4:2} natural armor bonus to Armor Class and a choice of: +4 Strength and -2 Intelligence; +4 Dexterity and -2 Wisdom; +4 Constitution and -2 Charisma%{magicNotes.greaterMutagen?\'; +6 to one physical ability score, +4 to a second, and -2 to each associated mental ability score\':\'\'}%{magicNotes.grandMutagen?(magicNotes.trueMutagen?\'; +8 to each physical ability score\':\'; +8, +6, and +4 distributed among physical ability scores\')+\' and -2 to each mental ability score\':\'\'}, for %{effectiveAlchemistLevel*(magicNotes.persistentMutagen?1:10)*(magicNotes.extendedMutagen?2:1)+(magicNotes.persistentMutagen?\' hr\':\' min\')}"',
   'Persistent Mutagen':'Section=magic Note="Has increased Mutagen effects"',
   'Poison Resistance':'Section=save Note="Has %V to poison"',
   'Poison Use':Pathfinder.FEATURES['Poison Use'],
@@ -4947,7 +4947,7 @@ PFAPG.FEATURES = {
       '"Choice of 2 Intelligence, Wisdom, or Charisma skills are class skills"',
   'Covering Defense':
     'Section=combat ' +
-    'Note="Total defense action gives to an adjacent ally a +%{armorClassShieldModifier} cover bonus to Armor Class until the beginning of the next turn"',
+    'Note="Total defense action gives an adjacent ally a +%{armorClassShieldModifier} cover bonus to Armor Class until the beginning of the next turn"',
   'Crippling Critical':
     'Section=combat ' +
     'Note="Critical hits reduce the target\'s speed by half for 1 min (save Fortitude DC %{10+baseAttack} effects last for 1d4 rd)"',
@@ -4973,7 +4973,7 @@ PFAPG.FEATURES = {
      'Note="R30\' Successful readied ranged attacks inflict a +4 concentration DC on targets who are casting a spell"',
   'Disruptive Spell':
     'Section=magic ' +
-    'Note="Can cast a spell using a spell slot 1 level higher than normal to inflict concentration checks on those affected when they use spells and spell-like abilities for 1 rd; the concentration DC equals the Disruptive Spell save DC plus the level of the spell or spell-like ability being cast"',
+    'Note="Can cast a spell using a spell slot 1 level higher than normal to inflict concentration checks on those affected when they use spells and spell-like abilities for 1 rd; the concentration DC equals the Disruptive Spell save DC plus the level of the spell or spell-like ability being used"',
   "Diviner's Delving":
     'Section=magic ' +
     'Note="Gives +2 checks to overcome divination SR and reduces by 1 the number of rd required for concentration divinations"',
@@ -5028,7 +5028,7 @@ PFAPG.FEATURES = {
     'Section=combat ' +
     'Note="Can use a free action after inflicting nonlethal damage with a melee weapon to make an Intimidation check; success frightens the target for 1 rd if the hit was critical and inflicts shaken for a number of rd equal to the damage"',
   'Expanded Arcana':
-    'Section=magic Note="+%{$\'feats.Expanded Arcana\'} spells known, or +%{$\'feats.Expanded Arcana\'*2} of lower than max level"',
+    'Section=magic Note="+%{$\'feats.Expanded Arcana\'} spells known, or +%{$\'feats.Expanded Arcana\'*2} of a lower level than maximum"',
   'Extra Bombs':
     'Section=combat Note="Can use Bombs an additional %V times per day"',
   'Extra Discovery':
@@ -5080,7 +5080,7 @@ PFAPG.FEATURES = {
     'SpellAbility=Charisma ' +
     'SpellLevel=level',
   'Go Unnoticed':
-    'Section=skill ' +
+    'Section=combat ' +
     'Note="Can use Stealth to hide from flat-footed foes during the first rd of combat"',
   'Greater Blind-Fight':
     'Section=combat Note="Has increased Improved Blind-Fight effects"',
@@ -5136,7 +5136,7 @@ PFAPG.FEATURES = {
     'Section=magic ' +
     'Note="Can use <i>Speak With Animals</i> with burrowing animals at will"',
   'Heroic Defiance':
-    'Section=combat ' +
+    'Section=save ' +
     'Note="Can delay the effects of a harmful condition until the end of the next turn once per day"',
   'Heroic Recovery':
     'Section=save ' +
@@ -5162,12 +5162,10 @@ PFAPG.FEATURES = {
   'Improved Share Spells':
     'Section=companion ' +
     'Note="Can share non-instantaneous self spells with companion, reducing the duration by half; effects on the companion end if it moves more than 5\' away"',
-  'Improved Sidestep':
-    'Section=combat ' +
-    'Note="Can move normally on the next turn after using Sidestep"',
+  'Improved Sidestep':'Section=combat Note="Has increased Sidestep effects"',
   'Improved Steal':
     'Section=combat ' +
-    'Note="Can attemt a Steal without provoking AOO/+%{combatNotes.greaterSteal?4:2} Steal CMB and CMD"',
+    'Note="Can attempt a Steal without provoking AOO/+%{combatNotes.greaterSteal?4:2} Steal CMB and CMD"',
   'Improved Stonecunning':
     'Section=skill Note="Has increased Stonecunning effects"',
   "In Harm's Way":
@@ -5182,7 +5180,7 @@ PFAPG.FEATURES = {
       '"+2 vs. ingested poisons, nauseated, and sickened",' +
       '"+2 Survival to find food for self"',
   'Ironhide':'Section=combat Note="+1 natural armor bonus to Armor Class"',
-  'Keen Scent':'Section=feature Note="Has the Scent feature"',
+  'Keen Scent':'Section=skill Note="Has the Scent feature"',
   'Ki Throw':
     'Section=combat ' +
     'Note="Successful unarmed Trip against a %{size} or smaller creature allows throwing the target into an adjacent unoccupied square without provoking AOO"',
@@ -5193,7 +5191,7 @@ PFAPG.FEATURES = {
     'Section=ability ' +
     'Note="Treats difficult terrain as normal terrain in natural environments"',
   'Lingering Performance':
-    'Section=feature ' +
+    'Section=skill ' +
     'Note="Bardic Performance effects continue for 2 rd after the performance ends; starting a new Bardic Performance ends"',
   'Lingering Spell':
     'Section=magic ' +
@@ -5213,12 +5211,12 @@ PFAPG.FEATURES = {
     'Section=skill,skill ' +
     'Note=' +
       '"+2 Craft (Alchemy)",' +
-      '"Can create %{intelligenceModifier>?1} potion dose%{intelligenceModifier>1?\'s\':\'\'} simultaneously/Can use an alchemical item\'s GP value directly, instead of multiplying it by 10, when determing Crafting progress"',
+      '"Can create %{intelligenceModifier>?1} potion dose%{intelligenceModifier>1?\'s\':\'\'} simultaneously/Can use an alchemical item\'s GP value directly, instead of multiplying it by 10, when determining Crafting progress"',
   'Merciful Spell':
     'Section=magic Note="Can cast spells to inflict nonlethal damage"',
   'Minor Spell Expertise':
     'Section=magic ' +
-    'Note="Can use %{$\'features.Minor Spell Expertise\'} chosen level 1 spell%{$\'features.Minor Spell Expertise\'>1?\'s\':\'\'} 5 as %{$\'features.Minor Spell Expertise\'>1?\'spell-like abilities\':\'a spell-like ability\'} 2 times per day"',
+    'Note="Can use %{$\'features.Minor Spell Expertise\'} chosen level 1 spell%{$\'features.Minor Spell Expertise\'>1?\'s\':\'\'} as %{$\'features.Minor Spell Expertise\'>1?\'spell-like abilities\':\'a spell-like ability\'} 2 times per day"',
   'Missile Shield':
     'Section=combat ' +
     'Note="Can use a shield to deflect a ranged hit once per rd"',
@@ -5254,7 +5252,7 @@ PFAPG.FEATURES = {
   'Practiced Tactician':'Section=combat Note="Has increased Tactician effects"',
   'Precise Strike':
     'Section=combat ' +
-    'Note="Inficts +1d6 HP damage when a flanking ally also has this feat"',
+    'Note="Inflicts +1d6 HP damage when a flanking ally also has this feat"',
   'Preferred Spell':
     'Section=magic ' +
     'Note="Can choose %V spell%{magicNotes.preferredSpells>1?\'s\':\'\'} that can be cast in place of a prepared spell"',
@@ -5278,6 +5276,7 @@ PFAPG.FEATURES = {
     'Note="Bite inflicts 1d4%{strengthModifier>0?\'+\'+strengthModifier:strengthModifier<0?strengthModifier:\'\'} HP, or 1d4%{strengthModifier>1?\'+\'+strengthModifier//2:strengthModifier<-1?strengthModifier:\'\'} HP as part of a full-attack action"',
   'Reach Spell':
     'Section=magic ' +
+    // TODO check wording
     'Note="Can cast a spell with increased range; requires using a spell slot 1 level higher than normal per range increment increase"',
   'Rending Claws':
     'Section=combat ' +
@@ -5337,7 +5336,7 @@ PFAPG.FEATURES = {
     'Note="Can cast a damaging spell using a spell slot 2 levels higher than normal to have it also inflict sickened for a number of rd equal to the spell level (<b>save</b> negates&mdash;the spell save if it allows one and Fortitude otherwise)"',
   'Sidestep':
     'Section=combat ' +
-    'Note="Can move 5\' after a foe miss, staying within its threatened area, without provoking AOO; requires foregoing a 5\' step or subtracting 5\' from movement during the next turn"',
+    'Note="Can move 5\' after a foe miss, staying within its threatened area, without provoking AOO%{combatNotes.improvedSidestep?\'\':\\"; requires foregoing a 5\' step or subtracting 5\' from movement during the next turn\\"}"',
   'Smash':
     'Section=ability,combat ' +
     'Note=' +
@@ -5366,7 +5365,7 @@ PFAPG.FEATURES = {
     'Section=feature ' +
     'Note="10\' tremorsense allows detecting creatures that are in contact with the ground"',
   'Stone Singer':
-    'Section=feature ' +
+    'Section=skill ' +
     'Note="Audible Bardic Performance has double the normal range or area of effect underground and can affect deaf creatures with tremorsense/+2 Bardic Performance save DC vs. earth creatures"',
   'Stone-Faced':
     'Section=skill ' +
@@ -5385,7 +5384,7 @@ PFAPG.FEATURES = {
     'Note="Can swap places with an adjacent ally who also has this feat; the ally provokes no AOO"',
   'Swift Aid':
     'Section=combat ' +
-    'Note="Can use a swift action for an aid another that gives the ally +1 Armor Class or +1 on its next attack"',
+    'Note="Can use a swift action for an aid another action that gives the ally +1 Armor Class or +1 on its next attack"',
   'Taunt':
     'Section=skill ' +
     'Note="Can use Bluff to demoralize a foe, suffering no size penalty for being smaller than the target"',
@@ -5411,6 +5410,7 @@ PFAPG.FEATURES = {
       '"In light or no armor, gains automatic success on DC 15 or lower Ride checks and suffers no penalty for bareback riding"',
   'Tripping Strike':
     'Section=combat ' +
+    // TODO check wording
     'Note="Can Trip a foe with a melee critical hit that exceeds its CMD and can drop weapon to avoid being tripped in turn after a failed Trip attempt"',
   'Under And Over':
     'Section=combat ' +
@@ -5426,7 +5426,7 @@ PFAPG.FEATURES = {
       '"Can target vermin with animal spells and abilities",' +
       '"Can use Wild Empathy with vermin"',
   'War Singer':
-    'Section=feature ' +
+    'Section=skill ' +
     'Note="Audible Bardic Performance has double the normal range or area of effect in a melee of 12 or more combatants/+2 Bardic Performance save DC vs. orcs"',
   'Well-Prepared':
     'Section=skill ' +
@@ -12132,7 +12132,7 @@ PFAPG.featRulesExtra = function(rules, name) {
   } else if(name == 'Aspect Of The Beast (Night Senses)') {
     rules.defineRule('featureNotes.aspectOfTheBeast(NightSenses)',
       '', '=', '"Can see double the normal distance in poor light"',
-      'features.Low-Light Vision', '=', '"R30\' has black and white vision in complete darkness"',
+      'features.Low-Light Vision', '=', '"R30\' Has black and white vision in complete darkness"',
       'features.Darkvision', '=', '"+30\' Darkvision"'
     );
   } else if(name == 'Breadth Of Experience') {
@@ -12172,7 +12172,7 @@ PFAPG.featRulesExtra = function(rules, name) {
     rules.defineRule
       ('skillNotes.stonecunning', 'skillNotes.improvedStonecunning', '+', '2');
   } else if(name == 'Keen Scent') {
-    rules.defineRule('features.Scent', 'featureNotes.keenScent', '=', '1');
+    rules.defineRule('features.Scent', 'skillNotes.keenScent', '=', '1');
   } else if(name == 'Minor Spell Expertise') {
     rules.defineRule('magicNotes.minorSpellExpertise',
       'feats.Minor Spell Expertise', '=', null
