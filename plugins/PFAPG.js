@@ -674,6 +674,8 @@ PFAPG.FEATS = {
 };
 PFAPG.FEATURES = {
 
+  // Race
+
   // Dwarf
   'Ancient Enmity':'Section=combat Note="+1 attack vs. elves"',
   'Craftsman':
@@ -868,6 +870,10 @@ PFAPG.FEATURES = {
     'Note=' +
       '"+5 stabilization checks/Does not die until reduced to -%{constitution+level//2} hit points",' +
       '"+%V Survival"',
+
+  // Class
+  'Blindsight':Pathfinder.FEATURES.Blindsight,
+  'Scent':'Section=skill Note="Can detect creatures via smell"',
 
   // Alchemist
   'Alchemy':
@@ -2092,199 +2098,213 @@ PFAPG.FEATURES = {
     'SpellLevel=levels.Witch',
 
   // Barbarian
-  'Beast Totem':'Section=combat Note="+%{ragePowerLevel//4+1} Armor Class during rage"',
+  // Rage Powers
+  'Beast Totem':
+    'Section=combat Note="+%V natural armor bonus to Armor Class during rage"',
+  'Greater Beast Totem':
+    'Section=combat,combat ' +
+    'Note=' +
+      '"Has increased Lesser Beast Totem effects",' +
+      '"Can take a full-attack action after a charge during rage"',
+  'Lesser Beast Totem':
+    'Section=combat ' +
+    'Note="Two claws inflict 1d%{(combatNotes.greaterBeastTotem?8:6)+(size==\'Small\'?-2:0)}%{strengthModifier>0?\'+\'+strengthModifier:strengthModifier<0?strengthModifier:\'\'} x%{combatNotes.greaterBeastTotem?3:2}@20 HP slashing during rage"',
+  'Boasting Taunt':
+    'Section=combat ' +
+    'Note="Successful Intimidate during rage, with a +2 bonus per alcoholic drink taken, inflicts shaken on the target until it attacks self"',
+  'Brawler':
+    'Section=combat ' +
+    'Note="Unarmed strikes %{$\'features.Improved Unarmed Strike\'?\'inflict 1d\'+(size==\'Small\'?4:6):\'provoke no AOO and can inflict lethal damage\'} during rage"',
+  'Greater Brawler':
+    'Section=combat ' +
+    'Note="Reduces the attack penalties when fighting with a weapon in each hand by 2 for the primary hand and 6 for the off hand during rage"',
+  'Chaos Totem':
+    'Section=combat,skill ' +
+    'Note=' +
+      '"Has a 25% chance to ignore critical hit and sneak attack damage during rage",' +
+      '"+4 Escape Artist during rage"',
+  'Greater Chaos Totem':
+    'Section=combat ' +
+    'Note="Has DR %{ragePowerLevel//2}/lawful, and weapons are considered chaotic for overcoming DR, during rage"',
+  'Lesser Chaos Totem':
+    'Section=combat,save ' +
+    'Note=' +
+      '"+%{$\'features.Chaos Totem\'?2:1)+($\'features.Greater Chaos Totem\'?1:0)} deflection bonus to Armor Class vs. lawful foes during rage",' +
+      '"+%{$\'features.Chaos Totem\'?2:1)+($\'features.Greater Chaos Totem\'?1:0)} vs. confusion, insanity, polymorph, and lawful effects during rage"',
+  'Come And Get Me':
+    'Section=combat ' +
+    'Note="Can give foes +4 attacks and damage to gain an AOO before every foe attack until the beginning of the next turn during rage"',
+  'Elemental Rage':
+    'Section=combat ' +
+    'Note="Attacks inflict +1d6 HP of a choice of acid, cold, electricity, or fire during rage"',
+  'Greater Elemental Rage':
+   'Section=combat ' +
+   'Note="Critical hits inflict +1d10 HP to +3d10 HP, depending on the weapon\'s critical multiplier, of the energy type chosen for Elemental Rage during rage"',
+  'Lesser Elemental Rage':
+    'Section=combat ' +
+    'Note="Can use a swift action to have attacks inflict +1d6 HP of a choice of acid, cold, electricity, or fire for 1 rd once per rage"',
+  'Energy Absorption (Barbarian)':
+    'Section=combat ' +
+    'Note="Can convert damage from an energy type subject to Energy Resistance to 1/3 as many temporary hit points once per rage"',
+  'Energy Eruption':
+    'Section=combat ' +
+    'Note="Can convert energy damage to self into a single R60\' line or R30\' cone breath attack that inflicts equal HP (save Reflex DC %{10+ragePowerLevel//2+constitutionModifier} half), usable until the end of the rage, once per rage"',
+  'Energy Resistance':
+    'Section=save ' +
+    'Note="Has resistance %{ragePowerLevel//2>?1} to %{$\'barbarianFeatures.Energy Resistance\'} choice%{$\'barbarianFeatures.Energy Resistance\'>1?\'s\':\'\'} of acid, cold, electricty, fire, and sonic during rage"',
+  'Greater Energy Resistance':
+    'Section=combat ' +
+    'Note="Can reduce by half the damage from a energy type subject to Energy Resistance before applying the resistance once per rage"',
+  'Ferocious Mount':
+    'Section=combat ' +
+    'Note="Can give rage benefits to mount when adjacent or mounted during rage; this uses an equal number of daily rage rd"',
+  'Greater Ferocious Mount':
+    'Section=combat ' +
+    'Note="Can give active rage power benefits to mount when mounted during rage"',
+  'Ferocious Trample':
+    'Section=combat ' +
+    'Note="Mount trample inflicts 1d8 HP, or 2d6 HP or 2d8 HP for a Large or Huge mount, plus 1.5 x the mount\'s Strength modifier (save Reflex DC %{10+levels.Barbarian//2} + the mount\'s Strength modifier half) during rage"',
+  'Greater Ferocious Trample':
+    'Section=combat ' +
+    'Note="Mount can trample targets of same size, and can Overrun a trample target that fails or forgoes its save, during rage"',
+  'Fiend Totem':
+    'Section=combat ' +
+    'Note="Successful foe melee attacks inflict 1d6 HP piercing on the attacker during rage"',
+  'Greater Fiend Totem':
+    'Section=combat ' +
+    'Note="During rage, adjacent good creatures suffer 2d6 HP slashing and shaken, and adjacent neutral creatures suffer shaken"',
+  'Lesser Fiend Totem':
+    'Section=combat ' +
+    'Note="Gore inflicts 1d%{size==\'Small\'?6:8}%{strengthModifier>0?\'+\'+strengthModifier:strengthModifier<0?strengthModifier:\'\'} HP during rage"',
+  'Flesh Wound':
+    'Section=combat ' +
+    'Note="Can reduce damage from an attack by half and make it nonlethal with a successful DC damage Fortitude save once per rage"',
+  'Good For What Ails You':
+    'Section=combat ' +
+    'Note="Drinking alcohol gives an additional save vs. blinded, confused, dazzled, deafened, exhausted, fatigued, frightened, nauseated, panicked, poisoned, shaken, or sickened during rage"',
+  'Ground Breaker':
+    'Section=combat ' +
+    'Note="Striking the ground and overcoming its hardness inflicts knocked prone on adjacent creatures (save Reflex DC 15 negates) and creates difficult terrain  once per rage"',
+  'Guarded Life':
+    'Section=combat ' +
+    'Note="Stabilizes automatically and converts %{ragePowerLevel} HP damage to nonlethal when taken to negative hit points during rage"',
+  'Hurling':'Section=combat Note="Has increased Lesser Hurling effects"',
+  'Greater Hurling':
+    'Section=combat Note="Has increased Lesser Hurling effects"',
+  'Lesser Hurling':
+    'Section=combat ' +
+    'Note="Can use a full-round action for a R10\' ranged touch attack to throw a %{size==\'Small\'?\'Tiny\':size==\'Medium\':\'Small\':\'Medium\'} object with two hands, or to throw a %{size==\'Small\':\'Diminutive\':size==\'Medium\'?\'Tiny\':\'Small\'} object with one, that inflicts 1d6%{strengthModifier>1?\'+\'+strengthModifier:strengthModifier<0?strengthModifier:\'\'} HP, or half as much damage if the object is made from lighter materials, (save DC Reflex %{10+levels.Barbarian//2+strengthModifier} half) during rage%{combatNotes.hurling?\'; can increase the range to \'+(combatNotes.greaterHurling?\\"30\'\\":\\"20\'\\")+\' or the size of the object by \'+(combatNotes.greaterHurling?\'2 size categories\':\'1 size category\'):\'\'}"',
+  'Hurling Charge':
+    'Section=combat ' +
+    'Note="Can make a +2 thrown attack while making a 20\' charge attack, which also gains a +2 bonus, during rage"',
+  'Inspire Ferocity':
+    'Section=combat ' +
+    'Note="R30\' Can use a move action to share Reckless Abandon with allies for %{charismaModifier>?1} rd during rage"',
+  'Knockdown':
+    'Section=combat ' +
+    'Note="Can make a Trip attack that inflicts %{strengthModifier} HP and knocks prone withoutout provoking AOO once per rage"',
+  'Liquid Courage':
+    'Section=save ' +
+    'Note="Alcohol gives +1 per drink (maximum +%{ragePowerLevel//4}) vs. mind-affecting effects during rage"',
+  'Overbearing Advance':
+    'Section=combat ' +
+    'Note="Successful Overruns inflict %{strengthModifier} HP during rage"',
+  'Overbearing Onslaught':
+    'Section=combat ' +
+    'Note="Can make more than 1 Overrun attempt per rd during rage, suffering -2 CMB on each after the first"',
+  'Reckless Abandon':
+    'Section=combat ' +
+    'Note="Can suffer up to -%{ragePowerLevel//4+1} Armor Class to gain an equal attack bonus during rage"',
+  'Roaring Drunk':
+    'Section=combat,skill ' +
+    'Note=' +
+      '"Alcohol gives +1 per drink (maximum +%{ragePowerLevel//4}) to feat effect DCs during rage",' +
+      '"Alcohol gives +1 per drink (maximum +%{ragePowerLevel//4}) Intimidate during rage"',
+  'Smasher':
+    'Section=combat ' +
+    'Note="Can ignore hardness when attacking an object once per rage"',
+  'Spirit Steed':
+    'Section=combat ' +
+    'Note="Mount gains DR %{ragePowerLevel//2}/magic, and its natural weapons cout as magic for overcomming DR, during rage"',
+  'Spirit Totem':
+    'Section=combat ' +
+    'Note="Adjacent spirits inflict a 20% miss chance on foes\' ranged and non-adjacent attacks during rage"',
+  'Greater Spirit Totem':
+    'Section=combat ' +
+    'Note="During rage, adjacent spirits inflict 1d8 HP negative energy on foes and can make a R15\' +%{baseAttack+charismaModifier} attack that inflicts 1d6 HP negative energy"',
+  'Lesser Spirit Totem':
+    'Section=combat ' +
+    'Note="Adjacent spirits\' +%{baseAttack+charismaModifier} attack inflicts 1d4+%{charismaModifier} HP negative energy once per rd during rage"',
+  'Staggering Drunk':
+    'Section=combat ' +
+    'Note="Alcohol gives +1 Armor Class per drink (maximum +%{ragePowerLevel//4}) vs. AOO during rage"',
+  'Witch Hunter':
+    'Section=combat ' +
+    'Note="Inflicts +%{ragePowerLevel//4+1} HP vs. creatures with spells or spell-like abilities during rage"',
+  // Breaker
   'Battle Scavenger':
     'Section=combat ' +
-    'Note="Suffers no attack penalty and gains +%{levels.Barbarian//3} damage w/improvised and broken weapons"',
+    'Note="Suffers no attack penalty and gains +%{levels.Barbarian//3} damage when using improvised or broken weapons"',
+  'Destructive':
+    'Section=combat ' +
+    'Note="+%{levels.Barbarian//2>?1} damage vs. objects and with Sunder"',
+  // Brutal Pugilist
+  'Improved Savage Grapple':
+    'Section=combat,combat ' +
+    'Note=' +
+      '"Has increased Savage Grapple effects",' +
+      '"Treated as one size larger for foe grab and swallow grapple attempts"',
+  'Pit Fighter':
+    'Section=combat ' +
+    'Note="+%{armor==\'None\'?2:1} CMB or CMD on %{levels.Barbarian//3} chosen combat maneuver%{levels.Barbarian>5?\'s\':\'\'}"',
+  'Savage Grapple':
+   'Section=combat ' +
+   'Note="Suffers %{combatNotes.improvedSavageGrapple?\'no\':\'half the normal\'} penalties to Dexterity, attacks, and combat maneuvers from being grappled/Can always take an AOO vs. a grapple attempt, and a hit gives +2 CMD vs. the grapple"',
+  // Drunken Brute
+  'Raging Drunk':
+    'Section=combat ' +
+    'Note="Can use a move action to drink alcohol or a potion without provoking AOO during rage; alcohol extends the rage for 1 rd and inflicts nauseated for 1 rd after the rage ends (Internal Fortitude negates the nausea)"',
+  // Elemental Kin
+  'Elemental Fury':
+    'Section=combat ' +
+    'Note="Each foe attack that inflicts at least %{levels.Barbarian} HP energy increases the maximum rage rd for that day by 1 (maximum increase %{levels.Barbarian//3} rd)"',
+  // Hurler
+  'Skilled Thrower':
+    'Section=combat Note="+10\' range for thrown weapons and objects"',
+  // Invulnerable Rager
+  'Extreme Endurance':
+    'Section=save ' +
+    'Note="Has resistance %{(levels.Barbarian-3)//3} to a choice of cold or fire, which allows remaining comfortable to cold down to -50F or heat up to 140F"', 
+  'Invulnerability':
+    'Section=combat,combat ' +
+    'Note=' +
+      '"Has DR %V/-",' +
+      '"Has DR %V/- vs. nonlethal"',
+  // Mounted Fury
   'Bestial Mount':
     'Section=companion,feature ' +
     'Note=' +
       '"Mount gains +2 Strength during rage",' +
-      '"Has Animal Companion feature w/mount"',
-  'Blindsight':Pathfinder.FEATURES.Blindsight,
-  'Boasting Taunt':
-    'Section=combat ' +
-    'Note="Successful Intimidate during rage (+2 per alcoholic drink taken) inflicts shaken on target until attacks self"',
-  'Brawler':'Section=combat Note="%V during rage"',
-  'Chaos Totem':
-    'Section=combat,skill ' +
-    'Note=' +
-      '"25% chance to ignore critical hit and sneak attack damage during rage",' +
-      '"+4 Escape Artist during rage"',
-  'Come And Get Me':
-    'Section=combat ' +
-    'Note="May suffer +4 foe attack and damage to gain AOO before every foe attack during rage"',
-  'Destructive':
-    'Section=combat ' +
-    'Note="+%{levels.Barbarian//2>?1} damage vs. objects and with sunder"',
-  'Disruptive (Barbarian)':
-    'Section=combat Note="+4 foe defensive spell DC during rage"',
-  'Elemental Fury':
-    'Section=combat ' +
-    'Note="Suffering %{levels.Barbarian} HP energy damage increases daily rage rd by %{levels.Barbarian//3}"',
-  'Elemental Rage':
-    'Section=combat Note="Attacks inflict +1d6 HP energy during rage"',
-  'Energy Absorption (Rage)':
-    'Section=combat ' +
-    'Note="Can convert energy damage to self to 1/3 temporary hit points once per rage"',
-  'Energy Eruption':
-    'Section=combat ' +
-    'Note="May convert energy damage to self to R60\' line or R30\' cone breath attack of equal HP (DC %{10+ragePowerLevel//2+constitutionModifier} Reflex half) 1/rage"',
-  'Energy Resistance':
-    'Section=save ' +
-    'Note="Resistance %{ragePowerLevel//2>?1} to %V chosen energy during rage"',
-  'Extreme Endurance':
-    'Section=save ' +
-    'Note="Remains comfortable to choice of -50F or 140F/Resistance %{(levels.Barbarian-3)//3} to choice of cold or fire"',
-  'Fast Rider':'Section=companion Note="Mount gains +10\' speed"',
-  'Ferocious Mount':
-    'Section=combat ' +
-    'Note="May give mount rage benefits when adjacent or mounted during rage; uses equal amount of daily rage rd"',
-  'Ferocious Trample':
-    'Section=combat ' +
-    'Note="Mount trample inflicts 1d8+1.5xStrength (L/H mount 2d6/2d8, DC %{10+levels.Barbarian//2}+Strength Reflex half) during rage"',
-  'Fiend Totem':
-    'Section=combat ' +
-    'Note="Successful foe melee attack inflicts 1d6 HP on attacker during rage"',
-  'Flesh Wound':
-    'Section=combat ' +
-    'Note="May reduce damage to half nonlethal w/a successful DC damage Fortitude 1/rage"',
-  'Good For What Ails You':
-    'Section=combat ' +
-    'Note="Alcohol gives save vs. condition or poison during rage"',
-  'Greater Beast Totem':
-    'Section=combat,combat ' +
-    'Note=' +
-      '"Increased Lesser Beast Totem effects",' +
-      '"May take a full-attack action after a charge during rage"',
-  'Greater Brawler':
-    'Section=combat ' +
-    'Note="Penalty for Unarmed attack w/both hands is reduced by 2 on-hand and by 6 off-hand during rage"',
-  'Greater Chaos Totem':
-    'Section=combat ' +
-    'Note="DR %{ragePowerLevel//2}/lawful and weapons are chaotic during rage"',
-  'Greater Elemental Rage':
-   'Section=combat Note="Crit inflicts +1d10 HP energy or better during rage"',
-  'Greater Energy Resistance':
-    'Section=combat ' +
-    'Note="May halve damage from chosen energy attack before applying Energy Resistance 1/rage"',
-  'Greater Ferocious Mount':
-    'Section=combat ' +
-    'Note="May give mount rage power benefits when mounted during rage"',
-  'Greater Ferocious Trample':
-    'Section=combat ' +
-    'Note="Mount may trample targets of same size and overrun during rage"',
-  'Greater Fiend Totem':
-    'Section=combat ' +
-    'Note="During rage, adjacent good creatures suffer 2d6 HP slashing and shaken, neutral creatures shaken"',
-  'Greater Hurling':'Section=combat Note="Increased Lesser Hurling effects"',
-  'Greater Spirit Totem':
-    'Section=combat ' +
-    'Note="During rage, spirits inflict 1d8 HP negative energy on adjacent foes and may make a R15\' +%{baseAttack+charismaModifier} attack that inflicts 1d6 HP"',
-  'Ground Breaker':
-    'Section=combat ' +
-    'Note="Successful attack on floor inflicts knocked prone on adjacent creatures (DC 15 Reflex negates) and creates difficult terrain 1/rage"',
-  'Guarded Life':
-    'Section=combat ' +
-    'Note="Stabilizes automatically and converts %{ragePowerLevel} HP damage to nonlethal when taken to negative hit points during rage"',
-  'Hurling':'Section=combat Note="Increased Lesser Hurling effects"',
-  'Hurling Charge':
-    'Section=combat ' +
-    'Note="May make +2 thrown attack while making 20\'+ charge attack during rage"',
-  'Improved Savage Grapple':
-    'Section=combat,combat ' +
-    'Note=' +
-      '"Increased Savage Grapple effects",' +
-      '"Treated as one size larger for grappling and swallowing"',
-  'Inspire Ferocity':
-    'Section=combat ' +
-    'Note="R30\' May share Reckless Abandon ability with allies for %{charismaModifier} rd during rage"',
-  'Invulnerability':
-    'Section=combat,combat ' +
-    'Note=' +
-      '"DR %V/-",' +
-      '"DR %V/- vs. nonlethal"',
-  'Keen Senses (Barbarian)':
-    'Section=feature ' +
-    'Note="Has Low-Light Vision (x3 distance if already present)%1%2%3%4"',
-  'Knockdown':
-    'Section=combat ' +
-    'Note="May make trip attack that inflicts %{strengthModifier} HP and knocks prone w/out provoking AOO 1/rage"',
-  'Lesser Beast Totem':
-    'Section=combat ' +
-    'Note="Two claws inflict 1d%V+%{strengthModifier} x%1@20 HP slashing during rage"',
-  'Lesser Chaos Totem':
-    'Section=combat,save ' +
-    'Note=' +
-      '"+%V Armor Class vs. lawful foe during rage",' +
-      '"+%V vs. confusion, insanity, polymorph, and lawful effects during rage"',
-  'Lesser Elemental Rage':
-    'Section=combat Note="Attacks inflict +1d6 HP energy for 1 rd 1/rage"',
-  'Lesser Fiend Totem':
-    'Section=combat ' +
-    'Note="Gore inflicts 1d%{features.Small ? 6 : 8}%{strengthModifier<0 ? strengthModifier : strengthModifier>0 ? \'+\' + strengthModifier : \'\'} HP during rage"',
-  'Lesser Hurling':
-    'Section=combat ' +
-    'Note="R%V\' Ranged touched using thrown %1 object inflicts 1d6+%{strengthModifier} HP or more (DC %{10+levels.Barbarian//2+strengthModifier} Reflex half) during rage"',
-  'Lesser Spirit Totem':
-    'Section=combat ' +
-    'Note="Spirits\' +%{baseAttack+charismaModifier} attack inflicts 1d4+%{charismaModifier} HP negative energy 1/rd during rage"',
-  'Liquid Courage':
-    'Section=save ' +
-    'Note="Alcohol gives +1 per drink (max +%{ragePowerLevel//4}) vs. mind-affecting effects during rage"',
+      '"Has the Animal Companion feature with mount"',
+  'Fast Rider':'Section=companion Note="Mount gains +10\' Speed"',
+  // Savage Barbarian
   'Naked Courage':
     'Section=combat,save ' +
     'Note=' +
-      '"+%V Armor Class in no armor",' +
+      '"+%V dodge bonus to Armor Class in no armor",' +
       '"+%{(levels.Barbarian+3)//6} vs. fear in no armor"',
-  'Natural Toughness':'Section=combat Note="+%V Armor Class in no armor"',
-  'Overbearing Advance':
-    'Section=combat ' +
-    'Note="Successful overrun inflicts %{strengthModifier} HP during rage"',
-  'Overbearing Onslaught':
-    'Section=combat ' +
-    'Note="May make additional overruns during rage, suffering -2 CMB for each"',
-  'Pit Fighter':
-    'Section=combat ' +
-    'Note="+%{armor==\'None\' ? 2 : 1} CMB or CMD on choice of %{levels.Barbarian//3} combat maneuvers"',
-  'Raging Drunk':
-    'Section=combat ' +
-    'Note="May drink alcohol or potion w/out provoking AOO during rage/Alcohol extends rage 1 rd and inflicts nauseated for 1 rd after rage (Internal Fortitude negates)"',
-  'Reckless Abandon':
-    'Section=combat ' +
-    'Note="May suffer up to -%{ragePowerLevel//4+1} Armor Class to gain equal attack bonus during rage"',
-  'Roaring Drunk':
-    'Section=save,skill ' +
-    'Note=' +
-      '"Alcohol gives +1 per drink (max +%{ragePowerLevel//4}) vs. fear during rage",' +
-      '"Alcohol gives +1 per drink (max +%{ragePowerLevel//4}) Intimidate during rage"',
-  'Savage Grapple':
-   'Section=combat ' +
-   'Note="%V grappled penalties/May always take AOO vs. grapple; hit gives +2 CMD vs. grapple"',
-  'Scent':'Section=skill Note="Can detect creatures via smell"',
+  'Natural Toughness':
+    'Section=combat Note="+%V natural armor bonus to Armor Class in no armor"',
+  // Superstitious
+  'Keen Senses (Barbarian)':
+    'Section=feature ' +
+    'Note="Has the Low-Light Vision feature (x3 distance if already present)%{levels.Barbarian>9?(levels.Barbarian<13?\' and\':\',\')+\\" +60\' Darkvision\\":\'\'}%{levels.Barbarian>12?(levels.Barbarian<16?\', and\':\',\')+\' the Scent feature\':\'\'}%{levels.Barbarian>15?(levels.Barbarian<19?\', and\':\',\')+\\" 30\' Blindsense\\":\'\'}%{levels.Barbarian>18?\\", and 30\' Blindsight\\":\'\'}"',
   'Sixth Sense':
     'Section=combat,combat ' +
     'Note=' +
       '"+%V Initiative",' +
-      '"+%V Armor Class during surprise rd"',
-  'Skilled Thrower':
-    'Section=combat Note="+10\' range for thrown weapons and objects"',
-  'Smasher':'Section=combat Note="May ignore object hardness on attack 1/rage"',
-  'Spellbreaker (Barbarian)':
-    'Section=combat ' +
-    'Note="May take AOO after foe failed defensive casting during rage"',
-  'Spirit Steed':
-    'Section=combat ' +
-    'Note="Mount gains magic natural weapons and DR %{ragePowerLevel//2}/magic during rage"',
-  'Spirit Totem':
-    'Section=combat ' +
-    'Note="Spirits give 20% miss chance vs. ranged and non-adjacent attacks during rage"',
-  'Staggering Drunk':
-    'Section=combat ' +
-    'Note="Alcohol gives +1 Armor Class per drink (max +%{ragePowerLevel//4}) during rage"',
-  'Witch Hunter':
-    'Section=combat ' +
-    'Note="+%{ragePowerLevel//4+1} damage vs. spell users during rage"',
+      '"+%{levels.Barbarian//3} insight bonus to Armor Class during surprise rd"',
+  // Totem Warrior
 
   // Bard
   'Arcane Armor':
@@ -3552,7 +3572,7 @@ PFAPG.FEATURES = {
     'Spells="Beast Shape IV","Form Of The Dragon I" ' +
     'SpellAbility=Wisdom ' +
     'SpellLevel=levels.Ranger',
-  'Mounted Bond':'Section=feature Note="Has Animal Companion mount"',
+  'Mounted Bond':'Section=feature Note="Has the Animal Companion feature with mount"',
   'Push Through':
     'Section=combat ' +
     'Note="Not slowed by difficult terrain and can move through spaces occupied by locals w/in favored community"',
@@ -7999,13 +8019,13 @@ PFAPG.CLASSES = {
       '"barbarianFeatures.Chaos Totem ? 10:Greater Chaos Totem",' +
       '"2:Lesser Chaos Totem",' +
       '"12:Come And Get Me",' +
-      '"barbarianFeatures.Superstition ? 8:Disruptive (Barbarian)",' +
+      '"barbarianFeatures.Superstition ? 8:Disruptive",' +
       '"barbarianFeatures.Lesser Elemental Rage ? 8:Elemental Rage",' +
       '"barbarianFeatures.Elemental Rage ? 12:Greater Elemental Rage",' +
       '"4:Lesser Elemental Rage",' +
       '"barbarianFeatures.Greater Energy Resistance ? ' +
-        '12:Energy Absorption (Rage)",' +
-      '"barbarianFeatures.Energy Absorption (Rage) ? 16:Energy Eruption",' +
+        '12:Energy Absorption (Barbarian)",' +
+      '"barbarianFeatures.Energy Absorption (Barbarian) ? 16:Energy Eruption",' +
       '"2:Energy Resistance",' +
       '"barbarianFeatures.Energy Resistance ? 8:Greater Energy Resistance",' +
       '"2:Ferocious Mount",' +
@@ -8031,8 +8051,7 @@ PFAPG.CLASSES = {
       '"2:Reckless Abandon",' +
       '"2:Roaring Drunk",' +
       '2:Smasher,' +
-      '"barbarianFeatures.Disruptive (Barbarian) ? ' +
-        '12:Spellbreaker (Barbarian)",' +
+      '"barbarianFeatures.Disruptive ? 12:Spellbreaker",' +
       '"barbarianFeatures.Ferocious Mount ? 6:Spirit Steed",' +
       '"barbarianFeatures.Lesser Spirit Totem ? 6:Spirit Totem",' +
       '"barbarianFeatures.Spirit Totem ? 10:Greater Spirit Totem",' +
@@ -10039,19 +10058,17 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     };
 
     // Breaker
-
     // Brutal Pugilist
-    rules.defineRule('combatNotes.savageGrapple',
-      '', '=', '"Half"',
-      'combatNotes.improvedSavageGrapple', '=', '"No"'
-    );
-
     // Drunken Brute
-
     // Elemental Kin
-
     // Hurler
-
+    let allWeapons = rules.getChoices('weapons');
+    for(let w in allWeapons) {
+      if(allWeapons[w].includes('Thrown'))
+        rules.defineRule(w.charAt(0).toLowerCase() + w.substring(1).replaceAll(' ', '') + 'Range',
+          'combatNotes.skilledThrower', '+', '10'
+        );
+    }
     // Invulnerable Rager
     rules.defineRule('combatNotes.invulnerability',
       classLevel, '=', 'Math.max(Math.floor(source / 2), 1)'
@@ -10061,23 +10078,22 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     );
     rules.defineRule
       ('damageReduction.-', 'combatNotes.invulnerability', '^=', null);
-
     // Mounted Fury
     rules.defineRule
       ('animalCompanionStats.Speed', 'companionNotes.fastRider', '+', '10');
     rules.defineRule('companionBarbarianLevel',
       'features.Bestial Mount', '?', null,
-      classLevel, '+=', 'Math.floor(source / 2)'
+      classLevel, '+=', 'source - 4'
     );
     rules.defineRule
       ('companionMasterLevel', 'companionBarbarianLevel', '+=', null);
     rules.defineRule
       ('features.Animal Companion', 'featureNotes.bestialMount', '=', '1');
-
     // Savage Barbarian
-    rules.defineRule('armorClass',
-      'combatNotes.nakedCourage.1', '+', null,
-      'combatNotes.naturalToughness.1', '+', null
+    rules.defineRule
+      ('armorClassDodgeModifier', 'combatNotes.nakedCourage.1', '+=', null);
+    rules.defineRule('armorClassNaturalArmorModifier',
+      'combatNotes.naturalToughness.1', '+=', null
     );
     rules.defineRule('combatNotes.nakedCourage',
       classLevel, '=', 'Math.floor((source + 3) / 6)'
@@ -10093,98 +10109,27 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
       'armor', '?', 'source == "None"',
       'combatNotes.naturalToughness', '=', null
     );
-
     // Superstitious
     rules.defineRule
       ('combatNotes.sixthSense', classLevel, '=', 'Math.floor(source / 3)');
-    rules.defineRule
-      ('combatNotes.sixthSense-1', classLevel, '=', 'Math.floor(source / 3)');
+    let senses = {
+      'Low-Light Vision':7, 'Darkvision':10, 'Scent':13, 'Blindsense':16,
+      'Blindsight':19
+    };
+    for(let s in senses)
+      rules.defineRule('features.' + s,
+        'featureNotes.keenSenses(Barbarian)', '=', 'dict["levels.Barbarian"]>=' + senses[s] + ' ? 1 : null'
+      );
     rules.defineRule('skillNotes.blindsense',
-      'featureNotes.keenSenses(Barbarian).3', '=', 'source.includes("30") ? 30 : null'
-    );
-    rules.defineRule('featureNotes.keenSenses(Barbarian).1',
-      'features.Keen Senses (Barbarian)', '?', null,
-      classLevel, '=', 'source>=10 ? ", +60\' Darkvision" : ""'
-    );
-    rules.defineRule('featureNotes.keenSenses(Barbarian).2',
-      'features.Keen Senses (Barbarian)', '?', null,
-      classLevel, '=', 'source>=13 ? ", Scent" : ""'
-    );
-    rules.defineRule('featureNotes.keenSenses(Barbarian).3',
-      'features.Keen Senses (Barbarian)', '?', null,
-      classLevel, '=', 'source>=16 ? ", 30\' Blindsense" : ""'
-    );
-    rules.defineRule('featureNotes.keenSenses(Barbarian).4',
-      'features.Keen Senses (Barbarian)', '?', null,
-      classLevel, '=', 'source>=19 ? ", 30\' Blindsight" : ""'
-    );
-    rules.defineRule('features.Blindsense',
-      'featureNotes.keenSenses(Barbarian).3', '=', 'source.includes("Blindsense") ? 1 : null'
-    );
-    rules.defineRule('features.Blindsight',
-      'featureNotes.keenSenses(Barbarian).4', '=', 'source.includes("Blindsight") ? 1 : null'
-    );
-    rules.defineRule('features.Darkvision',
-      'featureNotes.keenSenses(Barbarian).1', '=', 'source.includes("Darkvision") ? 1 : null'
-    );
-    rules.defineRule('features.Low-Light Vision',
-      'featureNotes.keenSenses(Barbarian)', '=', '1'
-    );
-    rules.defineRule('features.Scent',
-      'featureNotes.keenSenses(Barbarian).2', '=', 'source.includes("Scent") ? 1 : null'
-    );
-    rules.defineRule('skillNotes.blindsense',
-      'superstitiousLevel', '^=', 'source>=13 ? 30 : null'
+      'featureNotes.keenSenses(Barbarian)', '^=', 'dict["levels.Barbarian"]>=13 ? 30 : null'
     );
     rules.defineRule('skillNotes.blindsight',
-      'featureNotes.keenSenses(Barbarian).4', '=', 'source.includes("30") ? 30 : null'
+      'featureNotes.keenSenses(Barbarian)', '^=', 'dict["levels.Barbarian"]>=19 ? 30 : null'
     );
-
     // Totem Warrior
-
     // Rage Powers
-    rules.defineRule('combatNotes.brawler',
-      '', '=', '"Unarmed attack provokes no AOO and may inflict lethal damage"',
-      'features.Improved Unarmed Strike', '=', '"Unarmed attacks inflict %{features.Small ? \'1d4\' : \'1d6\'}"'
-    );
-    rules.defineRule('combatNotes.lesserHurling',
-      '', '=', '10',
-      'combatNotes.hurling', '+', '10',
-      'combatNotes.greaterHurling', '+', '10'
-    );
-    rules.defineRule('combatNotes.lesserHurling.1',
-      'combatNotes.lesserHurling.2', '=', '["Tiny", "Small", "Medium", "Large", "Huge"][source]'
-    );
-    rules.defineRule('combatNotes.lesserHurling.2',
-      'features.Lesser Hurling', '=', '1',
-      'features.Small', '+', '-1',
-      'features.Large', '+', '1',
-      'combatNotes.hurling', '+', '1',
-      'combatNotes.greaterHurling', '+', '1'
-    );
-    rules.defineRule('combatNotes.lesserBeastTotem',
-      '', '=', '6',
-      'features.Small', '+', '-2',
-      'combatNotes.greaterBeastTotem', '+', '2'
-    );
-    rules.defineRule('combatNotes.lesserBeastTotem.1',
-      'features.Lesser Beast Totem', '?', null,
-      '', '=', '2',
-      'combatNotes.greaterBeastTotem', '+', '1'
-    );
-    rules.defineRule('combatNotes.lesserChaosTotem',
-      '', '=', '1',
-      'features.Chaos Totem', '+', '1',
-      'features.Greater Chaos Totem', '+', '1'
-    );
-    rules.defineRule('saveNotes.energyResistance',
-      'barbarianFeatures.Energy Resistance', '=', null
-    );
-    rules.defineRule('saveNotes.lesserChaosTotem',
-      '', '=', '1',
-      'features.Chaos Totem', '+', '1',
-      'features.Greater Chaos Totem', '+', '1'
-    );
+    rules.defineRule
+      ('combatNotes.beastTotem', classLevel, '=', '1 + Math.floor(source / 4)');
 
   } else if(name == 'Bard') {
 
@@ -12713,6 +12658,9 @@ PFAPG.ruleNotes = function() {
     '  </li><li>\n' +
     "    Quilvyn assumes that a witch's hexes that have durations dependent" +
     "    on the witch's intelligence modifier last for at least 1 round.\n" +
+    '  </li><li>\n' +
+    '    As rage powers, the Barbarian Disruptive and Spellbreaker features' +
+    '    are usable only while raging.\n' +
     '  </li>\n' +
     '</ul>\n' +
     '<h3>Limitations</h3>\n' +
