@@ -5319,7 +5319,7 @@ Pathfinder.WEAPONS = {
     'Properties=Projectile,Crossbows',
   'Sai':
     SRD35.WEAPONS.Sai
-    .replace(/Range=\d+/, ''),
+    .replace(/Range=\d+/, '').replace('Properties=Thrown', ''),
   'Sap':SRD35.WEAPONS.Sap + ' Properties=Close,Monk',
   'Scimitar':SRD35.WEAPONS.Scimitar + ' Properties="Heavy Blades"',
   'Scythe':SRD35.WEAPONS.Scythe + ' Properties="Heavy Blades"',
