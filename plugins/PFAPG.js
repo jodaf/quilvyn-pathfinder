@@ -2499,243 +2499,318 @@ PFAPG.FEATURES = {
       '"May reroll Knowledge (Geography), Knowledge (Local), Knowledge (Nature), or Linguistics %{(levels.Bard+5)//5}/dy"',
 
   // Cleric
-  'Adoration':
-    'Section=combat ' +
-    'Note="May force foe to forego self attack (DC %{10+levels.Cleric//2+wisdomModifier} Will negates) %{wisdomModifier+3}/dy"',
-  'Animate Servant':
+  // Agathion Subdomain
+  'Protective Aura':
     'Section=magic ' +
-    'Note="May use <i>Animate Object</i> effects %{(levels.Cleric-4)//4}/dy" ' +
-    'Spells="Animate Objects" ' +
+    'Note="Can give allies within 30\' a +2 deflection bonus to Armor Class, +2 saves, and <i>Protection From Evil</i> effects for %{levels.Cleric} rd per day" ' +
+    'Spells="Protection From Evil" ' +
     'SpellAbility=Wisdom ' +
-    'SpellLevel=casterLevels.Construct',
-  'Anything To Please':
+    'SpellLevel=casterLevels.Agathion',
+  // Ancestors Subdomain
+  'Speak With Dead':
     'Section=magic ' +
-    'Note="R30\' Target attempts to please self (DC %{10+levels.Cleric//2+wisdomModifier} Will negates) %{(levels.Cleric-4)//4}/dy"',
+    'Note="Can use <i>Speak With Dead</i> effects, receiving an answer to 1 question with no saving throw, %{levels.Cleric} times per day" ' +
+    'Spells="Speak With Dead" ' +
+    'SpellAbility=wisdom ' +
+    'SpellLevel=casterLevels.Ancestors',
+  // Arcane Subdomain
   'Arcane Beacon':
     'Section=magic ' +
-    'Note="15\' radius gives arcane casters choice of +1 caster level or DC for 1 rd %{3+wisdomModifier}/dy"',
-  'Aura Of Chaos':
-    'Section=combat ' +
-    'Note="30\' radius randomizes foe actions (DC %{10+levels.Cleric//2+wisdomModifier} Will negates) %{levels.Cleric} rd/dy"',
-  'Aura Of Decay':
-    'Section=combat ' +
-    'Note="30\' radius inflicts 1d6 HP/rd (plants 2d6 HP) and -1 Strength/rd %{levels.Cleric} rd/dy"',
-  'Aura Of Forgetfulness':
-    'Section=magic ' +
-    'Note="Targets have no memory of time spent in 30\' radius (DC %{10+levels.Cleric//2+wisdomModifier} Will negates) and lose 1 spell slot/rd (DC %{10+levels.Cleric//2+wisdomModifier} Will negates) %{levels.Cleric} rd/dy"',
-  'Aura Of Heroism':
-    'Section=combat ' +
-    'Note="30\' radius gives allies +2 attack, saves, and skill checks %{levels.Cleric} rd/dy"',
+    'Note="Can gives arcane casters within 15\' a choice of +1 caster level or +1 spell DC for 1 rd %{3+wisdomModifier} times per day"',
+  // Archon Subdomain
   'Aura Of Menace':
     'Section=magic ' +
-    'Note="30\' radius inflicts -2 Armor Class, attack, and saves on foes %{levels.Cleric} rd/dy"',
-  'Aura Of Repetition':
-    'Section=combat ' +
-    'Note="R30\' May force foes to repeat prior action (DC %{10+levels.Cleric//2+wisdomModifier} Will negates) %{levels.Cleric} rd/dy"',
-  'Bestow Resolve':
+    'Note="Can inflict on foes within 30\' -2 Armor Class, attacks, and saves for %{levels.Cleric} rd per day"',
+  // Ash Subdomain
+  'Wall Of Ashes':
     'Section=magic ' +
-    'Note="R20\' May give allies %{levels.Cleric+wisdomModifier} temporary hit points for 1 min %{(levels.Cleric-4)//4}/dy"',
-  'Binding Ties':
+    'Note="R100\' 20\'x%{levels.Cleric*10}\' ash wall blocks sight, blinds those passing through it for 1d4 rd (save Fortitude DC %{10+levels.Cleric//2+wisdomModifier} negates), and reveals adjacent invisible creatures for %{levels.Cleric} min per day"',
+  // Azata Subdomain
+  "Elysium's Call":
     'Section=magic ' +
-    'Note="Touch transfers condition to self and gives immunity for %{levels.Cleric} rd %{wisdomModifier+3}/dy"',
-  'Blinding Flash':
+    'Note="For %{wisdomModifier+3} rd per day, can use touch to give these benefits, lasting for %{levels.Cleric//2>?1} rd: rerolls on failed saves vs. charm and compulsion effects, +2 saves vs. charm and compulsion, +2 CMB to escape grapples, and the ability to move normally through 5\' of difficult terrain per rd"',
+  // Blood Subdomain
+  'Wounding Blade':
     'Section=magic ' +
-    'Note="20\' radius blinds creatures up to %{levels.Cleric-1} HD for 1d4 rd (DC %{10+levels.Cleric//2+wisdomModifier} Fortitude negates) and dazzles all creatures for %{levels.Cleric//2>?1} rd %{wisdomModifier+3}/dy"',
-  'Body Of Ice':
-    'Section=combat ' +
-    'Note="May suffer dbl damage from fire to gain immunity to cold and DR 5/- %{levels.Cleric} rd/dy"',
-  'Cloud Of Smoke':
-    'Section=magic ' +
-    'Note="R30\' 5\' radius inflicts -2 attack and Perception while in radius + 1 rd and gives concealment %{wisdomModifier+3}/dy"',
-  'Command':
-    'Section=magic ' +
-    'Note="May use <i>Command</i> effects (DC %{10+levels.Cleric//2+wisdomModifier} Will negates) 1/target/dy %{wisdomModifier+3}/dy" ' +
-    'Spells=Command ' +
-    'SpellAbility=Wisdom ' +
-    'SpellLevel=casterLevels.Inevitable',
-  "Day's Resurgence":
-    'Section=magic ' +
-    'Note="10 minute ritual gives target 8 hrs rest %{(levels.Cleric-6)//2}/dy"',
+    'Note="Touched weapon inflicts 1 HP bleeding per rd for %{levels.Cleric//2} rd (a DC 15 Heal check or a healing effect ends) %{levels.Cleric>11?(levels.Cleric-4)//4+\' times\':\'once\'} per day"',
+  // Catastrophe Subdomain
   'Deadly Weather':
     'Section=magic ' +
-    'Note="%{levels.Cleric*5}\' radius inflicts choice of rain (-4 Perception and ranged attack), winds (-8 Fly and ranged attack), snow (terrain becomes difficult), or <i>Call Lightning</i> %{levels.Cleric} rd/dy" ' +
+    'Note="%{levels.Cleric*5}\' radius creates a choice of rain (inflicts -4 Perception and ranged attacks), winds (inflicts -8 Fly and ranged attacks), snow (inflcits difficult terrain), or <i>Call Lightning</i> effects for %{levels.Cleric} rd per day" ' +
     'Spells="Call Lightning" ' +
     'SpellAbility=Wisdom ' +
     'SpellLevel=casterLevels.Catastrophe',
-  "Death's Kiss":
+  // Caves Subdomain
+  'Tunnel Runner':
+    'Section=feature ' +
+    'Note="Gives self <i>Spider Climb</i> on stone surfaces, +60\' Darkvision, +%{levels.Cleric} Stealth underground, and +%{wisdomModifier} Initiative underground for %{levels.Cleric} min per day" ' +
+    'Spells="Spider Climb" ' +
+    'SpellAbility=Wisdom ' +
+    'SpellLevel=casterLevels.Caves',
+  // Cloud Subdomain
+  'Thundercloud':
     'Section=magic ' +
-    'Note="Touched healed and harmed as undead for %{levels.Cleric//2>?1} rd %{wisdomModifier+3}/dy"',
+    'Note="R%{levels.Cleric*10+100}\' Creates a 20\' radius, 20\' high cylinder of fog that can be moved 30\' per rd, obscures vision, giving a 20% miss chance on attacks within 5\' and a 50% miss chance on more distant attacks, and inflicts deafened and 2d6 HP electricity each rd, for %{levels.Cleric} rd per day"',
+  // Construct Subdomain
+  'Animate Servant':
+    'Section=magic ' +
+    'Note="Can use <i>Animate Object</i> effects %{levels.Cleric>11?(levels.Cleric-4)//4+\' times\':\'once\'} per day" ' +
+    'Spells="Animate Objects" ' +
+    'SpellAbility=Wisdom ' +
+    'SpellLevel=casterLevels.Construct',
+  // Curse Subdomain
+  'Malign Eye':
+    'Section=magic ' +
+    'Note="R30\' Inflicts -2 saves vs. self spells on the target for 1 min or until it hits self with an attack %{wisdomModifier+3} times per day"',
+  // Daemon Subdomain
+  'Whispering Evil':
+    'Section=magic ' +
+    'Note="Fascinates foes within 30\' (save Will DC %{10+levels.Cleric//2+wisdomModifier} negates) for %{levels.Cleric} rd per day"',
+  // Day Subdomain
+  "Day's Resurgence":
+    'Section=magic ' +
+    'Note="10 minute process gives the target the benefits of 8 hrs rest and an additional daily save vs. ongoing effects %{levels.Cleric>11?(levels.Cleric-6)//2+\' times\':\'once\'} per day"',
+  // Decay Subdomain
+  'Aura Of Decay':
+    'Section=combat ' +
+    'Note="30\' radius inflicts -1 Strength and 1d6 HP, or 2d6 HP to plant creatures, each rd for %{levels.Cleric} rd per day"',
+  // Deception Subdomain
   'Deception Subdomain':Pathfinder.FEATURES['Trickery Domain'],
+  'Sudden Shift':
+    'Section=combat ' +
+    'Note="After a missed foe melee attack, can teleport 10\' to a spot within the foe\'s reach %{wisdomModifier+3} times per day"',
+  // Defense Subdomain
   'Defense Subdomain':Pathfinder.FEATURES['Protection Domain'],
   'Deflection Aura':
     'Section=combat ' +
-    'Note="20\' radius gives allies +2 Armor Class and CMD for %{levels.Cleric} rd 1/dy"',
+    'Note="20\' radius gives allies a +2 deflection bonus to Armor Class and CMD for %{levels.Cleric} rd once per day"',
+  // Demon Subdomain
+  'Fury Of The Abyss':
+    'Section=combat ' +
+    'Note="Can use a swift action to gain +%{levels.Cleric//2>?1} attacks, damage, and combat maneuver checks for 1 rd, while suffering -2 Armor Class, %{wisdomModifier+3} times per day"',
+  // Devil Subdomain
+  "Hell's Corruption":
+    'Section=combat ' +
+    'Note="Touch inflicts -2 saves and worse of two rolls on opposed skill checks for %{levels.Cleric//2>?1} rd, %{wisdomModifier+3} times per day"',
+  // Divine Subdomain
   'Divine Vessel':
     'Section=magic ' +
-    'Note="R15\' Divine spell cast on self gives allies +2 next attack, skill check, or ability check for 1 rd %{wisdomModifier+3}/dy"',
+    'Note="Can use a swift action when a divine spell is cast on self to give allies within 15\' +2 on their first attack, skill check, or ability check during their next turn, %{wisdomModifier+3} times per day"',
+  // Exploration Subdomain
   'Door Sight':
     'Section=magic ' +
-    'Note="Concentration allows self to see through %{6+levels.Cleric}\\" touched material for 10 min after 1 min touch %{wisdomModifier+3}/dy"',
-  "Elysium's Call":
-    'Section=magic ' +
-    'Note="Touch gives immediate save reroll vs. charm and compulsion; also +2 saves vs. charm and compulsion, +2 CMB to escape grapple, and negation of 5\' difficult terrain/rd for %{levels.Cleric//2>?1} rd %{wisdomModifier+3}/dy"',
-  'Enlarge':'Section=magic Note="May dbl size for 1 rd %{wisdomModifier+3}/dy"',
+    'Note="Concentration after 1 min of touching allows self to see through %{6+levels.Cleric}\\" of the touched surface for up to 10 min %{wisdomModifier+3} times per day"',
   'Exploration Subdomain':Pathfinder.FEATURES['Travel Domain'],
+  // Family Subdomain
+  'Binding Ties':
+    'Section=magic ' +
+    'Note="Touch transfers a chosen condition to self and gives the target immunity to it for %{levels.Cleric} rd %{wisdomModifier+3} times per day"',
+  // Fate Subdomain
+  'Tugging Strands':
+    'Section=combat ' +
+    'Note="Can force a target to reroll %{levels.Cleric>13?(levels.Cleric-2)//6+\' times\':\'once\'} per day"',
+  // Feather Subdomain
   'Eyes Of The Hawk':
     'Section=combat,skill ' +
     'Note=' +
-      '"+2 Initiative (surprise round)",' +
+      '"+2 Initiative for the surprise rd",' +
       '"+%V Perception"',
-  'Fearful Touch':
-    'Section=combat ' +
-    'Note="Touch inflicts -2 attack on self, loss of fear immunity, and -%{levels.Cleric//2>?1} save vs. fear for 1 rd %{wisdomModifier+3}/dy"',
   'Feather Subdomain':
     'Section=magic,skill ' +
     'Note=' +
       '"Casting flying spells on self improves maneuverability by 1 step",' +
-      // hard-code inherited Animal Domain power
-      '"Fly is a class skill/Knowledge (Nature) is a class skill"',
+      // hard-code inherited Animal Domain class skill
+      '"Fly and Knowledge (Nature) are class skills"',
+  // Ferocity Subdomain
   'Ferocious Strike':
     'Section=combat ' +
-    'Note="Called attack inflicts +%{levels.Cleric//2} HP %{wisdomModifier+3}/dy"',
-  'Fur Subdomain':Pathfinder.FEATURES['Animal Domain'],
-  'Fury Of The Abyss':
-    'Section=combat ' +
-    'Note="May suffer -2 Armor Class to gain +%{levels.Cleric//2>?1} attack, damage, CMB, and CMD for 1 rd %{wisdomModifier+3}/dy"',
-  'Gale Aura':
-    'Section=magic ' +
-    'Note="30\' radius inflicts difficult terrain when moving toward self and no 5\' step %{levels.Cleric} rd/dy"',
-  'Gift Of Life':
-    'Section=magic ' +
-    'Note="Touched corpse dead up to 1 min regains life w/%{levels.Cleric//2} hit points for %{levels.Cleric} rd %{(levels.Cleric-4)//4}/dy"',
-  'Guarded Hearth':
-    'Section=magic ' +
-    'Note="10 min ritual gives targets in %{levels.Cleric//2*5}\' radius notice of intruders and +%{wisdomModifier} attack and saves for %{levels.Cleric} hr 1/dy"',
-  "Hell's Corruption":
-    'Section=combat ' +
-    'Note="Touch inflicts -2 saves and worse of two rolls on opposed skill checks for %{levels.Cleric//2>?1} rd %{wisdomModifier+3}/dy"',
-  'Heroism Subdomain':Pathfinder.FEATURES['Glory Domain'],
-  'Honor Bound':
-    'Section=magic ' +
-    'Note="Touch gives additional saves vs. existing charm and compulsion effects %{wisdomModifier+3}/dy"',
-  'Honor Subdomain':Pathfinder.FEATURES['Glory Domain'],
-  'Insane Focus':
-    'Section=magic ' +
-    'Note="Touch gives +4 save vs. mind-affecting effects and immunity to confusion (failed save ends and confuses for 1 rd) for 1 min %{wisdomModifier+3}/dy"',
-  'Inspiring Command (Cleric)':
-    'Section=magic ' +
-    'Note="R30\' Gives %{levels.Cleric//3+1} allies +2 attack, Armor Class, CMD, and skill checks for 1 rd"',
-  'Killing Blow':
-    'Section=combat ' +
-    'Note="Crit inflicts %{levels.Cleric//2} HP bleed damage %{(levels.Cleric-4)//4}/dy"',
-  'Language Subdomain':Pathfinder.FEATURES['Rune Domain'],
+    'Note="Called attack inflicts +%{levels.Cleric//2>?1} HP %{wisdomModifier+3} times per day"',
+  // Freedom Subdomain
   "Liberty's Blessing":
     'Section=magic ' +
-    'Note="Touch gives save vs. existing spell or effect w/in 1 min %{wisdomModifier+3}/dy"',
-  'Loss Subdomain':Pathfinder.FEATURES['Darkness Domain'],
-  'Malign Eye':
+    'Note="Touch gives a save within 1 min to remove an existing spell or effect %{wisdomModifier+3} times per day"',
+  // Fur Subdomain
+  'Fur Subdomain':Pathfinder.FEATURES['Animal Domain'],
+  "Predator's Grace":
+    'Section=ability,feature ' +
+    'Note=' +
+      '"+%{10+levels.Cleric//5*5}\' Speed for 1 rd %{wisdomModifier+3} times per day",' +
+      '"Gains the Low-Light Vision feature, or triple the range of existing Low-Light Vision, for 1 rd %{wisdomModifier+3} times per day"',
+  // Growth Subdomain
+  'Enlarge':
     'Section=magic ' +
-    'Note="R30\' Inflicts -2 save vs. self spells on target for 1 min or until hits self %{wisdomModifier+3}/dy"',
+    'Note="Can use <i>Enlarge</i> effects for 1 rd %{wisdomModifier+3} times per day" ' +
+    'Spells=Enlarge ' +
+    'SpellAbility=wisdom ' +
+    'SpellLevel=levels.Growth',
+  // Heroism Subdomain
+  'Aura Of Heroism':
+    'Section=combat ' +
+    'Note="Gives allies within 30\' +2 attack, saves, and skill checks for %{levels.Cleric} rd per day"',
+  'Heroism Subdomain':Pathfinder.FEATURES['Glory Domain'],
+  // Home Subdomain
+  'Guarded Hearth':
+    'Section=magic ' +
+    'Note="10 min process gives targets in a %{levels.Cleric//2*5}\' radius notice of intruders and +%{wisdomModifier} attacks and saves for %{levels.Cleric} hr once per day"',
+  // Honor Subdomain
+  'Honor Bound':
+    'Section=magic ' +
+    'Note="Touch gives additional saves vs. existing charm and compulsion effects %{wisdomModifier+3} times per day"',
+  'Honor Subdomain':Pathfinder.FEATURES['Glory Domain'],
+  // Ice Subdomain
+  'Body Of Ice':
+    'Section=combat ' +
+    'Note="Can suffer double damage from fire to gain immunity to cold and DR 5/- for %{levels.Cleric} rd per day"',
+  // Inevitable Subdomain
+  'Command':
+    'Section=magic ' +
+    'Note="Can use <i>Command</i> effects (save Will DC %{10+levels.Cleric//2+wisdomModifier} negates) once per target per day %{wisdomModifier+3} times per day" ' +
+    'Spells=Command ' +
+    'SpellAbility=Wisdom ' +
+    'SpellLevel=casterLevels.Inevitable',
+  // Insanity Subdomain
+  'Insane Focus':
+    'Section=magic ' +
+    'Note="Touch gives +4 saves vs. mind-affecting effects and immunity to confusion for 1 min %{wisdomModifier+3} times per day; if the target fails such a save, the effect ends and the target suffers confusion for 1 rd"',
+  // Language Subdomain
+  'Language Subdomain':Pathfinder.FEATURES['Rune Domain'],
+  'Rune Shift':
+    'Section=magic Note="R30\' Can move a blast rune to an adjacent square"',
+  // Leadership Subdomain
+  'Inspiring Command (Cleric)':
+    'Section=magic ' +
+    'Note="R30\' Gives %{levels.Cleric>3?levels.Cleric//3+1+\' allies\':\'an ally\'} a +2 insight bonus to attacks, Armor Class, CMD, and skill checks for 1 rd"',
+  // Light Subdomain
+  'Blinding Flash':
+    'Section=magic ' +
+    'Note="20\' radius blinds creatures up to %{levels.Cleric-1} HD for 1d4 rd (save Fortitude DC %{10+levels.Cleric//2+wisdomModifier} negates) and dazzles all creatures for %{levels.Cleric//2>?1} rd %{wisdomModifier+3} times per day"',
+  // Loss Subdomain
+  'Aura Of Forgetfulness':
+    'Section=magic ' +
+    'Note="Targets have no memory of time spent in 30\' radius (save Will DC %{10+levels.Cleric//2+wisdomModifier} negates) and lose 1 spell slot per rd, working upward from level 1 (save Will DC %{10+levels.Cleric//2+wisdomModifier} negates; additional saves each rd ends) %{levels.Cleric} rd per day"',
+  'Loss Subdomain':Pathfinder.FEATURES['Darkness Domain'],
+  // Love Subdomain
+  'Adoration':
+    'Section=combat ' +
+    'Note="Can force a foe to forego an attack on self (save Will DC %{10+levels.Cleric//2+wisdomModifier} negates) %{wisdomModifier+3} times per day"',
+  // Lust Subdomain
+  'Anything To Please':
+    'Section=magic ' +
+    'Note="R30\' Target attempts to please self (save Will DC %{10+levels.Cleric//2+wisdomModifier} negates) %{levels.Cleric>11?(levels.Cleric-4)//4+\' times\':\'once\'} per day"',
+  // Martyr Subdomain
+  'Sacrificial Bond':
+    'Section=combat ' +
+    'Note="R30\' May transfer ally damage to self %{(levels.Cleric-2)//6}/dy"',
+  // Memory Subdomain
   'Memory Subdomain':Pathfinder.FEATURES['Knowledge Domain'],
+  'Recall':
+    'Section=skill ' +
+    'Note="Touch gives +%{wisdomModifier} Knowledge reroll %{wisdomModifier+3}/dy"',
+  // Metal Subdomain
   'Metal Fist':
     'Section=combat ' +
     'Note="Unarmed attack inflicts 1d6+%{strengthModifier} HP, ignoring hardness 10, w/out provoking AOO for 1 rd %{wisdomModifier+3}/dy"',
+  // Murder Subdomain
+  'Killing Blow':
+    'Section=combat ' +
+    'Note="Crit inflicts %{levels.Cleric//2} HP bleed damage %{(levels.Cleric-4)//4}/dy"',
+  // Night Subdomain
   'Night Hunter':
     'Section=feature ' +
     'Note="May become invisible to normal vision in dim light or darkness for %{levels.Cleric//2>?1} rd %{wisdomModifier+3}/dy"',
   'Night Subdomain':Pathfinder.FEATURES['Darkness Domain'],
-  'Powerful Persuader':
-    'Section=skill ' +
-    'Note="May take higher of 2 Diplomacy or Intimidate rolls %{(levels.Cleric-6)//2}/dy"',
-  "Predator's Grace":
-    'Section=ability,feature ' +
-    'Note=' +
-      '"+%{10+levels.Cleric//5*5}\' Speed for 1 rd %{wisdomModifier+3}/dy",' +
-      '"Has Low-Light Vision feature for 1 rd %{wisdomModifier+3}/dy"',
-  'Protective Aura':
-    'Section=magic ' +
-    'Note="R30\' May use <i>Protection From Evil</i> effects on allies %{levels.Cleric} rd/dy" ' +
-    'Spells="Protection From Evil" ' +
-    'SpellAbility=Wisdom ' +
-    'SpellLevel=casterLevels.Agathion',
+  // Nightmare Subdomain
+  'Fearful Touch':
+    'Section=combat ' +
+    'Note="Touch inflicts -2 attack on self, loss of fear immunity, and -%{levels.Cleric//2>?1} save vs. fear for 1 rd %{wisdomModifier+3}/dy"',
+  // Oceans Subdomain
+  'Surge':
+    'Section=combat ' +
+    'Note="Wave inflicts +%{levels.Cleric-0+wisdomModifier} CMB bull rush or drag %{wisdomModifier+3}/dy"',
+  // Protean Subdomain
+  'Aura Of Chaos':
+    'Section=combat ' +
+    'Note="30\' radius randomizes foe actions (DC %{10+levels.Cleric//2+wisdomModifier} Will negates) %{levels.Cleric} rd/dy"',
+  // Purity Subdomain
   'Purifying Touch':
     'Section=magic ' +
     'Note="Touch gives additional saves vs. existing effects %{(levels.Cleric-2)//6}/dy"',
   'Purity Subdomain':Pathfinder.FEATURES['Protection Domain'],
+  // Rage Subdomain
   'Rage (Cleric)':
     'Section=combat ' +
     'Note="+4 Strength, +4 Constitution, +2 Will, -2 Armor Class and %1 powers %{levels.Cleric} rd/dy"',
-  'Read Minds':
+  // Resolve Subdomain
+  'Bestow Resolve':
     'Section=magic ' +
-    'Note="R30\' May read surface thoughts (DC %{10+levels.Cleric//2+wisdomModifier} Will negates) %{levels.Cleric} rd/dy"',
-  'Recall':
-    'Section=skill ' +
-    'Note="Touch gives +%{wisdomModifier} Knowledge reroll %{wisdomModifier+3}/dy"',
+    'Note="R20\' May give allies %{levels.Cleric+wisdomModifier} temporary hit points for 1 min %{(levels.Cleric-4)//4}/dy"',
+  // Restoration Subdomain
   'Restorative Touch':
     'Section=magic ' +
     'Note="Touch removes choice of dazed, fatigued, shaken, sickened, or staggered %{wisdomModifier+3}/dy"',
-  'Rune Shift':
-    'Section=magic Note="R30\' May move blast rune to adjacent square"',
-  'Sacrificial Bond':
-    'Section=combat ' +
-    'Note="R30\' May transfer ally damage to self %{(levels.Cleric-2)//6}/dy"',
-  'Seize The Initiative':
+  // Resurrection Subdomain
+  'Gift Of Life':
     'Section=magic ' +
-    'Note="R30\' Target gains the better of 2 Initiative rolls %{wisdomModifier+3}/dy"',
-  'Silver-Tongued Haggler':
+    'Note="Touched corpse dead up to 1 min regains life w/%{levels.Cleric//2} hit points for %{levels.Cleric} rd %{(levels.Cleric-4)//4}/dy"',
+  // Revolution Subdomain
+  'Powerful Persuader':
     'Section=skill ' +
-    'Note="+%{levels.Cleric//2>?1} Bluff, Diplomacy, or Sense Motive %{wisdomModifier+3}/dy"',
-  'Speak With Dead':
-    'Section=magic ' +
-    'Note="May receive answer to question from corpse w/no saving throw %{levels.Cleric}/dy"',
-  'Sudden Shift':
-    'Section=combat ' +
-    'Note="After foe miss, may teleport 10\' within foe threat range %{wisdomModifier+3}/dy"',
-  'Surge':
-    'Section=combat ' +
-    'Note="Wave inflicts +%{levels.Cleric-0+wisdomModifier} CMB bull rush or drag %{wisdomModifier+3}/dy"',
-  'Thief Of The Gods':
-    'Section=skill ' +
-    'Note="May take higher of 2 Disable Device or Sleight Of Hand rolls %{(levels.Cleric-6)//2}/dy"',
-  'Thievery Subdomain':Pathfinder.FEATURES['Trickery Domain'],
-  'Thought Subdomain':Pathfinder.FEATURES['Knowledge Domain'],
-  'Thundercloud':
-    'Section=magic ' +
-    'Note="R%{levels.Cleric*10+100}\' Fog in 20\' radius moves 30\'/rd, obscures vision, deafens, and inflicts 2d6 HP electricity %{levels.Cleric} rd/dy"',
-  'Touch The Spirit World':
-    'Section=magic ' +
-    'Note="Touched weapon inflicts 1/2 damage (full damage if magic) on incorporeal creatures for %{levels.Cleric} rd %{wisdomModifier+3}/dy"',
-  'Trade Subdomain':Pathfinder.FEATURES['Travel Domain'],
-  'Tugging Strands':
-    'Section=combat Note="May force target reroll %{(levels.Cleric-2)//6}/dy"',
-  'Tunnel Runner':
-    'Section=feature ' +
-    'Note="Self gains <i>Spider Climb</i> on stone surfaces, +60\' Darkvision, +%{levels.Cleric} Stealth underground, and +%{wisdomModifier} Initiative underground %{levels.Cleric} min/dy" ' +
-    'Spells="Spider Climb" ' +
-    'SpellAbility=Wisdom ' +
-    'SpellLevel=casterLevels.Caves',
+    'Note="May take higher of 2 Diplomacy or Intimidate rolls %{(levels.Cleric-6)//2}/dy"',
+  // Seasons Subdomain
   'Untouched By The Seasons':
     'Section=magic ' +
     'Note="Touch gives <i>Endure Elements</i> for %{levels.Cleric} hr %{wisdomModifier+3}/dy" ' +
     'Spells="Endure Elements" ' +
     'SpellAbility=Wisdom ' +
     'SpellLevel=casterLevels.Seasons',
-  'Wall Of Ashes':
+  // Smoke Subdomain
+  'Cloud Of Smoke':
     'Section=magic ' +
-    'Note="R100\' 20\'x%{levels.Cleric*10}\' ash wall blocks sight, blinds passers (DC %{10+levels.Cleric//2+wisdomModifier} Fortitude negates) for 1d4 rd, and reveals invisible creatures %{levels.Cleric} min/dy"',
+    'Note="R30\' 5\' radius inflicts -2 attack and Perception while in radius + 1 rd and gives concealment %{wisdomModifier+3}/dy"',
+  // Souls Subdomain
+  'Touch The Spirit World':
+    'Section=magic ' +
+    'Note="Touched weapon inflicts 1/2 damage (full damage if magic) on incorporeal creatures for %{levels.Cleric} rd %{wisdomModifier+3}/dy"',
+  // Storms Subdomain
+  'Gale Aura':
+    'Section=magic ' +
+    'Note="30\' radius inflicts difficult terrain when moving toward self and no 5\' step %{levels.Cleric} rd/dy"',
+  // Tactics Subdomain
+  'Seize The Initiative':
+    'Section=magic ' +
+    'Note="R30\' Target gains the better of 2 Initiative rolls %{wisdomModifier+3}/dy"',
+  // Thievery Subdomain
+  'Thief Of The Gods':
+    'Section=skill ' +
+    'Note="May take higher of 2 Disable Device or Sleight Of Hand rolls %{(levels.Cleric-6)//2}/dy"',
+  'Thievery Subdomain':Pathfinder.FEATURES['Trickery Domain'],
+  // Thought Subdomain
+  'Read Minds':
+    'Section=magic ' +
+    'Note="R30\' May read surface thoughts (DC %{10+levels.Cleric//2+wisdomModifier} Will negates) %{levels.Cleric} rd/dy"',
+  'Thought Subdomain':Pathfinder.FEATURES['Knowledge Domain'],
+  // Toil Subdomain
+  'Aura Of Repetition':
+    'Section=combat ' +
+    'Note="R30\' May force foes to repeat prior action (DC %{10+levels.Cleric//2+wisdomModifier} Will negates) %{levels.Cleric} rd/dy"',
+  // Trade Subdomain
+  'Silver-Tongued Haggler':
+    'Section=skill ' +
+    'Note="+%{levels.Cleric//2>?1} Bluff, Diplomacy, or Sense Motive %{wisdomModifier+3}/dy"',
+  'Trade Subdomain':Pathfinder.FEATURES['Travel Domain'],
+  // Undead Subdomain
+  "Death's Kiss":
+    'Section=magic ' +
+    'Note="Touched healed and harmed as undead for %{levels.Cleric//2>?1} rd %{wisdomModifier+3}/dy"',
+  // Wards Subdomain
   'Warding Rune':
     'Section=magic ' +
     'Note="Damage from blast rune prevents attack on self (DC %{10+levels.Cleric//2+wisdomModifier} Will negates) for %{levels.Cleric//2} rd %{(levels.Cleric-2)//6}/dy"',
   'Wards Subdomain':Pathfinder.FEATURES['Rune Domain'],
-  'Whispering Evil':
-    'Section=magic ' +
-    'Note="30\' radius fascinates foes (DC %{10+levels.Cleric//2+wisdomModifier} Will negates) %{levels.Cleric} rd/dy"',
+  // Wind Subdomain
   'Wind Blast':
     'Section=magic ' +
     'Note="30\' line inflicts CMB +%{levels.Cleric+wisdomModifier} bull rush %{wisdomModifier+3}/dy"',
-  'Wounding Blade':
-    'Section=magic ' +
-    'Note="Hit w/touched weapon causes 1 HP bleeding/rd (DC 15 Heal or cure ends) for %{levels.Cleric//2} rd %{(levels.Cleric-4)//4}/dy"',
 
   // Druid
   'Animal Shaman':
