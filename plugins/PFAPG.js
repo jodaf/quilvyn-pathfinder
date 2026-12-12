@@ -2307,196 +2307,219 @@ PFAPG.FEATURES = {
   // Totem Warrior
 
   // Bard
+  // Arcane Duelist
   'Arcane Armor':
-    'Section=feature,magic ' +
+    'Section=combat,magic ' +
     'Note=' +
-      '"Has %V Armor Proficiency",' +
+      '"Has Medium%V Armor Proficiency",' +
       '"Suffers no arcane spell failure in %V armor"',
   'Arcane Bond (Bard)':
-    'Section=magic Note="May cast known spell through object"',
+    'Section=magic ' +
+    'Note="Can cast a known spell through a bonded object once per day"',
+  'Arcane Strike':Pathfinder.FEATURES['Arcane Strike'],
+  'Bladethirst':
+    'Section=skill ' +
+    'Note="R30\' Can use Bardic Performance to give a weapon or a collection of 50 pieces of ammunition %{levels.Bard>8?(levels.Bard-3)//3+\' choices\':\' a choice\'} of a +1 enhancement bonus (+5 maximum) or a <i>defending</i>, <i>distance</i>, <i>ghost touch</i>, <i>keen</i>, <i>mighty cleaving</i>, <i>returning</i>, <i>shock</i>, <i>shocking burst</i>, <i>seeking</i>, <i>speed</i>, or <i>wounding</i> property; only +1 or better weapons can be given a property"',
+  'Mass Bladethirst':
+    'Section=skill ' +
+    'Note="R30\' Can use Bardic Performance to give an enhanement bonus to the weapons of multiple allies: +4 to 2 allies, +3 to 3 allies, +2 to 4 allies, or +1 to 5 or more allies"',
+  'Rallying Cry':
+    'Section=skill ' +
+    'Note="R30\' Can use Bardic Performance to make Intimidate checks each rd that allies can use for saves vs. fear and despair"',
+  // Archivist
+  'Jack-Of-All-Trades':Pathfinder.FEATURES['Jack-Of-All-Trades'],
+  'Lamentable Belaborment':
+    'Section=skill ' +
+    'Note="Can use Bardic Performance to inflict a choice of %{skillNotes.pedanticLecture?\'sleep, dazed,\':\'dazed\'} or confused on %{skillNotes.pedanticLecture?\'fascinated targets\':\'a fascinated target\'} (save Will DC %{10+levels.Bard//2+charismaModifier} negates for 24 hr); damage to a target ends"',
+  'Lore Master':Pathfinder.FEATURES['Lore Master'],
+  'Magic Lore':
+    'Section=save,skill ' +
+    'Note=' +
+      '"+4 vs. magical traps and language- and symbol-based effects",' +
+      '"+%{levels.Bard//2} Spellcraft to identify items and decipher scrolls and can take 10 on the checks/Can use Disable Device on magical traps"',
+  'Naturalist':
+    'Section=skill ' +
+    'Note="R30\' Can use Bardic Performance to give allies a +%{(levels.Bard+5)//6} insight bonus to Armor Class, attacks, and saves vs. the abilities of creatures identified with a Knowledge check"',
+  'Pedantic Lecture':
+    'Section=skill Note="Has increased Lamentable Belaborment effects"',
+  'Probable Path':
+    'Section=feature ' +
+    'Note="Can take 10 on any d20 roll %{levels.Bard>12?(levels.Bard-7)//3+\' times\':\'once\'} per day"',
+  // Court Bard
+  'Glorious Epic':
+    'Section=magic ' +
+    'Note="R30\' Can use Bardic Performance to make foes flat-footed (save Will DC %{10+levels.Bard//2+charismaModifier} negates for 24 hr)"',
+  'Heraldic Expertise':
+    'Section=skill,skill ' +
+    'Note=' +
+      '"+%V Diplomacy/+%V Knowledge (History)/+%V Knowledge (Local)/+%V Knowledge (Nobility)",' +
+      '"Can reroll Diplomacy, Knowledge (History), Knowledge (Local), or Knowledge (Nobility) %{levels.Bard>4?1+levels.Bard//5+\' times\':\'once\'} per day"',
+  'Mockery':
+    'Section=skill ' +
+    'Note="Can use Bardic Performance to inflict -%{(levels.Bard+5)//4>?2} on the target\'s Charisma and Charisma-based skill checks"',
+  'Satire':
+    'Section=combat ' +
+    'Note="Can use Bardic Performance to inflict on foes within hearing -%{(levels.Bard+7)//6} on attacks, damage, and saves vs. fear and charm"',
+  'Scandal':
+    'Section=magic ' +
+    'Note="R30\' Can use Bardic Performance to inflict <i>Song Of Discord</i> effects on foes (save Will DC %{10+levels.Bard//2+charismaModifier} negates for 24 hr)" ' +
+    'Spells="Song Of Discord" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Bard',
+  'Wide Audience':
+    'Section=skill ' +
+    'Note="Can have Bardic Performance area effects affect a %{60+(levels.Bard-5)//5*20}\' cone or a %{30+(levels.Bard-5)//5*10}\' radius and multiple-target effects affect +%{(levels.Bard-5)//5} targets"',
+  // Detective
   'Arcane Insight':
     'Section=magic,save,skill ' +
     'Note=' +
       '"+4 caster level to overcome protection vs. divination",' +
       '"+4 vs. illusions",' +
-      '"May find and disable magical traps/+4 vs. disguises"',
+      '"Can find and disable magical traps/+4 vs. disguises"',
   'Arcane Investigation':'Section=magic Note="Has access to additional spells"',
-  'Battle Song':
-    'Section=magic ' +
-    'Note="R30\' May use Bardic Performance to affect all allies as <i>Rage</i> spell"',
-  'Berserkergang':
-    'Section=magic ' +
-    'Note="May use Bardic Performance to suppress pain, stun, and fear effects and give DR5/- to %{(levels.Bard-9)//3} targets"',
-  'Bladethirst':
-    'Section=magic ' +
-    'Note="R30\' May use Bardic Performance to give weapon of one ally choice of +%{(levels.Bard-3)//3} attack and damage or one of defending, distance, ghost touch, keen, mighty cleaving, returning, shock, shocking burst, seeking, speed, or wounding properties"',
-  'Call The Storm':
-    'Section=magic ' +
-    'Note="May use Bardic Performance to use <i>Control Water</i>, <i>Control Weather</i>, <i>Control Winds</i>, or <i>Storm Of Vengeance</i> effects" ' +
-    'Spells=' +
-      '"Control Water","Control Weather","Control Winds","Storm Of Vengeance" '+
-    'SpellAbility=Charisma ' +
-    'SpellLevel=levels.Bard',
   'Careful Teamwork':
-    'Section=magic ' +
-    'Note="R30\' May use 3 rd Bardic Performance to give allies +%{(levels.Bard+7)//6} Initiative, Perception, Disable Device, Reflex saves, Armor Class vs. traps, and flat-footed Armor Class for 1 hr"',
-  'Disappearing Act':
-    'Section=magic ' +
-    'Note="R30\' May use Bardic Performance to cause creatures to overlook %{(levels.Bard+7)//6} allies (DC %{10+levels.Bard//2+charismaModifier} Will negates)"',
-  'Dramatic Subtext':
-    'Section=magic ' +
-    'Note="May use 2 rd Bardic Performance to cast spell w/out visual or audible components (opposed Perception vs. Sleight Of Hand to detect)"',
-  'Dweomercraft':
-    'Section=magic ' +
-    'Note="May use Bardic Performance to give allies +%{(levels.Bard+7)//6} caster level checks, concentration, and spell attack"',
-  'Expanded Repertoire':
-    'Section=magic ' +
-    'Note="Knows %{(levels.Bard+2)//4} additional spells taken from any arcane class"',
-  'Extended Performance':
-    'Section=magic ' +
-    'Note="May expend a spell slot to extend Bardic Performance effects 1 rd/spell level"',
+    'Section=skill ' +
+    'Note="R30\' Can use a 3 rd Bardic Performance to give allies +%{(levels.Bard+7)//6} Initiative, Perception, Disable Device, Reflex saves, Armor Class vs. traps, and flat-footed Armor Class for 1 hr"',
   'Eye For Detail':
     'Section=skill,skill ' +
     'Note=' +
       '"+%V Knowledge (Local)/+%V Perception/+%V Sense Motive",' +
-      '"+%V Diplomacy (gather information)"',
-  'Gladhanding':
+      '"+%V Diplomacy to gather information"',
+  'Show Yourselves':
     'Section=skill ' +
-    'Note="Receives dbl normal pay from performing/May use Bluff to improve target attitude for 1 min; 1 step worse afterward"',
-  'Glorious Epic':
+    'Note="R30\' Can use Bardic Performance to compel foes to reveal themselves (save Will DC %{10+levels.Bard//2+charismaModifier} negates) and to prevent them from attacking until fully revealed; attacking a foe ends the effect"',
+  'True Confession':
+    'Section=skill ' +
+    'Note="Can use a %{levels.Bard>=20?1:levels.Bard>=15?2:3} rd Bardic Performance and a successful Sense Motive to cause the target to reveal a lie, charm, or compulsion (save Will DC %{10+levels.Bard//2+charismaModifier} negates for 24 hr) and to give the target a new save vs. an existing magical charm or compulsion"',
+  // Magician
+  // Arcane Bond (Bard) as above
+  'Dweomercraft':
+    'Section=skill ' +
+    'Note="Can use Bardic Performance to give allies +%{(levels.Bard+7)//6} caster level checks, concentration, and spell attacks"',
+  'Extended Performance':
+    'Section=skill ' +
+    'Note="Can use a swift action to expend a spell slot to extend Bardic Performance effects for 1 rd per spell level"',
+  'Expanded Repertoire':
     'Section=magic ' +
-    'Note="R30\' May use Bardic Performance to inflict flat-footed (DC %{10+levels.Bard//2+charismaModifier} Will negates) on foes"',
+    'Note="Knows %{(levels.Bard+2)//4} additional spell%{levels.Bard>5?\'s\':\'\'} taken from any arcane class"',
+  'Improved Counterspell':Pathfinder.FEATURES['Improved Counterspell'],
+  'Magical Talent':
+    'Section=skill ' +
+    'Note="+%V Knowledge (Arcana)/+%V Spellcraft/+%V Use Magic Device"',
+  'Metamagic Mastery (Bard)':
+    'Section=magic ' +
+    'Note="Can end a Bardic Performance to apply a metamagic feat to a spell without extending its casting time"',
+  'Spell Suppression':
+    'Section=magic ' +
+    'Note="Can use Bardic Performance to counter a Spellcraft-identified spell of a level equal to or less than the number of rd performing"',
+  'Wand Mastery':
+    'Section=magic ' +
+    'Note="Uses self Charisma modifier to calculate the save DC of known spells cast from wands%{levels.Bard>=16?\' and self caster level to calculate their effects\':\'\'}"',
+  // Sandman
+  'Dramatic Subtext':
+    'Section=magic ' +
+    'Note="Can use a 2 rd Bardic Performance to cast a spell without visual or audible components (opposed Perception vs. Sleight Of Hand detects)"',
   'Greater Stealspell':
     'Section=magic ' +
-    'Note="Successful Stealspell reveals target\'s spells and any spell resistance; may instead steal SR %{levels.Bard//2}"',
-  'Harmless Performer':
+    'Note="Successful Stealspell reveals the target\'s spells and any spell resistance; the spell to be stolen can be chosen after the reveal or can be replaced with stealing SR %{levels.Bard//2}"',
+  'Mass Slumber Song':
     'Section=magic ' +
-    'Note="May use Bardic Performance to cause foes to lose attack on self (DC %{10+levels.Bard//2+charismaModifier} Will negates; DC %{10+levels.Bard//2+charismaModifier} concentration to redirect targeted spell)"',
-  'Heraldic Expertise':
+    'Note="R30\' Can use <i>Deep Slumber</i> effects on all fascinated targets (save Will DC %{10+levels.Bard//2+charismaModifier} negates)"',
+  'Master Of Deception':
     'Section=skill,skill ' +
     'Note=' +
-      '"+%V Diplomacy/+%V Knowledge (History)/+%V Knowledge (Local)/+%V Knowledge (Nobility)",' +
-      '"May reroll Diplomacy, Knowledge (History), Knowledge (Local), or Knowledge (Nobility) %{1+levels.Bard//5}/dy"',
+      '"+%V Bluff/+%V Sleight Of Hand/+%V Stealth",' +
+      '"Can use Disable Device to disarm magical traps"',
+  'Slumber Song':
+    'Section=magic ' +
+    'Note="Can use <i>Deep Slumber</i> without a HD limit or <i>Suggestion</i> effects on a fascinated target (save Will DC %{10+levels.Bard//2+charismaModifier} negates)" ' +
+    'Spells="Deep Slumber","Suggestion" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Bard',
+  'Sneak Attack':Pathfinder.FEATURES['Sneak Attack'],
+  'Sneakspell':
+    'Section=magic,skill ' +
+    'Note=' +
+      '"%{levels.Bard>=6?(levels.Bard>=14?\'+4\':\'+2\')+\' caster level vs. SR and \':\'\'}+%{(levels.Bard+6)//8} spell DC vs. foes who are denied their Dexterity bonus",' +
+      '"+%{(levels.Bard+6)//8} Bardic Performance DC vs. foes who are denied their Dexterity bonus"',
+  'Stealspell':
+    'Section=magic ' +
+    'Note="Touch attack during a Bardic Performance transfers a spell from the target to self (save Will DC %{10+levels.Bard//2+charismaModifier} negates) for the duration of the performance; the spell can be chosen (in which case the performance ends if the target doesn\'t know the spell) or selected randomly from the target\'s available spells"',
+  'Spell Catching':
+    'Section=magic ' +
+    'Note="Successful save and caster level check (DC 10 + foe caster level) negates a targeted foe spell vs. self and allows immediately recasting that spell or a known spell of equal or lower level; this costs Bardic Performance rds equal to the foe\'s spell level"',
+  'Trap Sense':Pathfinder.FEATURES['Trap Sense'],
+  // Savage Skald
+  'Battle Song':'Section=magic Note="Has increased Incite Rage effects"',
+  'Berserkergang':
+    'Section=skill ' +
+    'Note="Can use Bardic Performance to suppress pain, stunning, and fear effects and give DR 5/- to %{levels.bard>14?(levels.Bard-9)//3+\' targets\':\'a target\'}"',
   'Incite Rage':
     'Section=magic ' +
-    'Note="R30\' May use Bardic Performance to affect target as <i>Rage</i> spell (DC %{10+levels.Bard//2+charismaModifier} Will negates)" ' +
+    'Note="R30\' Can use Bardic Performance to give %{magicNotes.battleSong?\'all allies or \':\'\'}a target <i>Rage</i> effects (save Will DC %{10+levels.Bard//2+charismaModifier} negates for 24 hr) until the end of the performance" ' +
     'Spells="Rage" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=casterLevels.Bard',
   'Inspiring Blow':
     'Section=combat ' +
-    'Note="May use Bardic Performance following a critical hit to give%{charismaModifier>0 ? \' self \' + charismaModifier + \' temporary hit points and\' : \'\'} R30\' allies +1 next attack for 1 rd"',
-  'Lamentable Belaborment':
-    'Section=magic ' +
-    'Note="May use Bardic Performance to inflict choice of dazed or confused on fascinated target (DC %{10+levels.Bard//2+charismaModifier} Will negates)"',
-  'Madcap Prank':
-    'Section=magic ' +
-    'Note="R30\' May use Bardic Performance to inflict on target random choice of blinded, dazzled, deafened, entangled, prone, or nauseated (DC %{10+levels.Bard//2+charismaModifier} Reflex negates) for 1 rd"',
-  'Magic Lore':
-    'Section=save,skill ' +
-    'Note=' +
-      '"+4 vs. magical traps and language- and symbol-based effects",' +
-      '"+%{levels.Bard//2} Spellcraft (identify items and decipher scrolls)/May use Disable Device on magical traps"',
-  'Magical Talent':
-    'Section=skill ' +
-    'Note="+%1 Knowledge (Arcana)/+%1 Spellcraft/+%1 Use Magic Device"',
-  'Mass Bladethirst':
-    'Section=magic ' +
-    'Note="R30\' May use Bardic Performance to give +1 or more attack bonus to weapons of multiple allies"',
-  'Mass Slumber Song':
-    'Section=magic ' +
-    'Note="R30\' May cause all fascinated targets to sleep (DC %{10+levels.Bard//2+charismaModifier} Will negates)"',
-  'Master Of Deception':
-    'Section=skill,skill ' +
-    'Note=' +
-      '"+%1 Bluff/+%1 Sleight Of Hand/+%1 Stealth",' +
-      '"May use Disable Device to disarm magical traps"',
-  'Metamagic Mastery (Bard)':
-    'Section=magic ' +
-    'Note="May end Bardic Performance to apply metamagic feat to spell w/out extending casting time"',
-  'Mockery':
-    'Section=magic ' +
-    'Note="May use Bardic Performance to inflict -%{(levels.Bard+5)//4>?2} on target Charisma and Charisma-based skill checks"',
-  'Naturalist':
-    'Section=magic ' +
-    'Note="R30\' May use Bardic Performance to give allies +%{(levels.Bard+5)//6} Armor Class, attack, and saves vs. abilities of creatures identified w/Knowledge check"',
-  'Pedantic Lecture':
-    'Section=magic ' +
-    'Note="May use Bardic Performance to inflict choice of sleep, dazed, or confused on all fascinated creatures (DC %{10+levels.Bard//2+charismaModifier} Will negates)"',
-  'Probable Path':
-    'Section=feature ' +
-    'Note="May take 10 on any d20 roll %{(levels.Bard-7)//3>?1}/dy"',
-  'Quick Change':
-    'Section=skill ' +
-    'Note="May don disguise as a standard action (-5 check)/May use Bluff as a diversion to hide/May take 10 on Bluff and Disguise; may take 20 %{(levels.Bard+1)//6}/dy"',
-  'Rallying Cry':
-    'Section=magic ' +
-    'Note="R30\' May use Bardic Performance to give allies use of self Intimidate check for save vs. fear and despair"',
-  'Satire':
-    'Section=magic ' +
-    'Note="May use Bardic Performance to inflict -%{(levels.Bard+7)//6} on attack, damage, and saves vs. fear and charm on foes w/in hearing"',
-  'Scandal':
-    'Section=magic ' +
-    'Note="R30\' May use Bardic Performance to inflict on foes 50% chance of attacking nearest creature (DC %{10+levels.Bard//2+charismaModifier} Will negates)"',
-  'Sea Legs':
-    'Section=combat,save ' +
-    'Note="+2 CMD vs. grapple, overrun, and trip",' +
-    '"+4 vs. air, water, slip, trip, and knocked prone"',
-  'Sea Shanty':
-    'Section=skill ' +
-    'Note="R30\' May use Bardic Performance to allow Allies to use self Perform to save vs. exhausted, fatigued, nauseated, and sickened"',
-  'Show Yourselves':
-    'Section=combat ' +
-    'Note="R30\' May use Bardic Performance to compel foes to reveal selves (DC %{10+levels.Bard//2+charismaModifier} Will negates) and to prevent attacks until fully revealed"',
-  'Slip Through The Crowd':
-    'Section=magic ' +
-    'Note="Disappearing Act allows affected allies to move through occupied squares and attack"',
-  'Slumber Song':
-    'Section=magic ' +
-    'Note="May cause one fascinated target to sleep (DC %{10+levels.Bard//2+charismaModifier} Will negates)"',
-  'Sneakspell':
-    'Section=magic ' +
-    'Note="%{levels.Bard>=6?(levels.Bard>=14?\'+4\':\'+2\')+\' caster level vs. SR and \':\'\'}+%{(levels.Bard+6)//8} spell DC and Bardic Performance vs. foes denied Dexterity bonus"',
+    'Note="Can use Bardic Performance following a critical hit to give%{charismaModifier>0?\' self \'+charismaModifier+\' temporary hit points until the end of the performance and\':\'\'} allies within 30\' +1 on their next attack before the start of the next turn"',
   'Song Of The Fallen':
     'Section=magic ' +
-    'Note="May use 10 rd Bardic Performance to summon barbarian warriors as %{levels.Bard>=19 ? \'iron\' : levels.Bard>=16 ? \'bronze\' : levels.Bard>=13 ? \'brass\' : \'silver\'} <i>horn of Valhalla</i>"',
-  'Spell Catching':
+    'Note="Can use a 10 rd Bardic Performance to summon barbarian warriors as a %{levels.Bard>=19?\'iron\':levels.Bard>=16?\'bronze\':levels.Bard>=13?\'brass\':\'silver\'} <i>horn of Valhalla</i> until the end of the performance"',
+  // Sea Singer
+  'Call The Storm':
     'Section=magic ' +
-    'Note="Successful save and caster level check (DC 10 + foe caster level) negates and allows immediate recast of foe spell targeted on self; costs Bardic Performance rds equal to spell level"',
-  'Spell Suppression':
-    'Section=magic ' +
-    'Note="May use Bardic Performance to counter Spellcraft-identified spell of level equal to or less than performance rds"',
-  'Stealspell':
-    'Section=magic ' +
-    'Note="Touch transfers spell to self (DC %{10+levels.Bard//2+charismaModifier} Will negates) for duration of Bardic Performance"',
+    'Note="Can use Bardic Performance to use <i>Control Water</i>, <i>Control Weather</i>, <i>Control Winds</i>, or <i>Storm Of Vengeance</i> effects; effects begin after performing for 1 rd per spell level and continue up to the spell\'s normal duration or until the performance ends" ' +
+    'Spells=' +
+      '"Control Water","Control Weather","Control Winds","Storm Of Vengeance" '+
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Bard',
+  'Familiar':Pathfinder.FEATURES.Familiar,
+  'Sea Legs':
+    'Section=combat,save ' +
+    'Note=' +
+      '"+2 CMD vs. Grapple, Overrun, and Trip",' +
+      '"+4 vs. air or water effects that cause a slip, a trip, or knocked prone"',
+  'Sea Shanty':
+    'Section=skill ' +
+    'Note="R30\' Can use Bardic Performance to allow Allies to use self Perform check to save vs. exhausted, fatigued, nauseated, or sickened"',
   'Still Water':
-    'Section=magic ' +
-    'Note="R30\' May use Bardic Performance to give listeners -%{levels.Bard} DC (min DC 10) for Profession (Sailor), Swim, Acrobatics (shipboard), and Climb (shipboard); 10 rd performance extends effect to 1 hr"',
+    'Section=skill ' +
+    'Note="R30\' Can use Bardic Performance to give listeners -%{levels.Bard} DC (minimum 10) for Profession (Sailor), Swim, and Acrobatics and Climb aboard a ship; a 10 rd performance extends the effect to 1 hr"',
+  'Whistle The Wind':
+   'Section=magic ' +
+   'Note="Can use Bardic Performance to use <i>Gust Of Wind</i> effects; a 5 rd performance extends the effect to 1 min" ' +
+   'Spells="Gust Of Wind" ' +
+   'SpellAbility=Charisma ' +
+   'SpellLevel=levels.Bard',
+  'World Traveler':
+    'Section=skill,skill ' +
+    'Note=' +
+      '"+%V Knowledge (Geography)/+%V Knowledge (Local)/+%V Knowledge (Nature)/+%V Linguistics",' +
+      '"Can reroll Knowledge (Geography), Knowledge (Local), Knowledge (Nature), or Linguistics %{levels.Bard>4?(levels.Bard+5)//5+\' times\':\'once\'} per day"',
+  // Street Performer
+  'Disappearing Act':
+    'Section=skill ' +
+    'Note="R30\' Can use Bardic Performance to cause creatures to overlook %{levels.Bard>5?(levels.Bard+7)//6+\' allies\':\'an ally\'} (save Will DC %{10+levels.Bard//2+charismaModifier} negates); an ally attack %{skillNotes.slipThroughTheCrowd?\' gives its target a new save\':\'ends\'}"',
+  'Gladhanding':
+    'Section=skill ' +
+    'Note="Receives double the normal pay from performing/Can use Bluff to improve a target\'s attitude for 1 min; it becomes 1 step worse afterward"',
+  'Harmless Performer':
+    'Section=combat ' +
+    'Note="Can use Bardic Performance to negate an attack on self (save Will DC %{10+levels.Bard//2+charismaModifier} negates; a DC %{10+levels.Bard//2+charismaModifier} concentration check allows the foe to redirect a targeted spell)"',
+  'Madcap Prank':
+    'Section=combat ' +
+    'Note="R30\' Can use Bardic Performance to inflict on a target a random choice of blinded, dazzled, deafened, entangled, prone, or nauseated (save Reflex DC %{10+levels.Bard//2+charismaModifier} negates) for 1 rd"',
+  'Quick Change':
+    'Section=skill ' +
+    'Note="Can don a disguise as a standard action, suffering -5 on the check/Can use Bluff as a swift action to create a diversion to hide/Can take 10 on Bluff and Disguise and can take 20 %{levels.Bard>10?(levels.Bard+1)//6+\' times\':\'once\'} per day"',
+  'Slip Through The Crowd':
+    'Section=skill Note="Has increased Disappearing Act effects"',
   'Streetwise':
     'Section=skill,skill ' +
     'Note=' +
       '"+%V Bluff/+%V Disguise/+%V Knowledge (Local)/+%V Sleight Of Hand",' +
-      '"+%V Diplomacy (crowds or gather information)/+%V Intimidate (crowds)"',
-  'True Confession':
-    'Section=skill ' +
-    'Note="May use %{levels.Bard>=20 ? 1 : levels.Bard>=15 ? 2 : 3} rd Bardic Performance and successful Sense Motive to cause target to reveal lie or compulsion (DC %{10+levels.Bard//2+charismaModifier} Will negates)"',
-  'Wand Mastery':
-    'Section=magic ' +
-    'Note="Uses Charisma bonus to calculate save DC%{levels.Bard>=16 ? \' and caster level to calculate effects\' : \'\'} of spells cast from wands"',
-  'Whistle The Wind':
-   'Section=magic ' +
-   'Note="May use Bardic Performance to use <i>Gust Of Wind</i> effects; 5 rd performance extends effect to 1 min" ' +
-   'Spells="Gust Of Wind" ' +
-   'SpellAbility=Charisma ' +
-   'SpellLevel=levels.Bard',
-  'Wide Audience':
-    'Section=magic ' +
-    'Note="Bardic Performance affects %{60+(levels.Bard-5)//5*20}\' cone, %{30+(levels.Bard-5)//5*10}\' radius, or +%{(levels.Bard-5)//5} targets"',
-  'World Traveler':
-    'Section=skill,skill ' +
-    'Note=' +
-      '"+%1 Knowledge (Geography)/+%1 Knowledge (Local)/+%1 Knowledge (Nature)/+%1 Linguistics",' +
-      '"May reroll Knowledge (Geography), Knowledge (Local), Knowledge (Nature), or Linguistics %{(levels.Bard+5)//5}/dy"',
+      '"+%{skillNotes.streetwise} Diplomacy to influence crowds or gather information)/+%{skillNotes.streetwise} Intimidate to influence crowds"',
 
   // Cleric
   // Agathion Subdomain
@@ -10261,14 +10284,14 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     };
 
     // Arcane Duelist
-    rules.defineRule('featureNotes.arcaneArmor',
-      classLevel, '=', 'source>=16 ? "Heavy" : "Medium"'
+    rules.defineRule('armorProficiency.Heavy',
+      'combatNotes.arcaneArmor', '=', 'source.includes("Heavy") ? 1 : null'
     );
-    rules.defineRule('features.Heavy Armor Proficiency',
-      'featureNotes.arcaneArmor', '=', 'source=="Heavy" ? 1 : null'
+    rules.defineRule('armorProficiency.Medium',
+      'combatNotes.arcaneArmor', '=', '1'
     );
-    rules.defineRule('features.Medium Armor Proficiency',
-      'featureNotes.arcaneArmor', '=', '1'
+    rules.defineRule('combatNotes.arcaneArmor',
+      classLevel, '=', 'source>=16 ? " and Heavy" : ""'
     );
     rules.defineRule('magicNotes.arcaneArmor',
       classLevel, '=', 'source>=16 ? "heavy" : "medium"'
@@ -10317,20 +10340,8 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     );
 
     // Magician
-    rules.defineRule('skillModifier.Knowledge (Arcana)',
-      'skillNotes.magicalTalent', '+', 'null', // italics no-op
-      'skillNotes.magicalTalent.1', '+', null
-    );
-    rules.defineRule('skillModifier.Spellcraft',
-      'skillNotes.magicalTalent.1', '+', null
-    );
-    rules.defineRule('skillModifier.Use Magic Device',
-      'skillNotes.magicalTalent.1', '+', null
-    );
-    rules.defineRule('skillNotes.magicalTalent.1',
-      'features.Magical Talent', '?', null,
-      classLevel, '=', 'Math.floor(source / 2)'
-    );
+    rules.defineRule
+      ('skillNotes.magicalTalent', classLevel, '=', 'Math.floor(source / 2)');
 
     // Sandman
     rules.defineRule('sandmanLevel',
@@ -10339,18 +10350,7 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     );
     rules.defineRule
       ('saveNotes.trapSense', classLevel, '+=', 'Math.floor(source / 3)');
-    rules.defineRule('skillModifier.Bluff',
-      'skillNotes.masterOfDeception', '+', 'null', // italics no-op
-      'skillNotes.masterOfDeception.1', '+', null
-    );
-    rules.defineRule('skillModifier.Sleight Of Hand',
-      'skillNotes.masterOfDeception.1', '+', null
-    );
-    rules.defineRule('skillModifier.Stealth',
-      'skillNotes.masterOfDeception.1', '+', null
-    );
-    rules.defineRule('skillNotes.masterOfDeception.1',
-      'features.Master Of Deception', '?', null,
+    rules.defineRule('skillNotes.masterOfDeception',
       classLevel, '=', 'Math.floor(source / 2)'
     );
     rules.defineRule
@@ -10359,29 +10359,11 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     // Sea Singer
     rules.defineRule
       ('familiarMasterLevel', classLevel, '+=', 'source>=2 ? source : null');
-    rules.defineRule('skillModifier.Knowledge (Geography)',
-      'skillNotes.worldTraveler', '+', 'null', // italics no-op
-      'skillNotes.worldTraveler.1', '+', null
-    );
-    rules.defineRule('skillModifier.Knowledge (Local)',
-      'skillNotes.worldTraveler.1', '+', null
-    );
-    rules.defineRule('skillModifier.Knowledge (Nature)',
-      'skillNotes.worldTraveler.1', '+', null
-    );
-    rules.defineRule('skillModifier.Linguistics',
-      'skillNotes.worldTraveler.1', '+', null
-    );
-    rules.defineRule('skillNotes.worldTraveler.1',
-      'features.World Traveler', '?', null,
-      classLevel, '=', 'Math.floor(source / 2)'
-    );
+    rules.defineRule
+      ('skillNotes.worldTraveler', classLevel, '=', 'Math.floor(source / 2)');
 
     // Street Performer
     rules.defineRule('skillNotes.streetwise',
-      classLevel, '=', 'Math.max(Math.floor(source / 2), 1)'
-    );
-    rules.defineRule('skillNotes.streetwise-1',
       classLevel, '=', 'Math.max(Math.floor(source / 2), 1)'
     );
 
