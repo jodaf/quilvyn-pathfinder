@@ -1210,7 +1210,7 @@ Pathfinder.FEATURES = {
     'Section=skill Note="All Knowledge skills are class skills"',
   'Lore Keeper':
     'Section=skill ' +
-    'Note="Touch attack reveals info as per a %{15+casterLevels.Knowledge+wisdomModifier} Knowledge check"',
+    'Note="Touch reveals info as per a %{15+casterLevels.Knowledge+wisdomModifier} Knowledge check"',
   'Remote Viewing':
     'Section=magic ' +
     'Note="Can use <i>Clairaudience/Clairvoyance</i> effects for %{casterLevels.Knowledge} rd per day" ' +
@@ -2373,7 +2373,7 @@ Pathfinder.FEATURES = {
     'Note="Can use a swift action to reduce the arcane spell failure chance by 10% for 1 rd"',
   'Arcane Strike':
     'Section=combat ' +
-    'Note="Can use a swift action to make weapons magic with a +%V damage bonus for 1 rd"',
+    'Note="Can use a swift action to make self weapons magic with a +%V damage bonus for 1 rd"',
   // No note for Heavy, Light, or Medium Armor Proficiency
   'Athletic':'Section=skill Note="+%V Climb/+%1 Swim"',
   'Augment Summoning':SRD35.FEATURES['Augment Summoning'],
@@ -2658,7 +2658,7 @@ Pathfinder.FEATURES = {
   'Spell Penetration':SRD35.FEATURES['Spell Penetration'],
   'Spellbreaker':
     'Section=combat ' +
-    'Note="Can take an AOO on a foe who fails when casting defensively"',
+    'Note="Can make an AOO on a foe who fails when casting defensively"',
   'Spirited Charge':SRD35.FEATURES['Spirited Charge'],
   'Spring Attack':SRD35.FEATURES['Spring Attack'],
   'Staggering Critical':
