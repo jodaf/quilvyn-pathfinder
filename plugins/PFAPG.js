@@ -270,7 +270,7 @@ PFAPG.FEATS = {
   'Favored Defense':'Type=General Require="features.Favored Enemy"',
   'Fight On':
     'Type=General Require="constitution >= 13","race =~ \'Dwarf|Orc\'"',
-  // From Bestiary; needed for Eagle Shaman
+  // From Bestiary; needed for Eagle Totem
   'Flyby Attack':'Type=General Require=skills.Fly',
   'Focused Shot':
     'Type=General,Fighter ' +
@@ -1883,7 +1883,7 @@ PFAPG.FEATURES = {
     'Note="Successful attack with a chosen natural weapon allows a free combat maneuver to grapple/+4 grapple CMB"',
   'Immunity Evolution':
     'Section=companion ' +
-    'Note="Immune to %{$\'features.Immunity Evolution\'>1?$\'features.Immunity Evolution\'+\' choices\':\'a choice\'} of acid, cold, electricity, fire, and sonic"',
+    'Note="Has immunity to %{$\'features.Immunity Evolution\'>1?$\'features.Immunity Evolution\'+\' choices\':\'a choice\'} of acid, cold, electricity, fire, and sonic"',
   'Limbs (Arms) Evolution':
     'Section=companion ' +
     'Note="Has %{$\'features.Limbs (Arms) Evolution\'>1?$\'features.Limbs (Arms) Evolution\'+\' pairs\':\'a pair\'} of arms"',
@@ -2836,237 +2836,263 @@ PFAPG.FEATURES = {
     'Note="30\' line inflicts a CMB +%{levels.Cleric+wisdomModifier} Bull Rush %{wisdomModifier+3} times per day"',
 
   // Druid
-  'Animal Shaman':
-    'Section=magic,skill ' +
-    'Note=' +
-      '"+4 Wild Shape level w/totem animal",' +
-      '"+4 Wild Empathy w/totem animal"',
-  'Animal Shaman Feat Bonus':'Section=feature Note="%V selections"',
+  // Aquatic Druid
   'Aquatic Adaptation':
-    'Section=combat,feature,skill ' +
+    'Section=ability,combat,skill ' +
     'Note=' +
-      '"+%{levels.Druid//2} Initiative in aquatic terrain",' +
       '"Cannot be tracked in aquatic terrain",' +
+      '"+%{levels.Druid//2} Initiative in aquatic terrain",' +
       '"+%{levels.Druid//2} Knowledge (Geography), Perception, Stealth, Survival, and Swim in aquatic terrain"',
   'Aquatic Druid':
     'Section=skill ' +
-    'Note="Wild Empathy works only with swimming and water creatures; may influence those w/intelligence below 4"',
-  'Arctic Endurance':
-    'Section=save Note="Remains comfortable down to -50F/Immune to dazzled"',
-  'Arctic Native':
-    'Section=combat,feature,skill ' +
-    'Note=' +
-      '"+%{levels.Druid//2} Initiative in cold or icy terrain",' +
-      '"Cannot be tracked in cold or icy terrain",' +
-      '"+%{levels.Druid//2} Knowledge (Geography), Perception, Stealth, and Survival in cold or icy terrain"',
-  'Bear Totem':
-    'Section=feature ' +
-    'Note="Must choose Animal Companion (bear) or one of Animal, Earth, Protection, or Strength Domains for Nature Bond"',
-  'Blight Druid':
-    'Section=feature ' +
-    'Note="Must choose Familiar or Darkness, Death, or Destruction Domain for Nature Bond"',
-  'Blightblooded':
-    'Section=save Note="Immune to disease, sickened, and nauseated"',
-  'Canny Charger':
-    'Section=combat ' +
-    'Note="May pass through allies\' squares and turn during charge/+4 Armor Class vs. enemy charge/+4 damage when readied vs. charge"',
-  'Cave Druid':
-    'Section=feature,magic,skill ' +
-    'Note=' +
-      '"May choose Darkness Domain, but not Air Domain or Weather Domain, for Nature Bond",' +
-      '"Cannot Wild Shape into a plant creature%{levels.Druid>=10 ? \'/May Wild Shape into an ooze w/immunity to poison, sneak attack, and crit\':\'\'}",' +
-      '"-4 Wild Empathy (oozes)"',
-  'Cavesense':
-    'Section=skill ' +
-    'Note="Knowledge (Dungeoneering) is a class skill/Knowledge (Geography) is not a class skill/+2 Knowledge (Dungeoneering)/+2 Survival"',
+    'Note="Wild Empathy works only with swimming and water creatures; it can be used with such creatures of any Intelligence"',
   'Deep Diver':
-    'Section=combat ' +
-    'Note="DR %{levels.Druid//2}/slashing or piercing vs. grappling and crushing/Immune to deep water pressure"',
-  'Desert Druid':
-    'Section=magic ' +
-    'Note="Cannot Wild Shape into a plant creature%{levels.Druid>=10 ? \'/May Wild Shape into a vermin\':\'\'}"',
-  'Desert Endurance':
-    'Section=feature ' +
-    'Note="Remains comfortable to 140F and has reduced need for food and drink"',
-  'Desert Native':
-    'Section=combat,feature,skill ' +
+    'Section=combat,save ' +
     'Note=' +
-      '"+%{levels.Druid//2} Initiative in desert terrain",' +
-      '"Cannot be tracked in desert terrain",' +
-      '"+%{levels.Druid//2} Knowledge (Geography), Perception, Stealth, and Survival in desert terrain"',
-  'Dunemeld':
-    'Section=magic,skill ' +
+      '"Has DR %{levels.Druid//2}/slashing or piercing, including vs. grappling and crushing damage",' +
+      '"Has immunity to deep water pressure"',
+  'Natural Swimmer':
+    'Section=ability Note="Has a %{speed//(abilityNotes.seaborn?1:2)}\' Swim speed"',
+  "Resist Ocean's Fury":
+    'Section=save ' +
+    'Note="+4 vs. water spells and the abilities of aquatic and water creatures"',
+  'Seaborn':
+    'Section=ability,feature,save ' +
     'Note=' +
-      '"May assume insubstantial sand form w/10\' land and burrow speed",' +
-      '"Transformation gives +%{levels.Druid} Stealth in desert terrain"',
-  'Eagle Totem':
-    'Section=feature ' +
-    'Note="Must choose Animal Companion (eagle) or one of Air, Animal, Nobility, or Weather Domains for Nature Bond"',
+      '"Has increased Natural Swimmer effects",' +
+      '"Has the aquatic subtype and the amphibious trait",' +
+      '"Remains comfortable down to -50F"',
+  // Arctic Druid
+  'Arctic Endurance':
+    'Section=save ' +
+    'Note="Remains comfortable down to -50F/Has immunity to being dazzled"',
+  'Arctic Native':
+    'Section=ability,combat,skill ' +
+    'Note=' +
+      '"Cannot be tracked in cold or icy terrain",' +
+      '"+%{levels.Druid//2} Initiative in cold or icy terrain",' +
+      '"+%{levels.Druid//2} Knowledge (Geography), Perception, Stealth, and Survival in cold or icy terrain"',
   'Flurry Form':
     'Section=magic,skill ' +
     'Note=' +
-      '"May assume insubstantial snow flurry form",' +
+      '"Can assume an insubstantial snow flurry form with a 10\' fly Speed at will",' +
       '"Transformation gives +%{levels.Druid} Stealth in cold terrain"',
   'Icewalking':
     'Section=ability,skill ' +
     'Note=' +
-      '"Suffers no speed penalty on ice or snow; does not break through snow crust or thin ice",' +
-      '"Suffers no Acrobatics, Climb, or Stealth penalty on ice or snow"',
-  'Jungle Guardian':
-    'Section=combat,feature,skill ' +
-    'Note=' +
-      '"+%{levels.Druid//2} Initiative in jungle terrain",' +
-      '"Cannot be tracked in jungle terrain",' +
-      '"+%{levels.Druid//2} Climb, Knowledge (Geography), Perception, Stealth, and Survival in jungle terrain"',
-  'Lightfoot':'Section=feature Note="Undetectable via tremorsense"',
-  'Lion Totem':
-    'Section=feature ' +
-    'Note="Must choose Animal Companion (lion) or one of Animal, Glory, Nobility, or Sun Domains for Nature Bond"',
-  'Lorekeeper':
-    'Section=skill ' +
-    'Note="+2 Diplomacy/+2 Knowledge (History)/+2 Knowledge (Local)/+2 Knowledge (Nobility)/Diplomacy is a class skill/Knowledge (History) is a class skill/Knowledge (Local) is a class skill/Knowledge (Nobility) is a class skill"',
-  'Marshwight':
-    'Section=combat,feature,skill ' +
-    'Note=' +
-      '"+%{levels.Druid//2} Initiative in swamp terrain",' +
-      '"Cannot be tracked in swamp terrain",' +
-      '"+%{levels.Druid//2} Knowledge (Geography), Perception, Stealth, Survival, and Swim in swamp terrain"',
-  'Mental Strength':'Section=save Note="Immune to charm and compulsion"',
-  'Miasma':
-    'Section=combat ' +
-    'Note="Inflicts sickened on adjacent creatures (DC %{10+levels.Druid//2+wisdomModifier} Fortitude negates) for 1 rd 1/creature/dy; animals, feys, and plants are instead nauseated for 1 rd, then sickened for 1 min"',
-  'Mountain Druid':
-    'Section=magic ' +
-    'Note="Cannot Wild Shape into a plant creature%{levels.Druid>=12 ? \'/May Wild Shape into a giant\':\'\'}"',
-  'Mountain Stance':
-    'Section=combat,save ' +
-    'Note=' +
-      '"+4 CMD vs. forced movement attempts",' +
-      '"Immune to petrified/+4 vs. forced movement"',
-  'Mountain Stone':
-    'Section=magic Note="May transform into a stone outcrop at will"',
-  'Mountaineer':
-    'Section=combat,feature,skill ' +
-    'Note=' +
-      '"+%{levels.Druid//2} Initiative in mountainous terrain",' +
-      '"Cannot be tracked in mountainous terrain",' +
-      '"+%{levels.Druid//2} Climb, Knowledge (Geography), Perception, Stealth, and Survival in mountainous terrain"',
-  'Natural Swimmer':'Section=ability Note="%V\' Swim speed"',
-  'Plaguebearer':
-    'Section=combat ' +
-    'Note="Contact inflicts disease on attacker (DC %{10+levels.Druid//2+wisdomModifier} Fortitude negates and immune for 1 dy)"',
-  'Plains Traveler':
-    'Section=combat,feature,skill ' +
-    'Note=' +
-      '"+%{levels.Druid//2} Initiative in plains terrain",' +
-      '"Cannot be tracked in plains terrain",' +
-      '"+%{levels.Druid//2} Knowledge (Geography), Perception, Stealth, and Survival in plains terrain"',
-  'Pond Scum':
-    'Section=combat,save ' +
-    'Note=' +
-      '"DR %{levels.Druid//2}/- vs. swarms",' +
-      '"+4 vs. disease and abilities of monstrous humanoids"',
-  "Resist Ocean's Fury":
-    'Section=save ' +
-    'Note="+4 vs. water spells and abilities of aquatic and water creatures"',
-  'Resist Subterranean Corruption':
-    'Section=save Note="+2 vs. abilities of oozes and aberrations"',
-  'Resist Temptation':'Section=save Note="+2 vs. divinations and enchantments"',
-  'Run Like The Wind':
-    'Section=ability,ability ' +
-    'Note=' +
-      '"+10\' Speed in light or no armor",' +
-      '"May dbl speed for 1 rd 1/hr"',
-  'Sandwalker':
-    'Section=ability,skill ' +
-    'Note=' +
-      '"Suffers no speed penalty in sand or desert",' +
-      '"Suffers no Acrobatics or Stealth penalty in sand or desert"',
-  'Savanna Ambush':
-    'Section=combat,skill ' +
-    'Note=' +
-      '"Self gains concealment when prone in natural surroundings and may stand from prone during surprise round as an immediate action",' +
-      '"Suffers no Stealth penalty when prone; -5 penalty when crawling"',
-  'Seaborn':
-    'Section=ability,feature ' +
-    'Note=' +
-      '"Increased Natural Swimmer effects",' +
-      '"Has aquatic subtype and amphibious trait/Remains comfortable down to -50F"',
-  'Serpent Totem':
-    'Section=feature ' +
-    'Note="Must choose Animal Companion (snake) or one of Animal, Charm, Trickery, or Water Domains for Nature Bond"',
-  'Shaded Vision':
-    'Section=save ' +
-    'Note="+2 vs. gaze, figments, and patterns/Immune to blinded and dazzled"',
-  'Slippery':
-    'Section=magic ' +
-    'Note="Has continuous <i>Freedom Of Movement</i> effect" ' +
-    'Spells="Freedom Of Movement" ' +
-    'SpellAbility=Wisdom ' +
-    'SpellLevel=levels.Druid',
+      '"Suffers no Speed penalty on ice or snow and does not break through snow crust or thin ice",' +
+      '"Suffers no Acrobatics, Climb, or Stealth penalty from ice or snow"',
   'Snowcaster':
     'Section=feature,magic ' +
     'Note=' +
       '"Sees normally in snowstorms",' +
-      '"May prepare fire spells to inflict cold damage"',
-  'Spire Walker':
-    'Section=feature,save,skill ' +
-    'Note=' +
-      '"Remains comfortable to -50F",' +
-      '"Immune to altitude sickness",' +
-      '"Retains Dexterity bonus during climb"',
-  'Spontaneous Casting':
-    'Section=magic Note="May cast domain spell in place of prepared spell"',
-  'Sure-Footed (Druid)':
-    'Section=ability,skill ' +
-    'Note=' +
-      '"Suffers no speed penalty on slopes, rubble, or scree",' +
-      '"Suffers no Acrobatics or Stealth penalty on slopes, rubble, or scree"',
-  'Swamp Strider':
-    'Section=ability,skill ' +
-    'Note=' +
-      '"Suffers no speed penalty in bogs or undergrowth",' +
-      '"Suffers no Acrobatics or Stealth penalty in bogs or undergrowth"',
-  'Torrid Endurance':
-    'Section=feature,save ' +
-    'Note=' +
-      '"Remains comfortable to 140F",' +
-      '"+4 vs. disease and exceptional abilities of animals and magical beasts"',
-  'Totem Transformation (Bear)':
-    'Section=magic ' +
-    'Note="Self may use <i>Speak With Animals</i> w/mammals at will and gains one of: +10\' speed and +4 Swim; Low-Light Vision and Scent; +2 Armor Class and Endurance; 1d6 HP bite, 1d4 HP claws, and +2 grapple CMB for %{levels.Druid} min/dy"',
-  'Totem Transformation (Eagle)':
-    'Section=magic ' +
-    'Note="Self may use <i>Speak With Animals</i> w/birds at will and gains one of: 30\' fly speed; Low-Light Vision and +4 Perception; 1d4 HP bite and 1d4 HP talons for %{levels.Druid} min/dy"',
-  'Totem Transformation (Lion)':
-    'Section=magic ' +
-    'Note="Self may use <i>Speak With Animals</i> w/felines at will and gains one of: +20\' speed; Low-Light Vision and Scent; 1d4 HP bite, 1d4 HP claws, rake, and +2 grapple CMB for %{levels.Druid} min/dy"',
-  'Totem Transformation (Serpent)':
-    'Section=magic ' +
-    'Note="Self may use <i>Speak With Animals</i> w/reptiles at will and gains one of: 20\' climb and 20\' swim; +2 Armor Class; Low-Light Vision and Scent; +2 grapple CMB and 1d4 HP bite plus 1 Constitution damage poison for %{levels.Druid} min/dy"',
-  'Totem Transformation (Wolf)':
-    'Section=magic ' +
-    'Note="Self may use <i>Speak With Animals</i> w/canines at will and gains one of: +20\' speed; Low-Light Vision, Scent, and +4 Survival (tracking via scent); 1d4 HP bite with trip and +2 trip CMB for %{levels.Druid} min/dy"',
-  'Totemic Summons':
-    'Section=magic ' +
-    'Note="May cast <i>Summon Nature\'s Ally</i> to summon %V with %{levels.Druid} temporary hit points"',
-  'Tunnelrunner':
-    'Section=ability Note="May move at full speed through narrow passages"',
-  'Urban Druid':
+      '"Can prepare fire spells to inflict cold damage"',
+  // Blight Druid
+  'Blight Druid':
     'Section=feature ' +
-    'Note="Must choose Nature Bond from Charm, Community, Knowledge, Nobility, Protection, Repose, Rune, and Weather domains"',
+    'Note="Must choose a Familiar or one of the Darkness, Death, or Destruction Domains for Nature Bond"',
+  'Blightblooded':
+    'Section=save Note="Has immunity to disease, sickened, and nauseated"',
+  'Miasma':
+    'Section=combat ' +
+    'Note="Inflicts sickened on adjacent creatures (save Fortitude DC %{10+levels.Druid//2+wisdomModifier} negates for 24 hr) for 1 rd; animals, feys, and plants are instead nauseated for 1 rd, then sickened for 1 min"',
+  'Plaguebearer':
+    'Section=combat ' +
+    'Note="Foe touch attacks, unarmed strikes, and natural weapon attacks inflict disease on the attacker (save Fortitude DC %{10+levels.Druid//2+wisdomModifier} negates for 24 hr)"',
+  'Vermin Empathy':
+    'Section=skill ' +
+    'Note="Can make a +%{levels.Druid+charismaModifier} check to use Diplomacy actions with vermin, animals, and mindless undead animals, taking a -4 penalty with animals and undead who do not have a disease attack"',
+  // Cave Druid
+  'Cave Druid':
+    'Section=feature,magic,skill ' +
+    'Note=' +
+      '"Can choose the Darkness Domain, but not the Air Domain or Weather Domain, for Nature Bond",' +
+      '"Cannot Wild Shape into a plant creature%{levels.Druid>9?\'/Can Wild Shape into a \'+(levels.Druid<12?\'Small to Medium\':\'Tiny to Large\')+\' ooze with immunity to poison, sneak attack, and crititcal hits\':\'\'}",' +
+      '"Can use Wild Empathy on oozes with a -4 penalty, but not on magical beasts"',
+  'Cavesense':
+    'Section=skill ' +
+    'Note="Knowledge (Dungeoneering) is a class skill/Knowledge (Geography) is not a class skill/+2 Knowledge (Dungeoneering)/+2 Survival"',
+  'Lightfoot':'Section=ability Note="Undetectable via tremorsense"',
+  'Resist Subterranean Corruption':
+    'Section=save Note="+2 vs. the abilities of oozes and aberrations"',
+  'Tunnelrunner':
+    'Section=ability Note="Can move at full Speed through narrow passages"',
+  // Desert Druid
+  'Desert Druid':
+    'Section=magic ' +
+    'Note="Cannot Wild Shape into a plant creature%{levels.Druid>9?\'/Can Wild Shape into a \'+(levels.Druid<12?\'Small to Medium\':levels.Druid<14\'Tiny to Large\':\'Diminutive to Huge\')+\' vermin\':\'\'}"',
+  'Desert Endurance':
+    'Section=save ' +
+    'Note="Remains comfortable to 140F and has a reduced need for food and drink"',
+  'Desert Native':
+    'Section=ability,combat,skill ' +
+    'Note=' +
+      '"Cannot be tracked in desert terrain",' +
+      '"+%{levels.Druid//2} Initiative in desert terrain",' +
+      '"+%{levels.Druid//2} Knowledge (Geography), Perception, Stealth, and Survival in desert terrain"',
+  'Dunemeld':
+    'Section=magic,skill ' +
+    'Note=' +
+      '"Can assume an insubstantial sand form with 10\' land and burrow Speeds at will",' +
+      '"Transformation gives +%{levels.Druid} Stealth in desert terrain"',
+  'Sandwalker':
+    'Section=ability,skill ' +
+    'Note=' +
+      '"Suffers no Speed penalty in sandy or desert terrain",' +
+      '"Suffers no Acrobatics or Stealth penalty in sandy or desert terrain"',
+  'Shaded Vision':
+    'Section=save ' +
+    'Note="+2 vs. gaze, figments, and patterns/Has immunity to blinding and dazzling"',
+  // Jungle Druid
+  'Jungle Guardian':
+    'Section=ability,combat,skill ' +
+    'Note=' +
+      '"Cannot be tracked in jungle terrain",' +
+      '"+%{levels.Druid//2} Initiative in jungle terrain",' +
+      '"+%{levels.Druid//2} Climb, Knowledge (Geography), Perception, Stealth, and Survival in jungle terrain"',
+  'Torrid Endurance':
+    'Section=save ' +
+    'Note="Remains comfortable to 140F/+4 vs. disease and the exceptional abilities of animals and magical beasts"',
   'Verdant Sentinel':
     'Section=magic ' +
-    'Note="May cast <i>Tree Shape</i> at will" ' +
+    'Note="Can cast <i>Tree Shape</i> at will" ' +
     'Spells="Tree Shape" ' +
     'SpellAbility=Wisdom ' +
     'SpellLevel=classLevel.Druid',
-  'Vermin Empathy':
+  // Mountain Druid
+  'Mountain Druid':
+    'Section=magic ' +
+    'Note="Cannot Wild Shape into a plant creature%{levels.Druid>=12?\'/Can Wild Shape into a Large\'+(levels.Druid>15?\' or Huge\':\'\')+\' giant\':\'\'}"',
+  'Mountain Stance':
+    'Section=combat,save,save ' +
+    'Note=' +
+      '"+4 CMD vs. forced movement attempts",' +
+      '"Has immunity to petrification",' +
+      '"+4 vs. forced movement"',
+  'Mountain Stone':
+    'Section=magic Note="Can transform into a stone outcrop at will"',
+  'Mountaineer':
+    'Section=ability,combat,skill ' +
+    'Note=' +
+      '"Cannot be tracked in mountainous terrain",' +
+      '"+%{levels.Druid//2} Initiative in mountainous terrain",' +
+      '"+%{levels.Druid//2} Climb, Knowledge (Geography), Perception, Stealth, and Survival in mountainous terrain"',
+  'Spire Walker':
+    'Section=combat,save ' +
+    'Note=' +
+      '"Retains Dexterity bonus to Armor Class while climbing",' +
+      '"Remains comfortable to -50F/Has immunity to altitude sickness"',
+  'Sure-Footed (Druid)':
+    'Section=ability,skill ' +
+    'Note=' +
+      '"Suffers no Speed penalty on slopes, rubble, or scree",' +
+      '"Suffers no Acrobatics or Stealth penalty on slopes, rubble, or scree"',
+  // Plains Druid
+  'Canny Charger':
+    'Section=combat ' +
+    'Note="Can pass through allies\' squares and turn 90 degrees during a charge/+4 dodge bonus to Armor Class vs. enemy charge attacks/+4 damage with a readied action vs. a charging foe"',
+  'Evasion':Pathfinder.FEATURES.Evasion,
+  'Plains Traveler':
+    'Section=ability,combat,skill ' +
+    'Note=' +
+      '"Cannot be tracked in plains terrain",' +
+      '"+%{levels.Druid//2} Initiative in plains terrain",' +
+      '"+%{levels.Druid//2} Knowledge (Geography), Perception, Stealth, and Survival in plains terrain"',
+  'Run Like The Wind':
+    'Section=ability,ability ' +
+    'Note=' +
+      '"+10\' Speed in light or no armor",' +
+      '"Can run or ride at double speed for 1 rd once per hr"',
+  'Savanna Ambush':
+    'Section=combat,skill ' +
+    'Note=' +
+      '"Has concealment when prone in natural surroundings and can stand from prone during a surprise round as an immediate action",' +
+      '"Suffers no Stealth penalty when unmoving while prone and a -5 penalty when crawling"',
+  // Swamp Druid
+  'Marshwight':
+    'Section=ability,combat,skill ' +
+    'Note=' +
+      '"Cannot be tracked in swamp terrain",' +
+      '"+%{levels.Druid//2} Initiative in swamp terrain",' +
+      '"+%{levels.Druid//2} Knowledge (Geography), Perception, Stealth, Survival, and Swim in swamp terrain"',
+  'Pond Scum':
+    'Section=combat,save ' +
+    'Note=' +
+      '"Has DR %{levels.Druid//2}/- vs. swarms",' +
+      '"+4 vs. disease and the abilities of monstrous humanoids"',
+  'Slippery':
+    'Section=magic ' +
+    'Note="Has continuous <i>Freedom Of Movement</i> effects" ' +
+    'Spells="Freedom Of Movement" ' +
+    'SpellAbility=Wisdom ' +
+    'SpellLevel=levels.Druid',
+  'Swamp Strider':
+    'Section=ability,skill ' +
+    'Note=' +
+      '"Suffers no Speed penalty in bogs or undergrowth",' +
+      '"Suffers no Acrobatics or Stealth penalty in bogs or undergrowth"',
+  // Urban Druid
+  'Lorekeeper':
     'Section=skill ' +
-    'Note="+%{levels.Druid+charismaModifier} Diplomacy (vermin, disease-bearing)/+%{levels.Druid+charismaModifier-4} Diplomacy (other animals)"',
-  'Wolf Totem':
+    'Note="+2 Diplomacy/+2 Knowledge (History)/+2 Knowledge (Local)/+2 Knowledge (Nobility)/Diplomacy, Knowledge (History), Knowledge (Local), and Knowledge (Nobility) are class skills"',
+  'Mental Strength':
+    'Section=save Note="Has immunity to charm/Has immunity to compulsion"',
+  'Resist Temptation':'Section=save Note="+2 vs. divinations and enchantments"',
+  'Spontaneous Casting (Urban Druid)':
+    'Section=magic Note="Can cast domain spells in place of prepared spells"',
+  'Urban Druid':
     'Section=feature ' +
-    'Note="Must choose Animal Companion (wolf) or one of Animal, Community, Liberation, or Travel Domains for Nature Bond"',
+    'Note="Must choose one of the Charm, Community, Knowledge, Nobility, Protection, Repose, Rune, and Weather domains for Nature Bond"',
+  // Animal Shaman
+  'Bonus Feat (Animal Shaman)':'Section=feature Note="%V selections"',
+  'Bear Totem':
+    'Section=feature,magic,skill ' +
+    'Note=' +
+      '"Must choose a bear Animal Companion or one of the Animal, Earth, Protection, or Strength Domains for Nature Bond",' +
+      '"+4 Wild Shape level when taking a bear form",' +
+      '"+4 full-round Wild Empathy with bears and wolverines"',
+  'Eagle Totem':
+    'Section=feature,magic,skill ' +
+    'Note=' +
+      '"Must choose an eagle Animal Companion or one of the Air, Animal, Nobility, or Weather Domains for Nature Bond",' +
+      '"+4 Wild Shape level when taking an eagle or roc form",' +
+      '"+4 full-round Wild Empathy with birds"',
+  'Lion Totem':
+    'Section=feature,magic,skill ' +
+    'Note=' +
+      '"Must choose a lion Animal Companion or one of the Animal, Glory, Nobility, or Sun Domains for Nature Bond",' +
+      '"+4 Wild Shape level when taking a feline form",' +
+      '"+4 full-round Wild Empathy with felines"',
+  'Serpent Totem':
+    'Section=feature,magic,skill ' +
+    'Note=' +
+      '"Must choose a snake Animal Companion or one of the Animal, Charm, Trickery, or Water Domains for Nature Bond",' +
+      '"+4 Wild Shape level when taking a snake form",' +
+      '"+4 full-round Wild Empathy with reptiles"',
+  'Totem Transformation (Bear)':
+    'Section=magic ' +
+    'Note="Can gain the ability to use <i>Speak With Animals</i> with mammals at will and one of: +10 Speed and +4 Swim; Low-Light Vision and Scent; a +2 natural armor bonus to Armor Class and Endurance; a 1d6 HP bite attack, 2 1d4 HP claw attacks, and a +2 grapple CMB, for %{levels.Druid} min per day"',
+  'Totem Transformation (Eagle)':
+    'Section=magic ' +
+    'Note="Can gain the ability to use <i>Speak With Animals</i> with birds at will and one of: a 30\' fly Speed with average maneuverability; Low-Light Vision and +4 Perception; a 1d4 HP bite attack and 2 1d4 HP talon attacks, for %{levels.Druid} min per day"',
+  'Totem Transformation (Lion)':
+    'Section=magic ' +
+    'Note="Can gain the ability to use <i>Speak With Animals</i> with felines at will and one of: +20 Speed; Low-Light Vision and Scent; a 1d4 HP bite attack, 2 1d4 HP claw attacks, a rake attack, and a +2 grapple CMB, for %{levels.Druid} min per day"',
+  'Totem Transformation (Serpent)':
+    'Section=magic ' +
+    'Note="Can gain the ability to use <i>Speak With Animals</i> with reptiles at will and one of: 20\' climb and swim Speeds; a +2 natural armor bonus to Armor Class; Low-Light Vision and Scent; a +2 grapple CMB and a poison bite attack that inflicts 1d4 HP plus 1 point of Constitution damage per rd for 6 rd (save Fortitude DC %{10+levels.Druid//2+wisdomModifier} ends), for %{levels.Druid} min per day"',
+  'Totem Transformation (Wolf)':
+    'Section=magic ' +
+    'Note="Can gain the ability to use <i>Speak With Animals</i> with canines at will and one of: +20 speed; Low-Light Vision, Scent, and +4 Survival to track via scent; 1d4 HP bite attack that also inficts a +2 CMB Trip, for %{levels.Druid} min per day"',
+  'Totemic Summons':
+    'Section=magic ' +
+    'Note="Can cast <i>Summon Nature\'s Ally</i> to summon %V with %{levels.Druid} temporary hit points; summoning a young creature lowers the spell level by 1, summoning an advanced or giant creature raises it by 1, and summoning an advanced giant creature raises it by 2"',
+  'Wolf Totem':
+    'Section=feature,magic,skill ' +
+    'Note=' +
+      '"Must choose a wolf Animal Companion or one of the Animal, Community, Liberation, or Travel Domains for Nature Bond",' +
+      '"+4 Wild Shape level when taking a canine form",' +
+      '"+4 full-round Wild Empathy with canines"',
 
   // Fighter
   'Active Defense':
@@ -5173,7 +5199,7 @@ PFAPG.FEATURES = {
   'Fight On':
     'Section=combat ' +
     'Note="Can gain %{constitutionModifier} temporary hit points for 1 min when brought to 0 or negative hit points once per day"',
-  // From Bestiary; needed for Eagle Shaman
+  // From Bestiary; needed for Eagle Totem
   'Flyby Attack':
     'Section=combat Note="Can take a standard action during a fly move"',
   'Focused Shot':
@@ -8447,13 +8473,13 @@ PFAPG.CLASSES = {
       '"druidFeatures.Swamp Druid ? 3:Swamp Strider",' +
       '"druidFeatures.Swamp Druid ? 4:Pond Scum",' +
       '"druidFeatures.Swamp Druid ? 13:Slippery",' +
-      '"druidFeatures.Urban Druid ? 1:Spontaneous Casting",' +
+      '"druidFeatures.Urban Druid ? 1:Spontaneous Casting (Urban Druid)",' +
       '"druidFeatures.Urban Druid ? 2:Lorekeeper",' +
       '"druidFeatures.Urban Druid ? 4:Resist Temptation",' +
       // From level 13 '"druidFeatures.Urban Druid ? 6:A Thousand Faces",' +
       '"druidFeatures.Urban Druid ? 9:Mental Strength",' +
       '"druidFeatures.Animal Shaman ? 5:Totemic Summons",' +
-      '"druidFeatures.Animal Shaman ? 9:Animal Shaman Feat Bonus",' +
+      '"druidFeatures.Animal Shaman ? 9:Bonus Feat (Animal Shaman)",' +
       '"druidFeatures.Bear Totem ? 2:Totem Transformation (Bear)",' +
       '"druidFeatures.Eagle Totem ? 2:Totem Transformation (Eagle)",' +
       '"druidFeatures.Lion Totem ? 2:Totem Transformation (Lion)",' +
@@ -10549,7 +10575,7 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
         'Torrid Endurance', 'Spire Walker', 'Savanna Ambush', 'Pond Scum',
         'Resist Temptation'
       ],
-      'Spontaneous Druid Spell':['Spontaneous Casting'],
+      'Spontaneous Casting (Druid)':['Spontaneous Casting (Urban Druid)'],
       'Trackless Step':[
         // Easier to list Blight/Swamp Druid rather than their features
         'Natural Swimmer', 'Icewalking', 'Blight Druid', 'Lightfoot',
@@ -10559,7 +10585,7 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
       'Venom Immunity':[
         'Seaborn', 'Snowcaster', 'Blightblooded', 'Shaded Vision',
         'Mountain Stance', 'Canny Charger', 'Mental Strength',
-        'Animal Shaman Feat Bonus'
+        'Bonus Feat (Animal Shaman)'
       ],
       'Wild Empathy':['Vermin Empathy'],
       'Woodland Stride':[
@@ -10587,7 +10613,6 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     rules.defineRule('druidFeatures.Wild Shape',
       'wildShapeLevel', '?', 'source >= 4'
     );
-
     rules.defineRule('jungleDruidLevel',
       'druidFeatures.Jungle Druid', '?', null,
       classLevel, '=', null
@@ -10642,23 +10667,22 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
       allNotes['validationNotes.druid-' + d.replaceAll(' ', '') + 'SelectableFeature'] =
         'Requires specific Druid archetype';
     });
-
     // Animal Shaman
     ['Bear', 'Eagle', 'Lion', 'Serpent', 'Wolf'].forEach(a => {
       rules.defineRule('featCount.' + a + ' Shaman',
         'features.' + a + ' Totem', '?', null,
-        'featureNotes.animalShamanFeatBonus', '=', null
+        'featureNotes.bonusFeat(AnimalShaman)', '=', null
       );
     });
-    rules.defineRule('featureNotes.animalShamanFeatBonus',
+    rules.defineRule('featureNotes.bonusFeat(AnimalShaman)',
       classLevel, '=', 'Math.floor((source - 5) / 4)'
     );
     rules.defineRule('magicNotes.totemicSummons',
-      'features.Bear Totem', '=', '"bear"',
-      'features.Eagle Totem', '=', '"eagle, roc, or giant eagle"',
-      'features.Lion Totem', '=', '"feline"',
-      'features.Serpent Totem', '=', '"snake"',
-      'features.Wolf Totem', '=', '"canine"'
+      'features.Bear Totem', '=', '"bears"',
+      'features.Eagle Totem', '=', '"eagles, rocs, or giant eagles"',
+      'features.Lion Totem', '=', '"felines"',
+      'features.Serpent Totem', '=', '"snakes"',
+      'features.Wolf Totem', '=', '"canines"'
     );
     rules.defineRule('selectableFeatureCount.Animal Shaman (Totem)',
       'features.Animal Shaman', '?', null,
@@ -10669,90 +10693,42 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     ['Diehard', 'Endurance', 'Great Fortitude', 'Improved Great Fortitude',
      'Toughness'].forEach(f => {
       if(f in allFeats)
-        allFeats[f] = allFeats[f].replace('Type=', 'Type="Bear Shaman",');
+        allFeats[f] = allFeats[f].replace('Type=', 'Type="Bear Totem",');
     });
     ['Flyby Attack', 'Improved Lightning Reflexes', 'Lightning Reflexes',
      'Skill Focus (Perception)', 'Wind Stance'].forEach(f => {
       if(f in allFeats)
-        allFeats[f] = allFeats[f].replace('Type=', 'Type="Eagle Shaman",');
+        allFeats[f] = allFeats[f].replace('Type=', 'Type="Eagle Totem",');
     });
     ['Dodge', 'Lunge', 'Improved Iron Will', 'Iron Will',
      'Skill Focus (Acrobatics)'].forEach(f => {
       if(f in allFeats)
-        allFeats[f] = allFeats[f].replace('Type=', 'Type="Lion Shaman",');
+        allFeats[f] = allFeats[f].replace('Type=', 'Type="Lion Totem",');
     });
     ['Combat Expertise', 'Improved Feint', 'Skill Focus (Bluff)', 'Stealthy',
      'Strike Back'].forEach(f => {
       if(f in allFeats)
-        allFeats[f] = allFeats[f].replace('Type=', 'Type="Serpent Shaman",');
+        allFeats[f] = allFeats[f].replace('Type=', 'Type="Serpent Totem",');
     });
     ['Greater Trip', 'Improved Trip', 'Mobility', 'Skill Focus (Stealth)',
      'Spring Attack'].forEach(f => {
       if(f in allFeats)
-        allFeats[f] = allFeats[f].replace('Type=', 'Type="Wolf Shaman",');
+        allFeats[f] = allFeats[f].replace('Type=', 'Type="Wolf Totem",');
     });
-
     // Aquatic Druid
-    rules.defineRule('abilityNotes.naturalSwimmer',
-      'speed', '=', 'Math.floor(source / 2)',
-      'abilityNotes.seaborn', '*', '2'
-    );
     rules.defineRule('wildShapeLevel', 'features.Aquatic Druid', '+', '-2');
-
     // Arctic Druid
     rules.defineRule('wildShapeLevel', 'features.Arctic Druid', '+', '-2');
-
     // Blight Druid
     rules.defineRule('familiarMasterLevel', classLevel, '+=', null);
-
     // Cave Druid
-    rules.defineRule('caveDruidWildShape',
-      'druidFeatures.Cave Druid', '?', null,
-      classLevel, '=',
-        'source < 6 ? null : ' +
-        'source < 8 ? "small-medium" : ' +
-        'source < 10 ? "tiny-large/small elemental" : ' +
-        'source < 12 ? "diminutive-huge/medium elemental/medium ooze" : ' +
-        'source < 14 ? "diminutive-huge/large elemental/large ooze" : ' +
-        '"diminutive-huge/elemental/large ooze"'
-    );
     rules.defineRule('wildShapeLevel', 'features.Cave Druid', '+', '-2');
-    rules.defineRule('magicNotes.wildShape',
-      'caveDruidWildShape', '=', null,
-      'desertDruidWildShape', '=', null,
-      'mountainDruidWildShape', '=', null
-    );
-
     // Desert Druid
-    rules.defineRule('desertDruidWildShape',
-      'druidFeatures.Desert Druid', '?', null,
-      classLevel, '=',
-        'source < 6 ? null : ' +
-        'source < 8 ? "small-medium" : ' +
-        'source < 10 ? "tiny-large/small elemental" : ' +
-        'source < 12 ? "diminutive-huge/medium elemental/medium vermin" : ' +
-        'source < 14 ? "diminutive-huge/large elemental/large vermin" : ' +
-        '"diminutive-huge/elemental/huge vermin"'
-    );
     rules.defineRule('wildShapeLevel', 'features.Desert Druid', '+', '-2');
-
     // Jungle Druid
     rules.defineRule('wildShapeLevel', 'features.Jungle Druid', '+', '-2');
-
     // Mountain Druid
-    rules.defineRule('mountainDruidWildShape',
-      'druidFeatures.Mountain Druid', '?', null,
-      classLevel, '=',
-        'source < 6 ? null : ' +
-        'source < 8 ? "small-medium" : ' +
-        'source < 10 ? "tiny-large/small elemental" : ' +
-        'source < 12 ? "diminutive-huge/medium elemental" : ' +
-        'source < 14 ? "diminutive-huge/large elemental/large giant" : ' +
-        'source < 16 ? "diminutive-huge/elemental/large giant" : ' +
-        '"diminutive-huge/elemental/huge giant"'
-    );
     rules.defineRule('wildShapeLevel', 'features.Mountain Druid', '+', '-2');
-
     // Plains Druid
     rules.defineRule('abilityNotes.runLikeTheWind.1',
       'abilityNotes.runLikeTheWind', '?', null, // Italics
@@ -10760,10 +10736,8 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     );
     rules.defineRule('speed', 'abilityNotes.runLikeTheWind.1', '+', '10');
     rules.defineRule('wildShapeLevel', 'features.Plains Druid', '+', '-2');
-
     // Swamp Druid
     rules.defineRule('wildShapeLevel', 'features.Swamp Druid', '+', '-2');
-
     // Urban Druid
     rules.defineRule('wildShapeLevel', 'features.Urban Druid', '+', '-4');
 

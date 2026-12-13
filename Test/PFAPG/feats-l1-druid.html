@@ -80,7 +80,7 @@ var attributes = {
       <tr style="text-align:center">
         <td><b>Feats</b>: Aspect Of The Beast (Claws Of The Beast); Aspect Of The Beast (Night Senses); Aspect Of The Beast (Predator's Leap); Aspect Of The Beast (Wild Instinct); Eldritch Claws; Rending Claws; Vermin Heart</td>
         <td><b>Elf Features</b>: Elf Ability Adjustment; Elven Immunities; Elven Magic; Keen Senses; Low-Light Vision; Weapon Familiarity (Elven Curve Blade); Weapon Proficiency (Composite Longbow; Composite Shortbow; Longbow; Longsword; Rapier; Shortbow)</td>
-        <td><b>Druid Features</b>: A Thousand Faces; Aligned Spells; Armor Proficiency (Light; Medium; Shield); Lightning Lord; Lorekeeper; Mental Strength; Nature Bond; Nature Sense; Orisons; Resist Temptation; Spontaneous Casting (Druid); Spontaneous Casting; Storm Burst; Urban Druid; Weapon Proficiency (Club; Dagger; Dart; Quarterstaff; Scimitar; Scythe; Sickle; Shortspear; Sling; Spear); Weather Domain; Wild Empathy; Wild Shape</td>
+        <td><b>Druid Features</b>: A Thousand Faces; Aligned Spells; Armor Proficiency (Light; Medium; Shield); Lightning Lord; Lorekeeper; Mental Strength; Nature Bond; Nature Sense; Orisons; Resist Temptation; Spontaneous Casting (Urban Druid); Storm Burst; Urban Druid; Weapon Proficiency (Club; Dagger; Dart; Quarterstaff; Scimitar; Scythe; Sickle; Shortspear; Sling; Spear); Weather Domain; Wild Empathy; Wild Shape</td>
       </tr></table>
 </td>
     </tr><tr style="text-align:center">
@@ -92,7 +92,7 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>Low-Light Vision: Can see double the normal distance in poor light</td>
       </tr><tr style="text-align:center">
-        <td>Urban Druid: Must choose Nature Bond from Charm, Community, Knowledge, Nobility, Protection, Repose, Rune, and Weather domains</td>
+        <td>Urban Druid: Must choose one of the Charm, Community, Knowledge, Nobility, Protection, Repose, Rune, and Weather domains for Nature Bond</td>
       </tr></table>
 </td>
     </tr></table>
@@ -143,7 +143,7 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Keen Senses: +2 Perception</i></td>
       </tr><tr style="text-align:center">
-        <td><i>Lorekeeper: +2 Diplomacy/+2 Knowledge (History)/+2 Knowledge (Local)/+2 Knowledge (Nobility)/Diplomacy is a class skill/Knowledge (History) is a class skill/Knowledge (Local) is a class skill/Knowledge (Nobility) is a class skill</i></td>
+        <td><i>Lorekeeper: +2 Diplomacy/+2 Knowledge (History)/+2 Knowledge (Local)/+2 Knowledge (Nobility)/Diplomacy, Knowledge (History), Knowledge (Local), and Knowledge (Nobility) are class skills</i></td>
       </tr><tr style="text-align:center">
         <td><i>Nature Sense: +2 Knowledge (Nature)/+2 Survival</i></td>
       </tr><tr style="text-align:center">
@@ -226,7 +226,7 @@ var attributes = {
       <td>      <table id="SavesAndResistance" style="width:100%">
       <tr style="text-align:center">
         <td><b>Save</b>: Fortitude: +8; Reflex: +5; Will: +8</td>
-        <td><b>Resistance</b>: Sleep: immune</td>
+        <td><b>Resistance</b>: Charm: immune; Compulsion: immune; Sleep: immune</td>
       </tr></table>
 </td>
     </tr><tr style="text-align:center">
@@ -238,11 +238,11 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Elven Immunities: Has immunity to sleep</i></td>
       </tr><tr style="text-align:center">
+        <td><i>Mental Strength: Has immunity to charm/Has immunity to compulsion</i></td>
+      </tr><tr style="text-align:center">
         <td><i>Wisdom Will Adjustment: +1</i></td>
       </tr><tr style="text-align:center">
         <td>Elven Immunities: +2 vs. enchantment</td>
-      </tr><tr style="text-align:center">
-        <td>Mental Strength: Immune to charm and compulsion</td>
       </tr><tr style="text-align:center">
         <td>Resist Temptation: +2 vs. divinations and enchantments</td>
       </tr></table>
@@ -281,9 +281,7 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td>Orisons: Knows 0-level spells</td>
     </tr><tr style="text-align:center">
-      <td>Spontaneous Casting (Druid): Can cast <i>Summon Nature's Ally</i> spells in place of prepared spells</td>
-    </tr><tr style="text-align:center">
-      <td>Spontaneous Casting: May cast domain spell in place of prepared spell</td>
+      <td>Spontaneous Casting (Urban Druid): Can cast domain spells in place of prepared spells</td>
     </tr><tr style="text-align:center">
       <td>Vermin Heart: Can target vermin with animal spells and abilities</td>
     </tr><tr style="text-align:center">
