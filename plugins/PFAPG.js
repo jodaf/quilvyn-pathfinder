@@ -3095,172 +3095,191 @@ PFAPG.FEATURES = {
       '"+4 full-round Wild Empathy with canines"',
 
   // Fighter
-  'Active Defense':
-    'Section=combat ' +
-    'Note="+%{(levels.Fighter+1)//4} Armor Class w/shield when fighting defensively or using Combat Expertise or total defense/May share bonus w/1 adjacent ally or half bonus w/all adjacent allies"',
-  'Agility':
-    'Section=save ' +
-    'Note="+%{(levels.Fighter+2)//4} vs. paralyzed, slowed, and entangled"',
-  'Armored Charger':
-    'Section=combat,skill ' +
-    'Note=' +
-      '"Mount may move full speed with medium load",' +
-      '"Suffers no Ride armor penalty"',
-  'Backswing':
-    'Section=combat ' +
-    'Note="+%V damage on second and following attacks w/two-handed weapon"',
-  'Careful Claw':
-    'Section=combat ' +
-    'Note="Reduces contact damage from a natural attack by %{levels.Fighter//2}"',
-  'Critical Specialist':
-    'Section=combat ' +
-    'Note="Foe suffers +4 DC on crit effects from chosen weapon"',
-  'Crossbow Expert':'Section=combat Note="+%V attack and damage w/crossbows"',
-  'Deadly Critical':
-    'Section=combat ' +
-    'Note="May add 1 to crit multiplier w/chosen weapon %{(levels.Fighter-10)//3}/dy"',
-  'Deadly Defense':
-    'Section=combat ' +
-    'Note="May make AOO on every attacking foe after a full-attack action w/both weapons"',
-  'Deadshot':'Section=combat Note="+%V damage w/readied crossbow"',
-  'Deceptive Strike':
-    'Section=combat,skill ' +
-    'Note=' +
-     '"+%{(levels.Fighter+2)//4} CMB and CMD on disarm",' +
-     '"+%{(levels.Fighter+2)//4} Bluff (feint or create distraction to hide)"',
-  'Defensive Flurry':
-    'Section=combat ' +
-    'Note="+%{(levels.Fighter+1)//4} Armor Class when taking a full-attack action w/two weapons"',
-  'Deft Doublestrike':
-    'Section=combat ' +
-    'Note="May make disarm, sunder, or trip w/out provoking AOO after hitting foe w/both weapons"',
-  'Deft Shield':
-    'Section=combat,skill ' +
-    'Note=' +
-      '"Reduces tower shield attack penalty by %V",' +
-      '"Reduces tower shield skill check penalty by %V"',
-  'Devastating Blow':
-    'Section=combat ' +
-    'Note="May suffer -5 two-handed weapon attack for crit threat on any hit"',
-  'Doublestrike':
-    'Section=combat Note="May attack w/two weapons as a single action"',
-  'Elusive':'Section=combat Note="+%V Armor Class in light or no armor"',
-  'Equal Opportunity':'Section=combat Note="May make a two-weapon AOO"',
+  // Archer
+  'Archer':'Section=combat Note="Must choose a bow for Weapon Mastery"',
   'Evasive Archer':
     'Section=combat ' +
     'Note="+%{levels.Fighter>=17?4:2} Armor Class vs. ranged attacks"',
-  'Expert Archer':'Section=combat Note="+%V attack and damage w/bows"',
-  'Fleet Footed':
-    'Section=ability,skill ' +
-    'Note=' +
-      '"+10 Speed",' +
-      '"May take 10 on Acrobatics when threatened/May take 20 on Acrobatics %{levels.Fighter//5}/dy"',
-  'Flexible Flanker':'Section=combat Note="May flank from an adjacent square"',
-  'Greater Deadshot':'Section=combat Note="Increased Deadshot effects"',
-  'Greater Power Attack':
-    'Section=combat ' +
-    'Note="Using Power Attack w/a two-handed weapon increases damage bonus to +%V"',
-  'Greater Savage Charge':
-    'Section=combat,combat ' +
-    'Note=' +
-      '"Increased Savage Charge effects",' +
-      '"May charge past allies and over difficult terrain"',
+  'Expert Archer':'Section=combat Note="+%V attack and damage with bows"',
   'Hawkeye':
     'Section=combat,skill ' +
     'Note=' +
       '"+%V\' bow range",' +
       '"+%V Perception"',
-  'Improved Balance':
+  'Ranged Defense':
+    'Section=combat Note="Has DR 5/- vs. ranged/Can catch and re-fire arrows"',
+  'Safe Shot':
     'Section=combat ' +
-    'Note="Reduces two-weapon fighting penalties by 1 or treats one-handed weapon in off hand as a light weapon"',
+    'Note="%{$\'fighterFeatures.Crossbowman\'?\'Crossbow\':\'Bow\'} attacks do not provoke AOO"',
+  'Trick Shot (Archer)':
+    'Section=combat ' +
+    'Note="R30\' Can use a bow shot to perform %{(levels.Fighter+1)//4} choice%{levels.Fighter>6?\'s\':\'\'} of Disarm, Feint, %{levels.Fighter>=11?\'Sunder, Bull Rush, Grapple, and Trip\':\'and Sunder\'} with a -4 CMB"',
+  'Volley':
+    'Section=combat ' +
+    'Note="Can use a full-round action to make bow attacks against each creature in a 15\' radius"',
+  // Crossbowman
+  'Crossbow Expert':
+    'Section=combat Note="+%V attack and damage with crossbows"',
+  'Crossbowman':
+    'Section=combat Note="Must choose a crossbow for Weapon Mastery"',
+  'Deadshot':
+    'Section=combat ' +
+    'Note="Inflicts +%{dexterityModifier//(combatNotes.greaterDeadshot?1:2)>?1} HP with readied crossbow shots"',
+  'Greater Deadshot':'Section=combat Note="Has increased Deadshot effects"',
   'Improved Deadshot':
     'Section=combat ' +
-    'Note="Crossbow readied attack negates target Dexterity Armor Class bonus"',
-  'Indomitable Steed':
-    'Section=combat Note="Self and mount gain DR 5/- when mounted"',
+    'Note="Crossbow readied attacks negate the target\'s Dexterity bonus to Armor Class"',
+  'Meteor Shot':
+    'Section=combat ' +
+    'Note="Can suffer -4 on a crossbow attack to have a hit also inflict Bull Rush or Trip"',
+  'Penetrating Shot':
+    'Section=combat ' +
+    'Note="Critical hits with a crossbow threaten additional inline targets with a -4 attack"',
+  'Pinpoint Targeting':Pathfinder.FEATURES['Pinpoint Targeting'],
+  'Quick Sniper':
+    'Section=combat,skill ' +
+    'Note=' +
+      '"Can return fire immediately with a loaded crossbow when hit by a ranged attack",' +
+      '"+%{levels.Fighter//2} Stealth when sniping"',
+  // Safe Shot as above
+  // Free Hand Fighter
+  'Deceptive Strike':
+    'Section=combat,skill ' +
+    'Note=' +
+     '"+%{(levels.Fighter+2)//4} CMB and CMD on Disarm",' +
+     '"+%{(levels.Fighter+2)//4} Bluff to feint or create distraction to hide"',
+  'Elusive':
+    'Section=combat Note="+%V dodge bonus to Armor Class in light or no armor"',
   'Interference':
     'Section=combat ' +
-    'Note="Successful disarm or trip maneuver makes foe flat-footed for 1 rd or until hit"',
+    'Note="Can use Disarm or Trip as a move action to make a foe flat-footed until it takes damage or the start of the next turn"',
+  'Reversal':
+    'Section=combat ' +
+    'Note="Can use Disarm as an immediate action to redirect a melee attack from self to the Disarm target"',
+  'Singleton':
+    'Section=combat ' +
+    'Note="+%{(levels.Fighter+1)//6} attacks and damage with a one-handed weapon when the other hand is free"',
+  'Timely Tip':
+    'Section=combat ' +
+    'Note="Can use Disarm as a move action to negate a foe\'s shield bonus vs. next self attack"',
+  // Mobile Fighter
+  'Agility':
+    'Section=save ' +
+    'Note="+%{(levels.Fighter+2)//4} vs. paralyzed, slowed, and entangled"',
+  'Fleet Footed':
+    'Section=ability,skill ' +
+    'Note=' +
+      '"+10 Speed",' +
+      '"Can take 10 on Acrobatics when distracted or threatened and take 20 %{levels.Fighter>9?levels.Fighter//5+\' times\':\'once\'} per day"',
+  'Leaping Attack':
+    'Section=combat ' +
+    'Note="+%{(levels.Fighter-1)//4} attack and damage after moving at least 5\'"',
+  'Rapid Attack':
+    'Section=combat ' +
+    'Note="Can combine a move with a full-attack action by foregoing the highest bonus attack"',
+  'Whirlwind Blitz':
+    'Section=combat ' +
+    'Note="Can take a full-attack action or use Whirlwind Attack as a standard action"',
+  // Phalanx Soldier
+  'Deft Shield':
+    'Section=combat,skill ' +
+    'Note=' +
+      '"Reduces the tower shield attack penalty by %V",' +
+      '"Reduces the tower shield skill check penalty by %V"',
   'Irresistible Advance':
-    'Section=combat Note="+%V CMB on bull rush and overrun"',
+    'Section=combat ' +
+    'Note="+%{shield==\'None\'?0:shield==\'Buckler\'?1:shield==\'Tower\'?4:shield=~\'Light\'?2:3} CMB on Bull Rush and Overrun"',
+  'Phalanx Fighting':
+    'Section=combat ' +
+    'Note="Can use a polearm or spear 1-handed when holding a shield"',
+  'Ready Pike':
+    'Section=combat ' +
+    'Note="Can brace a weapon as an immediate action, giving +%{(levels.Fighter-1)//4} attack and damage, %{levels.Fighter>8?(levels.Fighter-1)//4+\' times\':\'once\'} per day"',
+  'Shield Ally (Fighter)':
+    'Section=combat ' +
+    'Note="Can use a heavy or tower shield with a move action to give self and adjacent allies a +%{levels.Fighter>=17?4:2} cover bonus to Armor Class and +%{levels.Fighter>=17?2:1} Reflex%{levels.Fighter>=13?\', or 1 adjacent ally \'+(levels.Fighter>=17?\'Improved Evasion, +8 Armor Class, and +4 Reflex,\':\'Evasion, +4 Armor Class, and +2 Reflex,\'):\'\'} until the start of the next turn"',
+  'Shielded Fortress':
+    'Section=combat,combat ' +
+    'Note=' +
+      '"Has the Evasion feature when using a shield and Improved Evasion when using a tower shield",' +
+      '"Shield cannot be disarmed or sundered/Can use a move action to give Evasion effects to adjacent allies until the start of the next turn and an immediate action to give Improved Evasion effects to 1 adjacent ally against 1 attack"',
+  'Stand Firm':
+    'Section=combat ' +
+    'Note="+%{(levels.Fighter+2)//4} CMD vs. Bull Rush, Drag, Overrun, and Trip and saves vs. Trample damage"',
+  // Polearm Master
+  'Flexible Flanker':'Section=combat Note="Can flank from an adjacent square"',
+  'Pole Fighting':
+    'Section=combat ' +
+    'Note="Can use an immediate action to shorten the grip on a spear or polearm, allowing attacks%{levels.Fighter<18?\' with a \'+(levels.Fighter-18)//4+\' penalty\':\'\'} vs. adjacent foes; a subsequent immediate action restores the extended grip"',
+  'Polearm Master':
+    'Section=combat Note="Must choose a spear or polearm for Weapon Mastery"',
+  'Polearm Parry':
+    'Section=combat ' +
+    'Note="Can give an ally attacked by a threatened foe a +2 shield bonus to Armor Class and DR 5/- vs. an attack; can be given to self if the foe is not adjacent"',
+  'Polearm Training':
+    'Section=combat Note="+%V attack and damage w/spears and polearms"',
+  'Steadfast Pike':
+    'Section=combat ' +
+    'Note="+%{(levels.Fighter+1)//4} readied attacks and AOO with spears and polearms"',
+  'Step Aside':
+    'Section=combat ' +
+    'Note="Can follow a foe\'s 5\' step, subtracting 5\' of movement in the next turn; gains a +2 bonus to Armor Class vs. that foe until the end of the next turn"',
+  'Sweeping Fend':
+    'Section=combat ' +
+    'Note="Can use a spear or polearm to make a -4 CMB Bull Rush or Trip"',
+  // Roughrider
+  'Armored Charger':
+    'Section=combat,skill ' +
+    'Note=' +
+      '"Mount may move full speed with medium load",' +
+      '"Suffers no Ride armor penalty"',
+  'Indomitable Steed':
+    'Section=combat Note="Self and mount gain DR 5/- when mounted"',
   'Leap From The Saddle':
     'Section=combat ' +
     'Note="Successful DC 20 Ride check allows a full-attack action after mount moves"',
-  'Leaping Attack':
-    'Section=combat ' +
-    'Note="+%{(levels.Fighter-1)//4} attack and damage after 5\' move"',
-  'Meteor Shot':
-    'Section=combat ' +
-    'Note="May suffer -4 attack to have a successful crossbow attack also inflict bull rush or trip"',
-  'Mirror Move':
-    'Section=combat ' +
-    'Note="+%{(levels.Fighter+1)//4} Armor Class vs. chosen weapon"',
   'Mounted Mettle':
     'Section=combat ' +
     'Note="Self and mount gain +%{(levels.Fighter-1)//4} attack and damage when adjacent or mounted"',
+  'Relentless Steed':
+    'Section=combat,skill ' +
+    'Note=' +
+      '"Mount may move full speed with heavy load",' +
+      '"May reroll Ride or mount save %{(levels.Fighter-7)//4}/dy"',
+  'Ride Them Down':
+    'Section=combat ' +
+    'Note="May take a full-attack action%{features.Trample ? \' or overrun\' : \'\'} during mount move"',
+  'Steadfast Mount':
+    'Section=combat ' +
+    'Note="Mount gains +%{(levels.Fighter+2)//4} Armor Class and saves when adjacent or mounted after 1 hr practice"',
+  'Unavoidable Onslaught':
+    'Section=combat ' +
+    'Note="May make a mounted charge past allies and over difficult terrain"',
+  // Savage Warrior
+  'Careful Claw':
+    'Section=combat ' +
+    'Note="Reduces contact damage from a natural attack by %{levels.Fighter//2}"',
+  'Greater Savage Charge':
+    'Section=combat,combat ' +
+    'Note=' +
+      '"Increased Savage Charge effects",' +
+      '"May charge past allies and over difficult terrain"',
   'Natural Savagery':
     'Section=combat ' +
     'Note="+%{(levels.Fighter-1)//4} attack and damage w/natural weapons and grapple CMB/CMD"',
   'Natural Weapon Mastery':
     'Section=combat ' +
     'Note="+1 damage multiplier and automatically confirms crit w/chosen natural weapon"',
-  'Overhand Chop':
-    'Section=combat Note="+%V damage a on single attack w/a two-handed weapon"',
-  'Penetrating Shot':
-    'Section=combat ' +
-    'Note="Crit w/crossbow threatens additional inline targets w/a -4 attack"',
-  'Perfect Balance':
-    'Section=combat Note="Reduces two-weapon fighting penalties by 1"',
-  'Phalanx Fighting':
-    'Section=combat Note="May use a polearm or spear 1-handed w/a shield"',
-  'Piledriver':
-    'Section=combat ' +
-    'Note="May make bull rush or trip w/out provoking AOO after a successful single attack w/a two-handed weapon"',
-  'Pole Fighting':
-    'Section=combat ' +
-    'Note="May make %{levels.Fighter<18 ? (levels.Fighter-18)//4 + \' \' : \'\'}spear or polearm attack vs. adjacent foes"',
-  'Polearm Parry':
-    'Section=combat ' +
-    'Note="May give an ally attacked by a threatened foe +2 Armor Class and DR 5/- vs. attack"',
-  'Polearm Training':
-    'Section=combat Note="+%V attack and damage w/spears and polearms"',
-  'Quick Sniper':
-    'Section=combat,skill ' +
-    'Note=' +
-      '"May return fire immediately w/a loaded crossbow when hit by a ranged attack",' +
-      '"+%{levels.Fighter//2} Stealth when sniping"',
-  'Ranged Defense':
-    'Section=combat Note="DR 5/- vs. ranged/May catch and re-fire arrows"',
-  'Rapid Attack':
-    'Section=combat ' +
-    'Note="May combine a move w/a full-attack action, but loses highest bonus attack"',
-  'Ready Pike':
-    'Section=combat ' +
-    'Note="May brace weapon as an immediate action for +%{(levels.Fighter-1)//4} attack and damage %{(levels.Fighter-1)//4}/dy"',
-  'Relentless Steed':
-    'Section=combat,skill ' +
-    'Note=' +
-      '"Mount may move full speed with heavy load",' +
-      '"May reroll Ride or mount save %{(levels.Fighter-7)//4}/dy"',
-  'Reliable Strike':
-    'Section=combat ' +
-    'Note="May reroll attack, crit, miss chance, or damage w/chosen weapon %{levels.Fighter//5}/dy"',
-  'Reversal':
-    'Section=combat ' +
-    'Note="Successful disarm maneuver redirects attack from self to target"',
-  'Ride Them Down':
-    'Section=combat ' +
-    'Note="May take a full-attack action%{features.Trample ? \' or overrun\' : \'\'} during mount move"',
-  'Safe Shot':'Section=combat Note="%V attack does not provoke AOO"',
   'Savage Charge':
     'Section=combat ' +
     'Note="May suffer -%V Armor Class to gain +%{levels.Fighter//2} bull rush and overrun and make a +%{levels.Fighter//2} attack w/a natural weapon at end of a charge"',
-  'Shattering Strike':
+  'Spark Of Life':
+    'Section=save ' +
+    'Note="+%{(levels.Fighter+2)//4} vs. energy drain and death effects"',
+  // Shielded Fighter
+  'Active Defense':
     'Section=combat ' +
-    'Note="+%{(levels.Fighter+2)//4} CMB and CMD on sunder and damage vs. objects"',
-  'Shield Ally (Fighter)':
-    'Section=combat ' +
-    'Note="May use heavy or tower shield move to give self and adjacent allies +%{levels.Fighter>=17 ? 4 : 2} Armor Class and +%{levels.Fighter>=17 ? 2 : 1} Reflex%{levels.Fighter>=13 ? \' (or 1 adjacent ally \' + (levels.Fighter>=17 ? \'Improved Evasion, +8 Armor Class, and +4 Reflex)\' : \'Evasion, +4 Armor Class, and +2 Reflex)\') : \'\'} for 1 rd"',
+    'Note="+%{(levels.Fighter+1)//4} Armor Class w/shield when fighting defensively or using Combat Expertise or total defense/May share bonus w/1 adjacent ally or half bonus w/all adjacent allies"',
   'Shield Buffet':
     'Section=combat ' +
     'Note="May use a combat maneuver as a %{levels.Fighter>=13 ? \'swift\' : \'move\'} action to inflict -2 attacks and -2 Armor Class vs. self on an adjacent foe"',
@@ -3277,59 +3296,67 @@ PFAPG.FEATURES = {
       '"Shield cannot be disarmed or sundered/+%V touch Armor Class",' +
       '"Has Evasion feature when using a shield",' +
       '"+%V Reflex"',
-  'Shielded Fortress':
-    'Section=combat,feature ' +
-    'Note=' +
-      '"Shield cannot be disarmed or sundered/May use move to give Evasion feature to adjacent allies for 1 rd/May use immediate action to give Improved Evasion feature to 1 adjacent ally for 1 rd",' +
-      '"Has Evasion feature when using a shield, Improved Evasion when using a tower shield"',
-  'Singleton':
+  // Two-Handed Fighter
+  'Backswing':
     'Section=combat ' +
-    'Note="+%{(levels.Fighter+1)//6} attack and damage w/a one-handed weapon when the other hand is free"',
-  'Spark Of Life':
-    'Section=save ' +
-    'Note="+%{(levels.Fighter+2)//4} vs. energy drain and death effects"',
-  'Stand Firm':
+    'Note="+%V damage on second and following attacks w/two-handed weapon"',
+  'Devastating Blow':
     'Section=combat ' +
-    'Note="+%{(levels.Fighter+2)//4} CMD vs. bull rush, drag, overrun, and trip and saves vs. trample damage"',
-  'Steadfast Mount':
+    'Note="May suffer -5 two-handed weapon attack for crit threat on any hit"',
+  'Greater Power Attack':
     'Section=combat ' +
-    'Note="Mount gains +%{(levels.Fighter+2)//4} Armor Class and saves when adjacent or mounted after 1 hr practice"',
-  'Steadfast Pike':
+    'Note="Using Power Attack w/a two-handed weapon increases damage bonus to +%V"',
+  'Overhand Chop':
+    'Section=combat Note="+%V damage a on single attack w/a two-handed weapon"',
+  'Piledriver':
     'Section=combat ' +
-    'Note="+%{(levels.Fighter+1)//4} readied attacks and AOO w/spears and polearms"',
-  'Step Aside':
+    'Note="May make bull rush or trip w/out provoking AOO after a successful single attack w/a two-handed weapon"',
+  'Shattering Strike':
     'Section=combat ' +
-    'Note="May follow foe 5\' step; gains +2 Armor Class vs. that foe for 1 rd"',
-  'Sweeping Fend':
+    'Note="+%{(levels.Fighter+2)//4} CMB and CMD on sunder and damage vs. objects"',
+  // Two-Weapon Warrior
+  'Deadly Defense':
     'Section=combat ' +
-    'Note="May use a spear or polearm for -4 CMB bull rush or trip"',
-  'Timely Tip':
+    'Note="May make AOO on every attacking foe after a full-attack action w/both weapons"',
+  'Defensive Flurry':
     'Section=combat ' +
-    'Note="Successful disarm maneuver negates foe shield bonus for 1 rd"',
-  'Trick Shot (Archer)':
+    'Note="+%{(levels.Fighter+1)//4} Armor Class when taking a full-attack action w/two weapons"',
+  'Deft Doublestrike':
     'Section=combat ' +
-    'Note="R30\' May use a bow shot to perform choice of %{(levels.Fighter+1)//4} selections from disarm, feint, sunder%{levels.Fighter>=11 ? \', bull rush, grapple, trip\':\'\'} at -4 CMB"',
+    'Note="May make disarm, sunder, or trip w/out provoking AOO after hitting foe w/both weapons"',
+  'Doublestrike':
+    'Section=combat Note="May attack w/two weapons as a single action"',
+  'Equal Opportunity':'Section=combat Note="May make a two-weapon AOO"',
+  'Improved Balance':
+    'Section=combat ' +
+    'Note="Reduces two-weapon fighting penalties by 1 or treats one-handed weapon in off hand as a light weapon"',
+  'Perfect Balance':
+    'Section=combat Note="Reduces two-weapon fighting penalties by 1"',
   'Twin Blades':
     'Section=combat ' +
     'Note="+%{(levels.Fighter-1)//4} attack and damage when taking a full-attack action w/two weapons or a double weapon"',
-  'Unavoidable Onslaught':
+  // Weapon Master
+  'Critical Specialist':
     'Section=combat ' +
-    'Note="May make a mounted charge past allies and over difficult terrain"',
+    'Note="Foe suffers +4 DC on crit effects from chosen weapon"',
+  'Deadly Critical':
+    'Section=combat ' +
+    'Note="May add 1 to crit multiplier w/chosen weapon %{(levels.Fighter-10)//3}/dy"',
+  'Mirror Move':
+    'Section=combat ' +
+    'Note="+%{(levels.Fighter+1)//4} Armor Class vs. chosen weapon"',
+  'Reliable Strike':
+    'Section=combat ' +
+    'Note="May reroll attack, crit, miss chance, or damage w/chosen weapon %{levels.Fighter//5}/dy"',
   'Unstoppable Strike':
     'Section=combat ' +
     'Note="May make a touch attack w/chosen weapon, ignoring DR or hardness, 1/rd"',
-  'Volley':
-    'Section=combat ' +
-    'Note="May make a full-round bow attack against all in a 15\' radius"',
   'Weapon Guard':
     'Section=combat ' +
     'Note="+%{(levels.Fighter+2)//4} CMD vs. disarm, sunder, and saves vs. effects with chosen weapon"',
   'Weapon Training (Weapon Master)':
      'Section=combat ' +
      'Note="+%{(levels.Fighter+1)//4} attack and damage w/chosen weapon"',
-  'Whirlwind Blitz':
-    'Section=combat ' +
-    'Note="May take a full-attack or Whirlwind Attack as a standard action"',
 
   // Monk
   'Adamantine Monk':
@@ -8531,8 +8558,7 @@ PFAPG.CLASSES = {
       '"fighterFeatures.Archer ? 2:Hawkeye",' +
       '"fighterFeatures.Archer ? 3:Trick Shot (Archer)",' +
       '"fighterFeatures.Archer ? 5:Expert Archer",' +
-      '"fighterFeatures.Archer || ' +
-       'fighterFeatures.Crossbowman ? 9:Safe Shot",' +
+      '"fighterFeatures.Archer ? 9:Safe Shot",' +
       '"fighterFeatures.Archer ? 13:Evasive Archer",' +
       '"fighterFeatures.Archer ? 17:Volley",' +
       '"fighterFeatures.Archer ? 19:Ranged Defense",' +
@@ -8541,7 +8567,8 @@ PFAPG.CLASSES = {
       '"fighterFeatures.Crossbowman ? 7:Improved Deadshot",' +
       '"fighterFeatures.Crossbowman ? 9:Quick Sniper",' +
       '"fighterFeatures.Crossbowman ? 11:Greater Deadshot",' +
-      // Handled above '"fighterFeatures.Crossbowman ? 13:Safe Shot",' +
+      // Shared w/Archer, handled in classRulesExtra
+      // '"fighterFeatures.Crossbowman ? 13:Safe Shot",' +
       '"fighterFeatures.Crossbowman ? 15:Pinpoint Targeting",' +
       '"fighterFeatures.Crossbowman ? 17:Meteor Shot",' +
       '"fighterFeatures.Crossbowman ? 19:Penetrating Shot",' +
@@ -10769,7 +10796,6 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
         'Shield Fighter', 'Twin Blades', 'Reliable Strike'
       ]
     };
-
     // Archer
     rules.defineRule('combatNotes.expertArcher',
       classLevel, '=', 'Math.floor((source - 1) / 4)'
@@ -10777,8 +10803,6 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     rules.defineRule('combatNotes.hawkeye',
       classLevel, '=', 'Math.floor((source + 2) / 4) * 5'
     );
-    rules.defineRule
-      ('combatNotes.safeShot', 'fighterFeatures.Archer', '=', '"Bow"');
     rules.defineRule
       ('skillNotes.hawkeye', classLevel, '=', 'Math.floor((source + 2) / 4)');
     QuilvynUtils.getKeys(rules.getChoices('weapons')).forEach(w => {
@@ -10792,28 +10816,12 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
         rules.defineRule(prefix + 'Range', 'combatNotes.hawkeye', '+=', null);
       }
     });
-
     // Crossbowman
-    rules.defineRule('levelsUntilSafeShot',
-      'fighterFeatures.Archer', '=', '9',
-      'fighterFeatures.Crossbowman', '=', '13',
-      classLevel, '+', '-source'
-    );
     rules.defineRule('combatNotes.crossbowExpert',
       classLevel, '=', 'Math.floor((source - 1) / 4)'
     );
-    rules.defineRule('combatNotes.deadshot',
-      'dexterityModifier', '=', 'Math.max(Math.floor(source / 2), 1)',
-      'combatNotes.greaterDeadshot', '+', 'null', // italics no-op
-      'combatNotes.greaterDeadshot.1', '^', null
-    );
-    rules.defineRule('combatNotes.greaterDeadshot.1',
-      'features.Greater Deadshot', '?', null,
-      'dexterityModifier', '=', null
-    );
-    rules.defineRule('combatNotes.safeShot',
-      'fighterFeatures.Crossbowman', '=', '"Crossbow"',
-      'levelsUntilSafeShot', '?', 'source<=0'
+    rules.defineRule('testNotes.fighterFeatures.Safe Shot',
+      'fighterFeatures.Crossbowman', '+', 'dict["levels.Fighter"]>=13?1:null'
     );
     QuilvynUtils.getKeys(rules.getChoices('weapons')).forEach(w => {
       let prefix =
@@ -10846,19 +10854,16 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     rules.defineRule('combatNotes.towerShieldPenalty',
       'combatNotes.deftShield', '+', null
     );
-    rules.defineRule('combatNotes.irresistibleAdvance',
-      'shield', '=', 'source=="None" ? 0 : source=="Buckler" ? 1 : source=="Tower" ? 4 : source.match(/Light/) ? 2 : 3'
-    );
-    rules.defineRule('featureNotes.shieldedFortress.1',
+    rules.defineRule('combatNotes.shieldedFortress.1',
       // Test note instead of feature for italics
-      'featureNotes.shieldedFortress', '?', null,
+      'combatNotes.shieldedFortress', '?', null,
       'shield', '=', 'source=="None" ? null : source=="Tower" ? "Improved Evasion" : "Evasion"'
     );
     rules.defineRule('features.Evasion',
-      'featureNotes.shieldedFortress.1', '=', 'source=="Evasion" ? 1 : null'
+      'combatNotes.shieldedFortress.1', '=', 'source=="Evasion" ? 1 : null'
     );
     rules.defineRule('features.Improved Evasion',
-      'featureNotes.shieldedFortress.1', '=', 'source=="Improved Evasion" ? 1 : null'
+      'combatNotes.shieldedFortress.1', '=', 'source=="Improved Evasion" ? 1 : null'
     );
     rules.defineRule('skillNotes.armorSkillCheckPenalty',
       'skillNotes.deftShield.1', '+', '-source'
