@@ -2153,7 +2153,7 @@ PFAPG.FEATURES = {
     'Section=save ' +
     'Note="Has resistance %{ragePowerLevel//2>?1} to %{$\'barbarianFeatures.Energy Resistance\'} choice%{$\'barbarianFeatures.Energy Resistance\'>1?\'s\':\'\'} of acid, cold, electricty, fire, and sonic during rage"',
   'Greater Energy Resistance':
-    'Section=combat ' +
+    'Section=save ' +
     'Note="Can reduce by half the damage from a energy type subject to Energy Resistance before applying the resistance once per rage"',
   'Ferocious Mount':
     'Section=combat ' +
@@ -2178,7 +2178,7 @@ PFAPG.FEATURES = {
     'Note="Gore inflicts 1d%{size==\'Small\'?6:8}%{strengthModifier>0?\'+\'+strengthModifier:strengthModifier<0?strengthModifier:\'\'} HP during rage"',
   'Flesh Wound':
     'Section=combat ' +
-    'Note="Can reduce damage from an attack by half and make it nonlethal with a successful DC damage Fortitude save once per rage"',
+    'Note="Can reduce the damage from an attack by half and make it nonlethal with a successful DC damage Fortitude save once per rage"',
   'Good For What Ails You':
     'Section=combat ' +
     'Note="Drinking alcohol gives an additional save vs. blinded, confused, dazzled, deafened, exhausted, fatigued, frightened, nauseated, panicked, poisoned, shaken, or sickened during rage"',
@@ -2193,7 +2193,7 @@ PFAPG.FEATURES = {
     'Section=combat Note="Has increased Lesser Hurling effects"',
   'Lesser Hurling':
     'Section=combat ' +
-    'Note="Can use a full-round action for a R10\' ranged touch attack to throw a %{size==\'Small\'?\'Tiny\':size==\'Medium\':\'Small\':\'Medium\'} object with two hands, or to throw a %{size==\'Small\':\'Diminutive\':size==\'Medium\'?\'Tiny\':\'Small\'} object with one, that inflicts 1d6%{strengthModifier>1?\'+\'+strengthModifier:strengthModifier<0?strengthModifier:\'\'} HP, or half as much damage if the object is made from lighter materials, (save DC Reflex %{10+levels.Barbarian//2+strengthModifier} half) during rage%{combatNotes.hurling?\'; can increase the range to \'+(combatNotes.greaterHurling?\\"30\'\\":\\"20\'\\")+\' or the size of the object by \'+(combatNotes.greaterHurling?\'2 size categories\':\'1 size category\'):\'\'}"',
+    'Note="During rage, can use a full-round action to throw a %{size==\'Small\'?\'Tiny\':size==\'Medium\':\'Small\':\'Medium\'} object with two hands, or a %{size==\'Small\':\'Diminutive\':size==\'Medium\'?\'Tiny\':\'Small\'} object with one, for a R10\' ranged touch attack that inflicts 1d6%{strengthModifier>1?\'+\'+strengthModifier:strengthModifier<0?strengthModifier:\'\'} HP, or half as much damage if the object is made from lighter materials (save DC Reflex %{10+levels.Barbarian//2+strengthModifier} half)%{combatNotes.hurling?\'; can increase the range to \'+(combatNotes.greaterHurling?\\"30\'\\":\\"20\'\\")+\' or the size of the object by \'+(combatNotes.greaterHurling?\'2 size categories\':\'1 size category\'):\'\'}"',
   'Hurling Charge':
     'Section=combat ' +
     'Note="Can make a +2 thrown attack while making a 20\' charge attack, which also gains a +2 bonus, during rage"',
@@ -2225,7 +2225,7 @@ PFAPG.FEATURES = {
     'Note="Can ignore hardness when attacking an object once per rage"',
   'Spirit Steed':
     'Section=combat ' +
-    'Note="Mount gains DR %{ragePowerLevel//2}/magic, and its natural weapons cout as magic for overcomming DR, during rage"',
+    'Note="Mount gains DR %{ragePowerLevel//2}/magic, and its natural weapons count as magic for overcomming DR, during rage"',
   'Spirit Totem':
     'Section=combat ' +
     'Note="Adjacent spirits inflict a 20% miss chance on foes\' ranged and non-adjacent attacks during rage"',
