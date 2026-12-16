@@ -3364,159 +3364,196 @@ PFAPG.FEATURES = {
      'Note="+%{(levels.Fighter+1)//4} attacks and damage with a favored weapon"',
 
   // Monk
-  'Adamantine Monk':
-    'Section=combat,combat ' +
-    'Note=' +
-      '"DR %V/-",' +
-      '"May spend 1 Ki Point for DR %V/- for 1 rd"',
-  'Ancient Healing Hand':
-    'Section=combat ' +
-    'Note="May spend 2 Ki Points to restore %{levels.Monk} hit points to another"',
-  'Aspect Master':'Section=combat Note="1 selection"',
-  'Aspect Of The Carp':
-    'Section=ability,feature ' +
-    'Note=' +
-      '"%{speed}\' Swim",' +
-      '"Has Amphibious feature"',
-  'Aspect Of The Ki-Rin':
-    'Section=ability Note="May fly %{speed}\' each rd between landings"',
-  'Aspect Of The Monkey':
-    'Section=ability,feature ' +
-    'Note=' +
-      '"%{speed}\' Climb",' +
-      '"May use tail to pick up objects and make unarmed attacks"',
-  'Aspect Of The Oni':
-    'Section=magic ' +
-    'Note="May use effects of <i>Gaseous Form</i> %{levels.Monk} min/dy" ' +
-    'Spells="Gaseous Form" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=levels.Monk',
-  'Aspect Of The Owl':'Section=ability Note="30\' Fly"',
-  'Aspect Of The Tiger':
-    'Section=combat Note="May charge %{speed*10}\' and pounce 1/hr"',
-  'Bastion Stance':
-    'Section=combat ' +
-    'Note="%{levels.Monk>=16 ? \'Immune to teleportation,\' : \'May forego move for 1 rd immunity to \'} knocked prone and forced move"',
+  // Drunken Master
   'Drunken Courage':
-    'Section=save Note="Min 1 drunken Ki Point gives immunity to fear"',
+    'Section=save ' +
+    'Note="Having at least 1 drunken Ki Point available gives immunity to fear"',
   'Drunken Ki':
     'Section=combat,feature ' +
     'Note=' +
-      '"Min 1 drunken Ki Point allows spending 1 Ki Point to move 5\' as a swift action w/out provoking AOO",' +
-      '"Can use a %{featureNotes.fastDrinker?\'swift\':\'standard\'} action to gain %V drunken Ki Points for 1 hr from an alcoholic drink (%{(levels.Monk-1)//2} max)"',
+      '"Having at least 1 drunken Ki Point available allows spending 1 Ki Point to move 5\' as a swift action without provoking AOO",' +
+      '"Can use a %{featureNotes.fastDrinker?\'swift\':\'standard\'} action to gain %{featureNotes.deepDrinker?\'2 drunken Ki Points\':\'1 drunken Ki Point\'} (maximum %{(levels.Monk-1)//2}) for 1 hr from an alcoholic drink"',
   'Drunken Resilience':
     'Section=combat ' +
-    'Note="Min 1 drunken Ki Point gives DR %{(levels.Monk-10)//3}/-"',
+    'Note="Having at least 1 drunken Ki Point available gives DR %{(levels.Monk-10)//3}/-"',
   'Drunken Strength':
     'Section=combat ' +
-    'Note="Min 1 drunken Ki Point allows spending 1 Ki Point for +1d6 HP melee damage%{levels.Monk>=10 ? \'; may instead spend 2\' + (levels.Monk>=15 ? \'-\' + levels.Monk//5 : \'\') + \' drunken Ki Points to increase up to \' + levels.Monk//5 + \'d6\' : \'\'}"',
+    'Note="Having at least 1 drunken Ki Point available allows spending 1 Ki Point to inflict +1d6 HP melee damage%{levels.Monk>9?\' or spending 2\'+(levels.Monk>14?\' to \'+levels.Monk//5:\'\')+\' drunken Ki Points to inflict +2d6 HP\'+(levels.Monk>14?\' to +\'+levels.Monk//5+\'d6 HP\':\'\'):\'\'}"',
   'Firewater Breath':
     'Section=combat ' +
-    'Note="Min 1 drunken Ki Point allows spending 4 Ki Points for R30\' alcohol-fueled cone that inflicts 20d6 HP fire (DC %{10+levels.Monk//2+wisdomModifier} Reflex half)"',
-  'Flurry Of Blows (Zen Archer)':
-    'Section=combat Note="May only make Flurry Of Blows attacks with a bow"',
-  'Immortality':
-    'Section=feature ' +
-    'Note="Does not age; spontaneously reincarnates after 1 dy if killed"',
-  'Iron Limb Defense':
-    'Section=combat ' +
-    'Note="May forego move for +2 Armor Class and CMD for 1 rd; may spend 1 Ki Point for +4 Armor Class and CMD"',
-  'Iron Monk':
-    'Section=combat,feature ' +
-    'Note=' +
-      '"+1 Armor Class",' +
-      '"Has Toughness feature"',
-  'Ki Arrows':
-    'Section=combat ' +
-    'Note="May spend 1 Ki Point to inflict %{combatNotes.unarmedStrike} HP w/bow"',
-  'Ki Focus Bow':
-    'Section=combat ' +
-    'Note="May use arrows for Ki attacks when Ki Pool is not empty"',
-  'Ki Mystic':
-    'Section=ability,skill ' +
-    'Note=' +
-      '"May spend 1 Ki Point for +4 on any ability check",' +
-      '"+2 all Knowledge when Ki Pool is not empty/May spend 1 Ki Point for +4 on any skill check"',
-  'Ki Pool (Zen Archer)':
-    'Section=combat ' +
-    'Note="May spend 1 Ki Point to increase bow range by 50\' for 1 rd"',
-  'Ki Pool (Ki Mystic)':'Section=feature Note="+2 Ki Pool points"',
-  'Ki Pool (Monk Of The Empty Hand)':
-    'Section=combat Note="May spend 1 Ki Point for +20\' throw range for 1 rd"',
-  'Ki Sacrifice':
-    'Section=magic ' +
-    'Note="May spend entire Ki Pool in 1 hr ritual for effects of <i>Raise Dead</i> (min 6 Ki Points)%{levels.Monk>=15 ? \' or <i>Resurrection</i> (min 8 Ki Points)\' : \'\'}; Ki Points replenish after 1 dy" ' +
-    'Spells="Raise Dead","15:Resurrection" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=levels.Monk',
-  'Ki Weapons':
-    'Section=combat ' +
-    'Note="May spend 1 Ki Point to inflict %{combatNotes.unarmedStrike} w/an improvised weapon for 1 rd%{levels.Monk>=11 ? \'/May spend up to \' + (levels.Monk>=15 ? 5 : 3) + \' Ki Points to give an improvised weapon an enhancement bonus or abilities for 1 rd\' : \'\'}"',
-  'Learned Master':
-    'Section=skill ' +
-    'Note="Knowledge is a class skill/Linguistics is a class skill/+%1 all Knowledge/+%1 Linguistics"',
+    'Note="Having at least 1 drunken Ki Point available allows using a standard action and spending 4 Ki Points to take a drink of alcohol and breathe a 30\' cone that inflicts 20d6 HP fire (save Reflex DC %{10+levels.Monk//2+wisdomModifier} half)"',
+  // Hungry Ghost Monk
   'Life From A Stone':
-    'Section=combat ' +
-    'Note="May use Steal Ki and Life Funnel on a non-living foe"',
+    'Section=combat Note="Has increased Life Funnel and Steal Ki effects"',
   'Life Funnel':
     'Section=combat ' +
-    'Note="Critical hit or reducing foe to 0 or negative hit points when Ki Pool is not empty restores %{levels.Monk} hit points to self"',
+    'Note="Having at least 1 Ki Point available when scoring a critical hit or reducing a%{combatNotes.lifeFromAStone?\'\':\' living\'} foe to 0 hit points restores %{levels.Monk} hit points"',
+  'Punishing Kick':
+    'Section=combat ' +
+    'Note="Successful kick attack inflicts a choice of a %{5+($\'features.Hungry Ghost Monk\'?(levels.Monk-5)//5*5:0)}\' Push or %{$\'features.Hungry Ghost Monk\'&&levels.Monk>14?\\"a 5\' push and \\":\'\'}knocked prone (save Fortitude DC %{10+level//2+wisdomModifier} inflicts push only) %{(levels.Monk||0)+(level-(levels.Monk||0))>1?(levels.Monk||0)+(level-(levels.Monk||0))//4+\' times\':\'once\'} per day"',
+  'Sipping Demon':
+    'Section=combat ' +
+    'Note="Having at least 1 Ki Point available gives 1 temporary hit point from a successful attack, or %{wisdomModifier} temporary hit point%{wisdomModifier==1?\'\':\'s\'} from a critical hit, to a maximum of %{levels.Monk}, for 1 hr"',
+  'Steal Ki':
+    'Section=combat ' +
+    'Note="Having at least 1 Ki Point available when scoring a critical hit or reducing a%{combatNotes.lifeFromAStone?\'\':\' living\'} foe to 0 hit points restores 1 Ki Point%{levels.Monk>10?\' and gives an immediate +\'+wisdomModifier+\' save vs. an existing disease\':\'\'}"',
+  // Ki Mystic
+  'Ki Mystic':
+    'Section=ability,combat,skill ' +
+    'Note=' +
+      '"Can use a swift action and spend 1 Ki Point for +4 on any ability check",' +
+      '"Has %{wisdomModifier} Ki Point%{wisdomModifier==1?\'\':\'s\'} available at level 3",' +
+      '"+2 all Knowledge when Ki Pool is not empty/Can use a swift action and spend 1 Ki Point for +4 on any skill check"',
   'Mystic Insight':
     'Section=combat ' +
-    'Note="R30\' May spend 2 Ki Points to give an ally an attack or save reroll"',
+    'Note="R30\' Can use an immediate action and spend 2 Ki Points to give an ally a reroll on an attack or save"',
   'Mystic Persistence':
     'Section=combat ' +
-    'Note="May spend 2+ Ki Points to create a 20\' radius that gives allies the better of two attack and save rolls for 1 rd + 1 rd per 2 Ki Points spent"',
+    'Note="Can use a swift action and spend 2 Ki Points to create a 20\' aura that gives self and allies the better of two attack and save rolls for 1 rd; can increase the number of Ki Points spent to lengthen the duration by 1 rd per 2 Ki Points"',
   'Mystic Prescience':'Section=combat Note="+%V Armor Class/+%V CMD"',
   'Mystic Visions':
     'Section=magic ' +
-    'Note="May spend 2 Ki Points to use <i>Divination</i> effects" ' +
+    'Note="Can spend 2 Ki Points while resting to use <i>Divination</i> effects" ' +
     'Spells="Divination" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Monk',
-  'Pure Power':'Section=ability Note="+2 Strength/+2 Dexterity/+2 Wisdom"',
-  'Reflexive Shot':'Section=combat Note="May make AOO w/bow"',
-  'Sipping Demon':
+  // Monk Of The Empty Hand
+  'Ki Pool (Monk Of The Empty Hand)':
     'Section=combat ' +
-    'Note="Self gains +1 temporary hit points for 1 hr from a successful attack (+2 from crit; %{levels.Monk} temporary hit points max) when Ki Pool is not empty"',
+    'Note="Can spend 1 Ki Point to increase the range of an improvised thrown weapon or shuriken by 20\' for 1 rd"',
+  'Ki Weapons':
+    'Section=combat ' +
+    'Note="Can spend 1 Ki Point to inflict %{combatNotes.unarmedStrike} with an improvised weapon for 1 rd%{levels.Monk>=11?\'/Can spend up to \'+(levels.Monk>14?5:3)+\' Ki Points to give an improvised weapon an enhancement bonus or special ability for 1 rd\':\'\'}"',
+  'Monk Of The Empty Hand':
+    'Section=combat,combat ' +
+    'Note=' +
+      '"Weapon Proficiency is limited to shuriken",' +
+      '"Can make Flurry Of Blows attacks only with Unarmed Strikes and improvised weapons"',
+  'Versatile Improvisation':
+    'Section=combat Note="Can change the damage type of an improvised weapon"',
+  // Monk Of The Four Winds
+  'Aspect Master':'Section=feature Note="1 selection"',
+  'Aspect Of The Carp':
+    'Section=ability,feature ' +
+    'Note=' +
+      '"Has a %{speed}\' swim Speed",' +
+      '"Can breathe water"',
+  'Aspect Of The Ki-Rin':
+    'Section=ability Note="Can fly %{speed}\' each rd between landings"',
+  'Aspect Of The Monkey':
+    'Section=ability,feature ' +
+    'Note=' +
+      '"Has a %{speed}\' climb Speed",' +
+      '"Can use tail to pick up objects and make unarmed attacks"',
+  'Aspect Of The Oni':
+    'Section=magic ' +
+    'Note="Can use <i>Gaseous Form</i> effects for %{levels.Monk} min per day" ' +
+    'Spells="Gaseous Form" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Monk',
+  'Aspect Of The Owl':'Section=ability Note="Has a 30\' fly Speed"',
+  'Aspect Of The Tiger':
+    'Section=combat Note="Can charge %{speed*10}\' and pounce once per hr"',
+  'Elemental Fist':
+    'Section=combat ' +
+    'Note="Can have an Unarmed Strike inflict +%{1+(($\'features.Monk Of The Four Winds\'?levels.Monk:0)//5)}d6 HP of a choice of acid, cold, electricity, or fire once per rd %{(levels.Monk||0)+(level-(levels.Monk||0))//4)>1?(levels.Monk||0)+(level-(levels.Monk||0))//4+\' times\':\'once\'} per day"',
+  'Immortality':
+    'Section=feature ' +
+    'Note="Does not age and spontaneously reincarnates after 1 day if killed"',
   'Slow Time':
-    'Section=combat Note="May spend 6 Ki Points for 2 extra standard actions"',
-  'Steal Ki':
     'Section=combat ' +
-    'Note="Critical hit or reducing living foe to 0 or negative hit points when Ki Pool is not empty transfers 1 Ki Point from foe to self%{levels.Monk>=11 ? \' and gives immediate +\' + wisdomModifier + \' save vs. existing disease\' : \'\'}"',
-  'Touch Of Peace':
+    'Note="Can spend 6 Ki Points to use 3 standard actions in a rd to attack, use a skill, use an extraordinary ability, or move; movement during the rd provokes no AOO"',
+  // Monk Of The Healing Hand
+  'Ancient Healing Hand':
+    'Section=combat ' +
+    'Note="Can use a full-rd action and spend 2 Ki Points to restore %{levels.Monk} hit points to another"',
+  'Ki Sacrifice':
     'Section=magic ' +
-    'Note="May spend 6 Ki Points to have an attack inflict <i>Charm Monster</i> effects for %{levels.Monk} dy instead of HP damage 1/dy" ' +
-    'Spells="Charm Monster" ' +
+    'Note="Can spend entire Ki Pool in a 1 hr ritual for <i>Raise Dead</i> (minimum 6 Ki Points)%{levels.Monk>14?\' or <i>Resurrection</i> (minimum 8 Ki Points) effects\':\'\'}; the Ki Pool does not replenish for 24 hr" ' +
+    'Spells="Raise Dead","15:Resurrection" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Monk',
-  'Touch Of Surrender':
-    'Section=magic ' +
-    'Note="May spend 6 Ki Points to add <i>Charm Monster</i> effects for %{levels.Monk} dy to damage that reduces foe to 0 or negative hit points" ' +
-    'Spells="Charm Monster" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=levels.Monk',
-  'Trick Shot (Zen Archer)':
-    'Section=combat ' +
-    'Note="May spend 1 Ki Point to ignore concealment, 2 to ignore total concealment or cover, or 3 to ignore total cover w/bow shot for 1 rd"',
   'True Sacrifice':
     'Section=magic ' +
-    'Note="May permanently destroy self to use R50\' <i>True Resurrection</i> effects on allies\' corpses" ' +
+    'Note="Can permanently destroy self to use R50\' <i>True Resurrection</i> effects on allies\' corpses" ' +
     'Spells="True Resurrection" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Monk',
-  'Uncanny Initiative':'Section=combat Note="May choose Initiative value"',
-  'Versatile Improvisation':
-    'Section=combat Note="May change the damage type of an improvised weapon"',
-  'Vow Of Silence':
-    'Section=combat,skill ' +
+  // Monk Of The Lotus
+  'Learned Master':
+    'Section=skill ' +
+    'Note="Knowledge and Linguistics are class skills/+%1 all Knowledge/+%1 Linguistics"',
+  'Touch Of Peace':
+    'Section=magic ' +
+    'Note="Can spend 6 Ki Points to have an attack instead inflict <i>Charm Monster</i> effects with no save for %{levels.Monk} days once per day; attacking the target or directing it to attack others ends the effect" ' +
+    'Spells="Charm Monster" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Monk',
+  'Touch Of Serenity':
+    'Section=combat ' +
+    'Note="Can forego attack damage to prevent a foe from attacking or spellcasting for %{1+($\'features.Monk Of The Lotus\'?levels.Monk//6:0)} rd (save Will DC %{10+level//2+wisdomModifier} negates) %{(levels.Monk||0)+(level-(levels.Monk||0))//4>1?(levels.Monk||0)+(level-(levels.Monk||0))//4+\' times\':\'once\'} per day"',
+  'Touch Of Surrender':
+    'Section=magic ' +
+    'Note="When a self melee attack reduces the target to 0 or negative hit points, can spend 6 Ki Points to instead inflict reduction to 0 hit points, disabled, and <i>Charm Monster</i> effects with no save that last for %{levels.Monk} days; can have only 1 Touch Of Surrender active at a time" ' +
+    'Spells="Charm Monster" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Monk',
+  // Monk Of The Sacred Mountain
+  'Adamantine Monk':
+    'Section=combat,combat ' +
     'Note=' +
-      '"+2 Armor Class/+2 CMD",' +
+      '"Has DR %V/-",' +
+      '"Can spend 1 Ki Point to gain DR %{combatNotes.adamantineMonk*2}/- until the start of the next turn"',
+  'Bastion Stance':
+    'Section=combat ' +
+    'Note="%{levels.Monk>15?\'Has immunity to all forced movement\':\'Ending a turn in the same space that it started gives immunity to knocked prone and forced movement until the start of the next turn\'}"',
+  'Iron Limb Defense':
+    'Section=combat ' +
+    'Note="Ending a turn in the same space that it started gives a +2 shield bonus Armor Class and CMD until the start of the next turn; can spend 1 Ki Point to increase this to +4"',
+  'Iron Monk':
+    'Section=combat ' +
+    'Note="+1 natural armor bonus to Armor Class/Has the Toughness feature"',
+  'Vow Of Silence':
+    'Section=combat,feature,skill ' +
+    'Note=' +
+      '"+2 insight bonus to Armor Class/+2 CMD",' +
+      '"Speaking negates Vow Of Silence bonuses for 24 hr",' +
       '"+4 Perception/+4 Sense Motive/+4 Stealth"',
-  'Way Of The Bow':
-    'Section=feature Note="+1 General Feat (Weapon Focus (bow))%1"',
+  // Weapon Adept
+  // Evasion as above
+  'Perfect Strike':
+    'Section=combat ' +
+    'Note="Can use the best of %{$\'features.Weapon Adept\'&&levels.Monk>9?3:2} rolls, using the other as needed for a critical confirmation roll, when attacking with a %{$\'features.Zen Archer\'?\'bow\':\'kama, nunchaku, quarterstaff, sai, or siangham\'} %{(levels.Monk||0)+(level-(levels.Monk||0))//4>1?(levels.Monk||0)+(level-(levels.Monk||0))//4+\' times\':\'once\'} per day"',
+  'Pure Power':'Section=ability Note="+2 Strength/+2 Dexterity/+2 Wisdom"',
+  'Uncanny Initiative':
+    'Section=combat Note="Can choose Initiative value instead of rolling"',
   'Way Of The Weapon Master':
-     'Section=feature Note="+1 General Feat (Weapon Focus (monk weapon))%1"',
+     'Section=feature Note="+1 General Feat (Weapon Focus (choice of monk weapon))%1"',
+  // Zen Archer
+  'Ki Arrows':
+    'Section=combat ' +
+    'Note="Can spend 1 Ki Point to inflict %{combatNotes.unarmedStrike} HP with arrows until the start of the next turn"',
+  'Ki Focus Bow':
+    'Section=combat ' +
+    'Note="Having at least 1 Ki Point available allows using arrows for Ki attacks"',
+  'Ki Pool (Zen Archer)':
+    'Section=combat ' +
+    'Note="Can spend 1 Ki Point to increase the range of a bow by 50\' for 1 rd"',
+  // Perfect Strike as above
+  'Point-Blank Master':
+    'Section=combat ' +
+    'Note="Using a chosen ranged weapon while threatened provokes no AOO"',
+  'Reflexive Shot':'Section=combat Note="Can make AOO with a bow"',
+  'Way Of The Bow':
+    'Section=feature Note="+1 General Feat (Weapon Focus (choice of bow))%1"',
+  'Trick Shot (Zen Archer)':
+    'Section=combat ' +
+    'Note="Can spend 1 Ki Point to ignore concealment with a bow attacks, 2 to ignore total concealment or cover, or 3 to ignore total cover, for 1 rd"',
+  'Zen Archer':
+    'Section=combat,combat ' +
+    'Note=' +
+      '"Weapon Proficiency (Composite Longbow/Composite Shortbow/Longbow/Shortbow)",' +
+      '"Can make Flurry Of Blows attacks only with a bow"',
   'Zen Archery':'Section=combat Note="+%V bow attacks"',
 
   // Paladin
@@ -5170,9 +5207,6 @@ PFAPG.FEATURES = {
   'Eldritch Claws':
     'Section=combat ' +
     'Note="Natural weapons are considered magic and silver for overcoming DR"',
-  'Elemental Fist':
-    'Section=combat ' +
-    'Note="Can have an Unarmed Strike inflict +%{1+(fourWindsLevel//5||0)}d6 HP of choice of acid, cold, electricity, or fire once per rd %{(levels.Monk||0)+(level-(levels.Monk||0))//4} times per day"',
   'Elemental Focus (Acid)':
     'Section=magic ' +
     'Note="+%{1+($\'magicNotes.greaterElementalFocus(Acid)\'||0)} save DC on spells that inflict acid damage"',
@@ -5416,15 +5450,11 @@ PFAPG.FEATURES = {
   'Pass For Human':
     'Section=skill ' +
     'Note="+10 Disguise to pass as human and can take 10 on the check"',
-  'Perfect Strike':
-    'Section=combat ' +
-    'Note="Can use the best of %{2+((weaponAdeptLevel||0)>9?1:0)} rolls, using the other as needed for a critical confirmation roll, when attacking with a %{$\'features.Zen Archer\'?\'bow\':\'kama, nunchaku, quarterstaff, sai, or siangham\'} %{(levels.Monk||0)+(level-(levels.Monk||0))//4} time%{levels.Monk>1||level>7||(levels.Monk==1&&level>4)?\'s\':\'\'} per day"',
+  // Perfect Strike as above
   'Persistent Spell':
     'Section=magic ' +
     'Note="Can cast a spell using a spell slot 2 levels higher than normal to force the target to take the worse of 2 saving throws"',
-  'Point-Blank Master':
-    'Section=combat ' +
-    'Note="Using a chosen ranged weapon while threatened provokes no AOO"',
+  // Point-Blank Master as above
   'Practiced Tactician':'Section=combat Note="Has increased Tactician effects"',
   'Precise Strike':
     'Section=combat ' +
@@ -5432,9 +5462,6 @@ PFAPG.FEATURES = {
   'Preferred Spell':
     'Section=magic ' +
     'Note="Can choose %V spell%{magicNotes.preferredSpells>1?\'s\':\'\'} that can be cast in place of a prepared spell"',
-  'Punishing Kick':
-    'Section=combat ' +
-    'Note="Successful kick attack inflicts a choice of a %V\' Push or %{$\'features.Hungry Ghost Monk\'?\\"a 5\' push and \\":\'\'}knocked prone (save Fortitude DC %{10+level//2+wisdomModifier} negates) %{(levels.Monk||0)+(level-(levels.Monk||0))//4} time%{levels.Monk>1||level>7||(levels.Monk==1&&level)>4?\'s\':\'\'} per day"',
   'Pushing Assault':
     'Section=combat ' +
     'Note="Successful Power Attack can push the target 5\', or 10\' on a critical hit, instead of inflicting additional damage"',
@@ -5576,9 +5603,7 @@ PFAPG.FEATURES = {
   'Thundering Spell':
     'Section=magic ' +
     'Note="Can cast a damaging spell using a spell slot 2 levels higher than normal to have it also inflict deafened for a number of rd equal to the spell level (<b>save</b> negates&mdash;the spell save it it allows one and Fortitude otherwise)"',
-  'Touch Of Serenity':
-    'Section=combat ' +
-    'Note="Can forego attack damage to prevent a foe from attacking or spellcasting for %{1+($\'features.Monk Of The Lotus\'?levels.Monk//6:0)} rd (save Will DC %{10+level//2+wisdomModifier} negates) %{(levels.Monk||0)+(level-(levels.Monk||0))//4} time%{levels.Monk>1||level>7||(levels.Monk==1&&level)>4?\'s\':\'\'} per day"',
+  // Touch Of Serenity as above
   'Trick Riding':
     'Section=combat,skill ' +
     'Note=' +
@@ -8669,7 +8694,6 @@ PFAPG.CLASSES = {
       '"monkFeatures.Hungry Ghost Monk ? 7:Life Funnel",' +
       '"monkFeatures.Hungry Ghost Monk ? 11:Life From A Stone",' +
       '"monkFeatures.Hungry Ghost Monk ? 13:Sipping Demon",' +
-      '"monkFeatures.Ki Mystic ? 3:Ki Pool (Ki Mystic)",' +
       '"monkFeatures.Ki Mystic ? 5:Mystic Insight",' +
       '"monkFeatures.Ki Mystic ? 11:Mystic Visions",' +
       '"monkFeatures.Ki Mystic ? 13:Mystic Prescience",' +
@@ -8701,9 +8725,7 @@ PFAPG.CLASSES = {
       '"monkFeatures.Weapon Adept ? 2:Way Of The Weapon Master",' +
       '"monkFeatures.Weapon Adept ? 17:Uncanny Initiative",' +
       '"monkFeatures.Weapon Adept ? 20:Pure Power",' +
-      '"monkFeatures.Zen Archer ? 1:Weapon Proficiency (Composite Longbow/Composite Shortbow/Longbow/Shortbow)",' +
-      '"monkFeatures.Zen Archer ? 1:Flurry Of Blows (Zen Archer)",' +
-      // Handed above '"monkFeatures.Zen Archer ? 1:Perfect Strike",' +
+      // Handled above '"monkFeatures.Zen Archer ? 1:Perfect Strike",' +
       '"monkFeatures.Zen Archer ? 2:Way Of The Bow",' +
       '"monkFeatures.Zen Archer ? 3:Zen Archery",' +
       '"monkFeatures.Zen Archer ? 3:Point-Blank Master",' +
@@ -10973,54 +10995,34 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     };
     rules.defineRule
       ('monkFeatures.Condition Fist', 'monkHasStunningFist', '?', null);
-    rules.defineRule('monkFeatures.Weapon Proficiency (Club/Dagger/Handaxe/Heavy Crossbow/Javelin/Kama/Light Crossbow/Nunchaku/Quarterstaff/Sai/Shortspear/Short Sword/Shuriken/Siangham/Sling/Spear)',
+    rules.defineRule('monkFeatures.Weapon Proficiency (Club; Dagger; Handaxe; Heavy Crossbow; Javelin; Kama; Light Crossbow; Nunchaku; Quarterstaff; Sai; Shortspear; Short Sword; Shuriken; Siangham; Sling; Spear)',
       'monkHasWeaponProficiency', '?', null
     );
-    rules.defineRule('monkHasWeaponProficiency',
-      classLevel, '=', '1',
-      'monkFeatures.Monk Of The Empty Hand', '=', '0'
-    );
-
     // Drunken Master
-    rules.defineRule('featureNotes.drunkenKi',
-      '', '=', '1',
-      'featureNotes.deepDrinker', '+', '1'
-    );
-
     // Hungry Ghost Monk
-    rules.defineRule('hungryGhostLevel',
-      'monkFeatures.Hungry Ghost Monk', '?', null,
-      classLevel, '=', null
-    );
-    rules.defineRule('combatNotes.punishingKick',
-      'hungryGhostLevel', '+', 'source>=10 ? Math.floor((source-5) / 5) * 5 : null'
-    );
-
     // Ki Mystic
     rules.defineRule
       ('combatNotes.mysticPrescience', classLevel, '=', 'source<20 ? 2 : 4');
-
+    rules.defineRule('combatNotes.kiPool',
+      'combatNotes.kiMystic', '=', 'dict["levels.Monk"]==3 ? dict.wisdomModifier : null'
+    );
+    rules.defineRule('features.Ki Pool',
+      'features.Ki Mystic', '=', 'dict["levels.Monk"]==3 ? 1 : null'
+    );
     // Monk Of The Empty Hand
-    rules.defineRule('emptyHandLevel',
-      'monkFeatures.Monk Of The Empty Hand', '?', null,
-      classLevel, '=', null
+    rules.defineRule('monkHasWeaponProficiency',
+      classLevel, '=', '1',
+      'combatNotes.monkOfTheEmptyHand', '=', '0'
     );
-    rules.defineRule('featureNotes.kiPool',
-      'featureNotes.kiPool(KiMystic)', '+=', '2',
-      // Force to exactly 2 points at level 3; above rule handles higher levels
-      'emptyHandLevel', 'v=', 'source==3 ? 2 : null'
+    // TODO: why is this not generated automatically?
+    rules.defineRule('weaponProficiency.Shuriken',
+      'monkFeatures.Weapon Proficiency (Shuriken)', '=', '1'
     );
-
     // Monk Of The Four Winds
-    rules.defineRule('fourWindsLevel',
-      'monkFeatures.Monk Of The Four Winds', '?', null,
-      classLevel, '=', null
-    );
     rules.defineRule('selectableFeatureCount.Monk (Aspect)',
-      'features.Monk Of The Four Winds', '?', null,
-      classLevel, '=', 'source>=17 ? 1 : null'
+      'featureNotes.aspectMaster', '=', null
     );
-
+    // Monk Of The Healing Hand
     // Monk Of The Lotus
     rules.defineRule('skillNotes.learnedMaster.1',
       'features.Learned Master', '?', null,
@@ -11032,36 +11034,26 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
         rules.defineRule
           ('skillModifier.' + skill, 'skillNotes.learnedMaster.1', '+', null);
     });
-
     // Monk Of The Sacred Mountain
     rules.defineRule('features.Toughness', 'featureNotes.ironMonk', '=', '1');
     rules.defineRule('combatNotes.adamantineMonk',
       classLevel, '=', 'Math.floor((source - 6) / 3)'
     );
-    rules.defineRule('combatNotes.adamantineMonk-1',
-      'combatNotes.adamantineMonk', '=', 'source * 2'
-    );
     rules.defineRule
       ('damageReduction.-', 'combatNotes.adamantineMonk', '+=', null);
-
     // Weapon Adept
     // WA delays Evasion to level 9
-    rules.defineRule('weaponAdeptLevel',
-      'monkFeatures.Weapon Adept', '?', null,
-      classLevel, '=', null
-    );
     rules.defineRule('monkHasEvasion',
-      'weaponAdeptLevel', '=', 'source<9 ? 0 : null'
+      'features.Weapon Adept', '=', 'dict["levels.Monk"]<9 ? 0 : null'
     );
     rules.defineRule('featCounts.General',
-      'featureNotes.wayOfTheWeaponMaster', '+', '1',
+      'featureNotes.wayOfTheWeaponMaster', '+=', '1',
       'featureNotes.wayOfTheWeaponMaster.1', '+', 'source.includes("+1") ? 1 : null'
     );
     rules.defineRule('featureNotes.wayOfTheWeaponMaster.1',
       'features.Way Of The Weapon Master', '?', null,
-      classLevel, '=', 'source>=6 ? "/+1 General Feat (Weapon Specialization (monk weapon))" : ""'
+      classLevel, '=', 'source>=6 ? "/+1 General Feat (Weapon Specialization with the same weapon)" : ""'
     );
-
     // Zen Archer
     rules.defineRule('combatNotes.zenArchery',
       'wisdomModifier', '=', null,
@@ -11073,12 +11065,14 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     );
     rules.defineRule('featureNotes.wayOfTheBow.1',
       'features.Way Of The Bow', '?', null,
-      classLevel, '=', 'source>=10 ? "/+1 General Feat (Weapon Specialization (Bow))" : ""'
+      classLevel, '=', 'source>=10 ? "/+1 General Feat (Weapon Specialization with the same weapon)" : ""'
     );
     rules.defineRule
       ('features.Point-Blank Shot', 'featureNotes.pointBlankMaster', '=', '1');
     ['Composite Longbow','Composite Shortbow','Longbow','Shortbow'].forEach(w=>{
-      rules.defineRule(w.replaceAll(' ', '') + 'AttackModifier',
+      rules.defineRule
+        ('weaponProficiency.' + w, 'combatNotes.zenArcher', '=', '1');
+      rules.defineRule(w.charAt(0).toLowerCase() + w.substring(1).replaceAll(' ', '') + 'AttackModifier',
         'combatNotes.zenArchery', '+', null
       );
     });
@@ -12170,23 +12164,6 @@ PFAPG.featRulesExtra = function(rules, name) {
   } else if(name == 'Preferred Spell') {
     rules.defineRule
       ('magicNotes.preferredSpell', 'feats.Preferred Spell', '=', null);
-  } else if(name == 'Punishing Kick') {
-    rules.defineRule('combatNotes.punishingKick', '', '=', '5');
-    rules.defineRule('combatNotes.punishingKick.1',
-      'features.Punishing Kick', '?', null,
-      'level', '=', 'Math.floor(source / 4)',
-      'combatNotes.punishingKick.2', '^', null
-    );
-    rules.defineRule('combatNotes.punishingKick.2',
-      'features.Punishing Kick', '?', null,
-      'levels.Monk', '=', null,
-      'combatNotes.punishingKick.3', '+', 'Math.floor(source / 4)'
-    );
-    rules.defineRule('combatNotes.punishingKick.3',
-      'features.Punishing Kick', '?', null,
-      'level', '=', null,
-      'levels.Monk', '+', '-source'
-    );
   } else if(name == 'Razortusk') {
     rules.defineRule
       ('features.Weapon Proficiency (Bite)', 'combatNotes.razortusk', '=', '1');

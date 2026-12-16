@@ -70,7 +70,7 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td>Human Ability Adjustment: +2 any</td>
     </tr><tr style="text-align:center">
-      <td>Ki Mystic: May spend 1 Ki Point for +4 on any ability check</td>
+      <td>Ki Mystic: Can use a swift action and spend 1 Ki Point for +4 on any ability check</td>
     </tr><tr style="text-align:center">
       <td>Ki Speed: Can spend 1 Ki Point to gain +20 Speed for 1 rd</td>
     </tr></table>
@@ -94,7 +94,7 @@ var attributes = {
         <td><b>Feats</b>: Critical Focus; Intimidating Prowess; Persuasive; Point-Blank Shot; Power Attack; Skill Focus (Knowledge (Planes)); Skill Focus (Knowledge (Religion)); Skill Focus (Perform (Keyboard)); Skill Focus (Profession (Scribe)); Skill Focus (Spellcraft); Swap Places</td>
         <td><b>Traits</b>: Caretaker; Dangerously Curious</td>
         <td><b>Human Features</b>: Bonus Feat (Human); Human Ability Adjustment; Skilled</td>
-        <td><b>Monk Features</b>: Abundant Step; Armor Class Bonus; Bonus Feats (Monk); Catch Off-Guard; Evasion; Fast Movement (Monk); Flurry Of Blows; Gorgon's Fist; Greater Two-Weapon Fighting; High Jump; Improved Critical (Halfling Sling Staff); Improved Critical (Light Shield); Improved Critical (Sap); Improved Evasion; Improved Two-Weapon Fighting; Ki Dodge; Ki Mystic; Ki Pool (Ki Mystic); Ki Pool; Ki Speed; Ki Strike; Maneuver Training; Mobility; Mystic Insight; Mystic Persistence; Mystic Prescience; Mystic Visions; Perfect Self; Quivering Palm; Slow Fall; Stunning Fist; Timeless Body; Tongue Of The Sun And Moon; Two-Weapon Fighting; Unarmed Strike; Weapon Proficiency (Club; Dagger; Handaxe; Heavy Crossbow; Javelin; Kama; Light Crossbow; Nunchaku; Quarterstaff; Sai; Shortspear; Short Sword; Shuriken; Siangham; Sling; Spear); Wholeness Of Body</td>
+        <td><b>Monk Features</b>: Abundant Step; Armor Class Bonus; Bonus Feats (Monk); Catch Off-Guard; Evasion; Fast Movement (Monk); Flurry Of Blows; Gorgon's Fist; Greater Two-Weapon Fighting; High Jump; Improved Critical (Halfling Sling Staff); Improved Critical (Light Shield); Improved Critical (Sap); Improved Evasion; Improved Two-Weapon Fighting; Ki Dodge; Ki Mystic; Ki Pool; Ki Speed; Ki Strike; Maneuver Training; Mobility; Mystic Insight; Mystic Persistence; Mystic Prescience; Mystic Visions; Perfect Self; Quivering Palm; Slow Fall; Stunning Fist; Timeless Body; Tongue Of The Sun And Moon; Two-Weapon Fighting; Unarmed Strike; Weapon Proficiency (Club; Dagger; Handaxe; Heavy Crossbow; Javelin; Kama; Light Crossbow; Nunchaku; Quarterstaff; Sai; Shortspear; Short Sword; Shuriken; Siangham; Sling; Spear); Wholeness Of Body</td>
       </tr></table>
 </td>
     </tr><tr style="text-align:center">
@@ -103,10 +103,6 @@ var attributes = {
         <td><i>Bonus Feat (Human): +1 General Feat</i></td>
       </tr><tr style="text-align:center">
         <td><i>Bonus Feats (Monk): 6 selections</i></td>
-      </tr><tr style="text-align:center">
-        <td><i>Ki Pool (Ki Mystic): +2 Ki Pool points</i></td>
-      </tr><tr style="text-align:center">
-        <td>Ki Pool: +2</td>
       </tr></table>
 </td>
     </tr></table>
@@ -173,7 +169,7 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>High Jump: +20 Acrobatics on jumps; can spend 1 Ki Point to gain +20</td>
       </tr><tr style="text-align:center">
-        <td>Ki Mystic: +2 all Knowledge when Ki Pool is not empty/May spend 1 Ki Point for +4 on any skill check</td>
+        <td>Ki Mystic: +2 all Knowledge when Ki Pool is not empty/Can use a swift action and spend 1 Ki Point for +4 on any skill check</td>
       </tr><tr style="text-align:center">
         <td>Tongue Of The Sun And Moon: Can converse with any living creature</td>
       </tr></table>
@@ -229,6 +225,8 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Improved Critical (Sap): x2 Sap Threat Range</i></td>
       </tr><tr style="text-align:center">
+        <td><i>Ki Mystic: Has 1 Ki Point available at level 3</i></td>
+      </tr><tr style="text-align:center">
         <td><i>Maneuver Training: +5 CMB</i></td>
       </tr><tr style="text-align:center">
         <td><i>Mystic Prescience: +4 Armor Class/+4 CMD</i></td>
@@ -265,9 +263,9 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>Mobility: +4 dodge bonus to Armor Class vs. movement AOO</td>
       </tr><tr style="text-align:center">
-        <td>Mystic Insight: R30' May spend 2 Ki Points to give an ally an attack or save reroll</td>
+        <td>Mystic Insight: R30' Can use an immediate action and spend 2 Ki Points to give an ally a reroll on an attack or save</td>
       </tr><tr style="text-align:center">
-        <td>Mystic Persistence: May spend 2+ Ki Points to create a 20' radius that gives allies the better of two attack and save rolls for 1 rd + 1 rd per 2 Ki Points spent</td>
+        <td>Mystic Persistence: Can use a swift action and spend 2 Ki Points to create a 20' aura that gives self and allies the better of two attack and save rolls for 1 rd; can increase the number of Ki Points spent to lengthen the duration by 1 rd per 2 Ki Points</td>
       </tr><tr style="text-align:center">
         <td>Point-Blank Shot: +1 ranged attacks and damage within 30'</td>
       </tr><tr style="text-align:center">
@@ -335,7 +333,7 @@ var attributes = {
     <tr style="text-align:center">
       <td>Abundant Step: Can spend 2 Ki Points to teleport self 1200'</td>
     </tr><tr style="text-align:center">
-      <td>Mystic Visions: May spend 2 Ki Points to use <i>Divination</i> effects</td>
+      <td>Mystic Visions: Can spend 2 Ki Points while resting to use <i>Divination</i> effects</td>
     </tr></table>
 </td>
   </tr></table>
