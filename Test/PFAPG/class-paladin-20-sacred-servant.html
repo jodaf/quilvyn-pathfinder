@@ -16,7 +16,7 @@ var attributes = {
   "gender":"Female", "hitPoints":124, "intelligence":14, "languages.Sylvan":1, 
   "languages.Terran":1, "levels.Paladin":20, "name":"Class-Paladin 20-Sacred Servant", 
   "race":"Human", "selectableFeatures.Human - Bonus Feat (Human)":1, 
-  "selectableFeatures.Human - Skilled":1, "selectableFeatures.Paladin - Divine Bond (Holy Symbol)":1, 
+  "selectableFeatures.Human - Skilled":1, "selectableFeatures.Paladin - Divine Holy Symbol":1, 
   "selectableFeatures.Paladin - Good Domain":1, "selectableFeatures.Paladin - Mercy (Blinded)":1, 
   "selectableFeatures.Paladin - Mercy (Deafened)":1, "selectableFeatures.Paladin - Mercy (Diseased)":1, 
   "selectableFeatures.Paladin - Mercy (Paralyzed)":1, "selectableFeatures.Paladin - Mercy (Poisoned)":1, 
@@ -88,7 +88,7 @@ var attributes = {
         <td><b>Feats</b>: Animal Affinity; Combat Casting; Coordinated Defense; Eclectic; Elemental Channel (Air); Elemental Spell (Electricity); Selective Channeling; Skill Focus (Bluff); Skill Focus (Knowledge (History)); Skill Focus (Knowledge (Local)); Thundering Spell</td>
         <td><b>Traits</b>: Mathematical Prodigy; Suspicious</td>
         <td><b>Human Features</b>: Bonus Feat (Human); Human Ability Adjustment; Skilled</td>
-        <td><b>Paladin Features</b>: Armor Proficiency (Light; Heavy; Shield); Aura Of Courage; Aura Of Faith; Aura Of Good; Aura Of Justice; Aura Of Righteousness; Call Celestial Ally; Channel Positive Energy; Detect Evil; Divine Bond (Holy Symbol); Divine Grace; Divine Health; Domain (Paladin); Good Domain; Holy Champion; Holy Lance; Lay On Hands; Mercy (Blinded); Mercy (Deafened); Mercy (Diseased); Mercy (Paralyzed); Mercy (Poisoned); Mercy (Shaken); Mercy; Sacred Servant; Smite Evil; Touch Of Good; Weapon Proficiency (Simple Weapons; Martial Weapons)</td>
+        <td><b>Paladin Features</b>: Armor Proficiency (Light; Heavy; Shield); Aura Of Courage; Aura Of Faith; Aura Of Good; Aura Of Justice; Aura Of Righteousness; Call Celestial Ally; Channel Positive Energy; Detect Evil; Divine Bond; Divine Grace; Divine Health; Divine Holy Symbol; Domain (Paladin); Good Domain; Holy Champion; Holy Lance; Lay On Hands; Mercy (Blinded); Mercy (Deafened); Mercy (Diseased); Mercy (Paralyzed); Mercy (Poisoned); Mercy (Shaken); Mercy; Sacred Servant; Smite Evil; Touch Of Good; Weapon Proficiency (Simple Weapons; Martial Weapons)</td>
       </tr></table>
 </td>
     </tr><tr style="text-align:center">
@@ -96,7 +96,11 @@ var attributes = {
       <tr style="text-align:center">
         <td><i>Bonus Feat (Human): +1 General Feat</i></td>
       </tr><tr style="text-align:center">
+        <td><i>Divine Bond: 1 selection</i></td>
+      </tr><tr style="text-align:center">
         <td><i>Domain (Paladin): 1 selection</i></td>
+      </tr><tr style="text-align:center">
+        <td><i>Mercy: 6 selections</i></td>
       </tr><tr style="text-align:center">
         <td>Aura Of Good: Visible to <i>Detect Good</i></td>
       </tr><tr style="text-align:center">
@@ -218,15 +222,19 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>Channel Energy: Can restore 10d6 hit points or inflict the same amount (<b>save Will</b> DC 23 half) to all creatures within 30' 6 times per day</td>
       </tr><tr style="text-align:center">
+        <td>Channel Positive Energy: Can expend 2 Lay On Hands uses to use Channel Energy effects</td>
+      </tr><tr style="text-align:center">
         <td>Coordinated Defense: +2 CMD, or +4 vs. larger foe, when an adjacent ally also has this feat</td>
       </tr><tr style="text-align:center">
         <td>Elemental Channel (Air): Can use Channel Energy to heal or harm air outsiders</td>
+      </tr><tr style="text-align:center">
+        <td>Holy Champion: Channel Positive Energy and Lay On Hands heal or inflict the maximum possible hit points/Using Smite Evil vs. an outsider immediately ends the use and inflicts <i>Banishment</i> effects</td>
       </tr><tr style="text-align:center">
         <td>Holy Lance: Touched weapon gains the <i>holy</i> quality for 8 rd 3 times per day</td>
       </tr><tr style="text-align:center">
         <td>Selective Channeling: Can exclude 3 creatures from Channel Energy effects</td>
       </tr><tr style="text-align:center">
-        <td>Smite Evil: Can gain +3 attack, inflict +20 HP, bypass DR, and gain a +3 deflection bonus to Armor Class vs. a chosen evil foe 4 times per day; does an additional +20 HP on first the hit if the target is an antipaladin, outsider, dragon, or undead</td>
+        <td>Smite Evil: Can gain +3 attack, inflict +20 HP, bypass DR, and gain a +3 deflection bonus to Armor Class vs. a chosen evil foe 4 times per day; inflicts an additional 20 HP on each hit if the target is an antipaladin, outsider, dragon, or undead</td>
       </tr></table>
 </td>
     </tr><tr style="text-align:center">
@@ -306,17 +314,13 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td>Call Celestial Ally: Can cast <i>Greater Planar Ally</i> once per week</td>
     </tr><tr style="text-align:center">
-      <td>Channel Positive Energy: Can expend 2 Lay On Hands uses to use Channel Energy effects</td>
-    </tr><tr style="text-align:center">
       <td>Combat Casting: +4 concentration checks to cast spells while on the defensive or grappling</td>
     </tr><tr style="text-align:center">
       <td>Detect Evil: Can use <i>Detect Evil</i> effects at will</td>
     </tr><tr style="text-align:center">
-      <td>Divine Bond (Holy Symbol): Can bind a celestial spirit to holy symbol for 20 min 4 times per day; while bound, the holy symbol emits light as a torch and gives 6 benefits chosen from a +1 caster level to Paladin spells, +1 DC to channel energy used to harm undead, +1d6 to Channel Energy effects, or +1 use per day of Lay On Hands; destruction of a bound holy symbol prevents new binding for 30 days and inflicts -1 attacks and weapon damage during that time</td>
+      <td>Divine Holy Symbol: Can bind a celestial spirit to holy symbol for 20 min 4 times per day; while bound, the holy symbol emits light as a torch and gives 6 benefits chosen from a +1 caster level to Paladin spells, +1 DC to Channel Energy used to harm undead, +1d6 to Channel Energy effects, or +1 use per day of Lay On Hands; destruction of a bound holy symbol prevents a new binding for 30 days and inflicts -1 attacks and weapon damage during that time</td>
     </tr><tr style="text-align:center">
       <td>Elemental Spell (Electricity): Can cast a spell using a spell slot 1 level higher than normal to convert half or all of its damage to electricity damage</td>
-    </tr><tr style="text-align:center">
-      <td>Holy Champion: Channel Positive Energy and Lay On Hands heal or inflict the maximum possible hit points/Using Smite Evil vs. an outsider immediately ends the use and inflicts <i>Banishment</i> effects</td>
     </tr><tr style="text-align:center">
       <td>Lay On Hands: Touch restores 10d6 hit points 13 times per day; use on undead instead inflicts HP</td>
     </tr><tr style="text-align:center">

@@ -85,13 +85,17 @@ var attributes = {
         <td><b>Feats</b>: Animal Affinity; Combat Casting; Coordinated Defense; Eclectic; Elemental Channel (Air); Elemental Spell (Electricity); Selective Channeling; Skill Focus (Bluff); Skill Focus (Knowledge (History)); Skill Focus (Knowledge (Local)); Thundering Spell</td>
         <td><b>Traits</b>: Mathematical Prodigy; Suspicious</td>
         <td><b>Human Features</b>: Bonus Feat (Human); Human Ability Adjustment; Skilled</td>
-        <td><b>Paladin Features</b>: Armor Proficiency (Light; Heavy; Shield); Aura Of Courage; Aura Of Faith; Aura Of Good; Aura Of Healing; Aura Of Resolve; Aura Of Righteousness; Channel Positive Energy (Hospitaler); Detect Evil; Divine Grace; Divine Health; Divine Weapon; Holy Champion; Hospitaler; Lay On Hands; Mercy (Blinded); Mercy (Deafened); Mercy (Diseased); Mercy (Paralyzed); Mercy (Poisoned); Mercy (Shaken); Mercy; Smite Evil; Weapon Proficiency (Simple Weapons; Martial Weapons)</td>
+        <td><b>Paladin Features</b>: Armor Proficiency (Light; Heavy; Shield); Aura Of Courage; Aura Of Faith; Aura Of Good; Aura Of Healing; Aura Of Resolve; Aura Of Righteousness; Channel Positive Energy (Hospitaler); Detect Evil; Divine Bond; Divine Grace; Divine Health; Divine Weapon; Holy Champion; Hospitaler; Lay On Hands; Mercy (Blinded); Mercy (Deafened); Mercy (Diseased); Mercy (Paralyzed); Mercy (Poisoned); Mercy (Shaken); Mercy; Smite Evil; Weapon Proficiency (Simple Weapons; Martial Weapons)</td>
       </tr></table>
 </td>
     </tr><tr style="text-align:center">
       <td><b>Feature Notes</b>:       <table id="FeatureNotes" style="width:100%">
       <tr style="text-align:center">
         <td><i>Bonus Feat (Human): +1 General Feat</i></td>
+      </tr><tr style="text-align:center">
+        <td><i>Divine Bond: 1 selection</i></td>
+      </tr><tr style="text-align:center">
+        <td><i>Mercy: 6 selections</i></td>
       </tr><tr style="text-align:center">
         <td>Aura Of Good: Visible to <i>Detect Good</i></td>
       </tr><tr style="text-align:center">
@@ -199,6 +203,8 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Aura Of Righteousness: Has DR 10/evil</i></td>
       </tr><tr style="text-align:center">
+        <td><i>Channel Positive Energy (Hospitaler): Has the Channel Energy feature</i></td>
+      </tr><tr style="text-align:center">
         <td><i>Constitution Hit Points Adjustment: +20</i></td>
       </tr><tr style="text-align:center">
         <td><i>Strength Attack Adjustment: +3</i></td>
@@ -209,6 +215,8 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>Aura Of Faith: Self weapons and ally attacks vs. foes within 10' count as good-aligned</td>
       </tr><tr style="text-align:center">
+        <td>Aura Of Healing: Can expend 1 Channel Energy use to create a 30' emanation that stabilizes allies, restores hit points equal to their HD once per use, gives them immunity to bleed damage, and allows an additional save vs. an existing condition once per day, for 20 rd</td>
+      </tr><tr style="text-align:center">
         <td>Channel Energy: Can restore 9d6 hit points or inflict the same amount (<b>save Will</b> DC 21 half) to all creatures within 30' 6 times per day</td>
       </tr><tr style="text-align:center">
         <td>Coordinated Defense: +2 CMD, or +4 vs. larger foe, when an adjacent ally also has this feat</td>
@@ -217,9 +225,11 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>Elemental Channel (Air): Can use Channel Energy to heal or harm air outsiders</td>
       </tr><tr style="text-align:center">
+        <td>Holy Champion: Channel Positive Energy and Lay On Hands heal or inflict the maximum possible hit points/Using Smite Evil vs. an outsider immediately ends the use and inflicts <i>Banishment</i> effects</td>
+      </tr><tr style="text-align:center">
         <td>Selective Channeling: Can exclude 3 creatures from Channel Energy effects</td>
       </tr><tr style="text-align:center">
-        <td>Smite Evil: Can gain +3 attack, inflict +20 HP, bypass DR, and gain a +3 deflection bonus to Armor Class vs. a chosen evil foe 4 times per day; does an additional +20 HP on first the hit if the target is an antipaladin, outsider, dragon, or undead</td>
+        <td>Smite Evil: Can gain +3 attack, inflict +20 HP, bypass DR, and gain a +3 deflection bonus to Armor Class vs. a chosen evil foe 4 times per day; inflicts an additional 20 HP on each hit if the target is an antipaladin, outsider, dragon, or undead</td>
       </tr></table>
 </td>
     </tr><tr style="text-align:center">
@@ -287,17 +297,11 @@ var attributes = {
     <tr style="text-align:center">
       <td><i>Charisma Paladin Spell Slot Bonus: Spell level P1, P2, P3</i></td>
     </tr><tr style="text-align:center">
-      <td>Aura Of Healing: Can expend 1 Channel Energy use to create a 30' emanation that stabilizes allies, restores hit points equal to their HD once per use, gives them immunity to bleed damage, and allows an additional save vs. an existing condition once per day, for 20 rd</td>
-    </tr><tr style="text-align:center">
-      <td>Channel Positive Energy (Hospitaler): Can use Channel Energy effects 6 times per day</td>
-    </tr><tr style="text-align:center">
       <td>Combat Casting: +4 concentration checks to cast spells while on the defensive or grappling</td>
     </tr><tr style="text-align:center">
       <td>Detect Evil: Can use <i>Detect Evil</i> effects at will</td>
     </tr><tr style="text-align:center">
       <td>Elemental Spell (Electricity): Can cast a spell using a spell slot 1 level higher than normal to convert half or all of its damage to electricity damage</td>
-    </tr><tr style="text-align:center">
-      <td>Holy Champion: Channel Positive Energy and Lay On Hands heal or inflict the maximum possible hit points/Using Smite Evil vs. an outsider immediately ends the use and inflicts <i>Banishment</i> effects</td>
     </tr><tr style="text-align:center">
       <td>Lay On Hands: Touch restores 10d6 hit points 13 times per day; use on undead instead inflicts HP</td>
     </tr><tr style="text-align:center">

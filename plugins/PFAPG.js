@@ -3558,19 +3558,18 @@ PFAPG.FEATURES = {
 
   // Paladin
   // Divine Defender
-  'Divine Bond (Armor)':
+  'Divine Armor':
     'Section=combat ' +
-    'Note="Can bind a celestial spirit to armor for %{levels.Paladin} min %{levels.Paladin>8?(levels.Paladin-1)//4+\' times\':\'once\'} per day; while bound, the armor emits light as a torch and gives %{(levels.Paladin-2)//3} benefits chosen from a sacred bonus to Armor Class of up to %{(levels.Paladin-2)//3<?3} and the <i>champion</i>, <i>ghost touch</i>, <i>heavy fortification</i>, <i>invulnerability</i>, <i>light fortification</i>, <i>moderate fortification</i>, <i>spell resistance</i>, <i>energy resistance</i>, <i>improved energy resistance</i>, and <i>righteous</i> properties; destruction of bound armor prevents new binding for 30 days and inflicts -1 attacks and weapon damage during that time"',
+    'Note="Can bind a celestial spirit to armor for %{levels.Paladin} min %{levels.Paladin>8?(levels.Paladin-1)//4+\' times\':\'once\'} per day; while bound, the armor emits light as a torch and gives %{(levels.Paladin-2)//3} benefits chosen from a sacred bonus to Armor Class of up to +%{(levels.Paladin-2)//3<?3} and the <i>champion</i>, <i>ghost touch</i>, <i>heavy fortification</i>, <i>invulnerability</i>, <i>light fortification</i>, <i>moderate fortification</i>, <i>spell resistance</i>, <i>energy resistance</i>, <i>improved energy resistance</i>, and <i>righteous</i> properties; destruction of bound armor prevents a new binding for 30 days and inflicts -1 attacks and weapon damage during that time"',
   'Shared Defense':
-    'Section=magic ' +
-    'Note="Can use a standard action and expend 1 Lay On Hands use to give a +%{levels.Paladin>=15?3:levels.Paladin>=9?2:1} sacred bonus to Armor Class and CMD%{levels.Paladin>=18?\', plus automatic stabilization, immunity to bleed damage, and 25% chance to negate sneak attack and crit damage,\':levels.Paladin>=12?\', plus automatic stabilization and immunity to bleed damage,\':levels.Paladin>=6?\', plus automatic stabilization,\':\'\'} to allies within %{5+levels.Paladin//6*5}\' for %{charismaModifier} rd"',
+    'Section=combat ' +
+    'Note="Can use a standard action and expend 1 Lay On Hands use to give a +%{levels.Paladin>=15?3:levels.Paladin>=9?2:1} sacred bonus to Armor Class and CMD%{levels.Paladin>=18?\', plus automatic stabilization, immunity to bleed damage, and 25% chance to negate sneak attacks and critical hits,\':levels.Paladin>=12?\', plus automatic stabilization and immunity to bleed damage,\':levels.Paladin>=6?\', plus automatic stabilization,\':\'\'} to allies within %{5+levels.Paladin//6*5}\' for %{charismaModifier} rd"',
   // Hospitaler
   'Aura Of Healing':
-    'Section=magic ' +
+    'Section=combat ' +
     'Note="Can expend 1 Channel Energy use to create a 30\' emanation that stabilizes allies, restores hit points equal to their HD once per use, gives them immunity to bleed damage, and allows an additional save vs. an existing condition once per day, for %{levels.Paladin} rd"',
   'Channel Positive Energy (Hospitaler)':
-    'Section=magic ' +
-    'Note="Can use Channel Energy effects %{charismaModifier+3} times per day"',
+    'Section=combat Note="Has the Channel Energy feature"',
   // Sacred Servant
   'Call Celestial Ally':
     'Section=magic ' +
@@ -3579,14 +3578,14 @@ PFAPG.FEATURES = {
     'Spells="Lesser Planar Ally","12:Planar Ally","16:Greater Planar Ally" ' +
     'SpellAbility=Wisdom ' +
     'SpellLevel=levels.Paladin',
-  'Divine Bond (Holy Symbol)':
+  'Divine Holy Symbol':
     'Section=magic ' +
-    'Note="Can bind a celestial spirit to holy symbol for %{levels.Paladin} min %{levels.Paladin>8?(levels.Paladin-1)//4+\' times\':\'once\'} per day; while bound, the holy symbol emits light as a torch and gives %{(levels.Paladin-2)//3} benefits chosen from a +1 caster level to Paladin spells, +1 DC to channel energy used to harm undead, +1d6 to Channel Energy effects, or +1 use per day of Lay On Hands; destruction of a bound holy symbol prevents new binding for 30 days and inflicts -1 attacks and weapon damage during that time"',
+    'Note="Can bind a celestial spirit to holy symbol for %{levels.Paladin} min %{levels.Paladin>8?(levels.Paladin-1)//4+\' times\':\'once\'} per day; while bound, the holy symbol emits light as a torch and gives %{(levels.Paladin-2)//3} benefits chosen from a +1 caster level to Paladin spells, +1 DC to Channel Energy used to harm undead, +1d6 to Channel Energy effects, or +1 use per day of Lay On Hands; destruction of a bound holy symbol prevents a new binding for 30 days and inflicts -1 attacks and weapon damage during that time"',
   'Domain (Paladin)':'Section=feature Note="1 selection"',
   // Shining Knight
   "Knight's Charge":
     'Section=combat ' +
-    'Note="Mounted charge provokes no AOO, and Smite Evil at the end of a mounted charge inflicts panicked (save Will DC %{10+levels.Paladin//2+charismaModifier} negates) for %{levels.Paladin//2} rd"',
+    'Note="Mounted charge provokes no AOO, and Smite Evil at the end of a mounted charge inflicts panicked for %{levels.Paladin//2} rd (save Will DC %{10+levels.Paladin//2+charismaModifier} negates)"',
   'Shining Knight':'Section=companion Note="Must form Divine Bond with mount"',
   'Skilled Rider':
     'Section=companion,skill ' +
@@ -3602,10 +3601,10 @@ PFAPG.FEATURES = {
     'Note="Smite Evil destroys undead targets with up to %{levels.Paladin*2-1} HD (save Will DC %{10+levels.Paladin//2+charismaModifier} negates)"',
   // Warrior Of The Holy Light
   'Power Of Faith':
-   'Section=magic,magic ' +
+   'Section=combat,magic ' +
    'Note=' +
-     '"Can use Lay On Hands an additional %{levels.Paladin//4} times per day",' +
-     '"Can use Lay On Hands to create a %{levels.Paladin>=20?60:30}\' emanation that %{levels.Paladin>=12?\'acts a as <i>Daylight</i> spell and \':\'\'}gives allies a +%{levels.Paladin>=20?2:1} morale bonus to Armor Class, attacks, damage, and saves vs. fear%{levels.Paladin>=12?\', resistance \'+(levels.Paladin>=20?20:10)+\' to a chosen energy type\':\'\'}%{levels.Paladin>=16?\', a \'+(levels.Paladin>=20?50:25)+\'% chance of negating critical hits,\':\'\'}%{levels.Paladin>=8?\' and healing of \'+(levels.Paladin>=20?2:1)+\'d4 ability damage once per day\':\'\'}, for 1 min" ' +
+     '"Can expend a use of Lay On Hands to create a %{levels.Paladin>=20?60:30}\' emanation that %{levels.Paladin>=12?\'acts a as <i>Daylight</i> spell and \':\'\'}gives allies a +%{levels.Paladin>=20?2:1} morale bonus to Armor Class, attacks, damage, and saves vs. fear%{levels.Paladin>=12?\', resistance \'+(levels.Paladin>=20?20:10)+\' to a chosen energy type,\':\'\'}%{levels.Paladin>=16?\' a \'+(levels.Paladin>=20?50:25)+\'% chance of negating critical hits,\':\'\'}%{levels.Paladin>=8?\' and restoration of \'+(levels.Paladin>=20?2:1)+\'d4 ability damage once per day\':\'\'}, for 1 min",' +
+     '"Can use Lay On Hands an additional %{levels.Paladin//4} times per day" ' +
     'Spells="12:Daylight" ' +
     'SpellAbility=Wisdom ' +
     'SpellLevel=levels.Paladin',
@@ -8797,8 +8796,8 @@ PFAPG.CLASSES = {
       '"1:Shining Knight:Archetype",' +
       '"1:Undead Scourge:Archetype",' +
       '"1:Warrior Of The Holy Light:Archetype",' +
-      '"features.Divine Defender ? 5:Divine Bond (Armor):Divine Bond",' +
-      '"features.Sacred Servant ? 5:Divine Bond (Holy Symbol):Divine Bond",' +
+      '"features.Divine Defender ? 5:Divine Armor:Divine Bond",' +
+      '"features.Sacred Servant ? 5:Divine Holy Symbol:Divine Bond",' +
       '"' + QuilvynUtils.getAttrValueArray(Pathfinder.CLASSES.Cleric, 'Selectables').filter(x => x.includes('Domain')).map(x => 'paladinFeatures.Sacred Servant && ' + x.replace('1:', '4:')).join('","') + '"',
   'Ranger':
     'Features=' +
@@ -11159,14 +11158,9 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
 
     // Divine Defender
     // Hospitaler
-    rules.defineRule('channelLevel',
-      'paladinFeatures.Hospitaler', '+', '-3'
-    );
+    rules.defineRule('channelLevel', 'paladinFeatures.Hospitaler', '+', '-3');
     rules.defineRule('combatNotes.smiteEvil',
       'paladinFeatures.Hospitaler', 'v', 'Math.floor((dict["levels.Paladin"] + 5) / 6)'
-    );
-    rules.defineRule('features.Channel Energy',
-      'features.Channel Positive Energy (Hospitaler)', '=', '1'
     );
     // Sacred Servant
     rules.defineRule('combatNotes.smiteEvil',
@@ -11182,8 +11176,9 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     rules.defineRule('animalCompanionStats.Save Will',
       'companionNotes.skilledRider', '+', null
     );
-    rules.defineRule
-      ('companionNotes.shiningKnight', 'paladinFeature.Divine Bond', '?', null);
+    rules.defineRule('companionNotes.shiningKnight',
+      'paladinFeatures.Divine Bond', '?', null
+    );
     rules.defineRule
       ('companionNotes.skilledRider', 'charismaModifier', '=', null);
     rules.defineRule
@@ -11195,6 +11190,10 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     // Undead Scourge
     rules.defineRule('combatNotes.smiteEvil.1',
       'paladinFeatures.Undead Scourge', '=', '"undead"'
+    );
+    rules.defineRule('combatNotes.smiteEvil.2',
+      'features.Smite Evil', '?', null,
+      '', '=', '"each"'
     );
     // Warrior Of The Holy Light
     rules.defineRule

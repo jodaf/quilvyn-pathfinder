@@ -85,13 +85,17 @@ var attributes = {
         <td><b>Feats</b>: Animal Affinity; Coordinated Defense; Eclectic; Elemental Channel (Air); Selective Channeling; Skill Focus (Bluff); Skill Focus (Knowledge (History)); Skill Focus (Knowledge (Local)); Skill Focus (Profession (Scribe)); Step Up; Toughness</td>
         <td><b>Traits</b>: Mathematical Prodigy; Suspicious</td>
         <td><b>Human Features</b>: Bonus Feat (Human); Human Ability Adjustment; Skilled</td>
-        <td><b>Paladin Features</b>: Armor Proficiency (Light; Heavy; Shield); Aura Of Courage; Aura Of Good; Aura Of Justice; Aura Of Resolve; Aura Of Righteousness; Channel Positive Energy; Detect Evil; Divine Grace; Divine Health; Divine Weapon; Holy Champion; Lay On Hands; Mercy (Blinded); Mercy (Deafened); Mercy (Diseased); Mercy (Paralyzed); Mercy (Poisoned); Mercy (Shaken); Mercy; Power Of Faith; Shining Light; Smite Evil; Warrior Of The Holy Light; Weapon Proficiency (Simple Weapons; Martial Weapons)</td>
+        <td><b>Paladin Features</b>: Armor Proficiency (Light; Heavy; Shield); Aura Of Courage; Aura Of Good; Aura Of Justice; Aura Of Resolve; Aura Of Righteousness; Channel Positive Energy; Detect Evil; Divine Bond; Divine Grace; Divine Health; Divine Weapon; Holy Champion; Lay On Hands; Mercy (Blinded); Mercy (Deafened); Mercy (Diseased); Mercy (Paralyzed); Mercy (Poisoned); Mercy (Shaken); Mercy; Power Of Faith; Shining Light; Smite Evil; Warrior Of The Holy Light; Weapon Proficiency (Simple Weapons; Martial Weapons)</td>
       </tr></table>
 </td>
     </tr><tr style="text-align:center">
       <td><b>Feature Notes</b>:       <table id="FeatureNotes" style="width:100%">
       <tr style="text-align:center">
         <td><i>Bonus Feat (Human): +1 General Feat</i></td>
+      </tr><tr style="text-align:center">
+        <td><i>Divine Bond: 1 selection</i></td>
+      </tr><tr style="text-align:center">
+        <td><i>Mercy: 6 selections</i></td>
       </tr><tr style="text-align:center">
         <td>Aura Of Good: Visible to <i>Detect Good</i></td>
       </tr><tr style="text-align:center">
@@ -215,17 +219,23 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>Channel Energy: Can restore 10d6 hit points or inflict the same amount (<b>save Will</b> DC 23 half) to all creatures within 30' 6 times per day</td>
       </tr><tr style="text-align:center">
+        <td>Channel Positive Energy: Can expend 2 Lay On Hands uses to use Channel Energy effects</td>
+      </tr><tr style="text-align:center">
         <td>Coordinated Defense: +2 CMD, or +4 vs. larger foe, when an adjacent ally also has this feat</td>
       </tr><tr style="text-align:center">
         <td>Divine Weapon: Can add 6 +1 enhancements (these stack with an existing enhancement to a maximum of +5) or choices of <i>axiomatic</i>, <i>brilliant energy</i>, <i>defending</i>, <i>disruption</i>, <i>flaming</i>, <i>flaming burst</i>, <i>holy</i>, <i>keen</i>, <i>merciful</i>, and <i>speed</i> to a chosen weapon for 20 min 4 times per day; destruction of the weapon inflicts -1 attacks and damage for 30 days or until a Paladin level is gained</td>
       </tr><tr style="text-align:center">
         <td>Elemental Channel (Air): Can use Channel Energy to heal or harm air outsiders</td>
       </tr><tr style="text-align:center">
+        <td>Holy Champion: Channel Positive Energy and Lay On Hands heal or inflict the maximum possible hit points/Using Smite Evil vs. an outsider immediately ends the use and inflicts <i>Banishment</i> effects</td>
+      </tr><tr style="text-align:center">
+        <td>Power Of Faith: Can expend a use of Lay On Hands to create a 60' emanation that acts a as <i>Daylight</i> spell and gives allies a +2 morale bonus to Armor Class, attacks, damage, and saves vs. fear, resistance 20 to a chosen energy type, a 50% chance of negating critical hits, and restoration of 2d4 ability damage once per day, for 1 min</td>
+      </tr><tr style="text-align:center">
         <td>Selective Channeling: Can exclude 3 creatures from Channel Energy effects</td>
       </tr><tr style="text-align:center">
         <td>Shining Light: 30' emanation inflicts 10d6 HP and blindness for 1 rd on evil creatures, or blindess for 1d4 rd on evil outsiders, dragons, and undead (<b>save Reflex</b> DC 23 half HP only), and good creatures regain 10d6 hit points and gain +2 ability checks, attack, saves, and skill checks for 1 rd, 3 times per day</td>
       </tr><tr style="text-align:center">
-        <td>Smite Evil: Can gain +3 attack, inflict +20 HP, bypass DR, and gain a +3 deflection bonus to Armor Class vs. a chosen evil foe 7 times per day; does an additional +20 HP on first the hit if the target is an antipaladin, outsider, dragon, or undead</td>
+        <td>Smite Evil: Can gain +3 attack, inflict +20 HP, bypass DR, and gain a +3 deflection bonus to Armor Class vs. a chosen evil foe 7 times per day; inflicts an additional 20 HP on each hit if the target is an antipaladin, outsider, dragon, or undead</td>
       </tr><tr style="text-align:center">
         <td>Step Up: Can follow a foe's 5' step; requires foregoing a 5' step or subtracting 5' from movement during the next turn</td>
       </tr></table>
@@ -296,11 +306,7 @@ var attributes = {
     <tr style="text-align:center">
       <td><i>Power Of Faith: Can use Lay On Hands an additional 5 times per day</i></td>
     </tr><tr style="text-align:center">
-      <td>Channel Positive Energy: Can expend 2 Lay On Hands uses to use Channel Energy effects</td>
-    </tr><tr style="text-align:center">
       <td>Detect Evil: Can use <i>Detect Evil</i> effects at will</td>
-    </tr><tr style="text-align:center">
-      <td>Holy Champion: Channel Positive Energy and Lay On Hands heal or inflict the maximum possible hit points/Using Smite Evil vs. an outsider immediately ends the use and inflicts <i>Banishment</i> effects</td>
     </tr><tr style="text-align:center">
       <td>Lay On Hands: Touch restores 10d6 hit points 14 times per day; use on undead instead inflicts HP</td>
     </tr><tr style="text-align:center">
@@ -309,8 +315,6 @@ var attributes = {
       <td>Mercy (Poisoned): Lay On Hands acts as a <i>Neutralize Poison</i> spell</td>
     </tr><tr style="text-align:center">
       <td>Mercy: Lay On Hands also removes the blinded, deafened, diseased, paralyzed, poisoned, and shaken conditions</td>
-    </tr><tr style="text-align:center">
-      <td>Power Of Faith: Can use Lay On Hands to create a 60' emanation that acts a as <i>Daylight</i> spell and gives allies a +2 morale bonus to Armor Class, attacks, damage, and saves vs. fear, resistance 20 to a chosen energy type, a 50% chance of negating critical hits, and healing of 2d4 ability damage once per day, for 1 min</td>
     </tr></table>
 </td>
   </tr></table>
