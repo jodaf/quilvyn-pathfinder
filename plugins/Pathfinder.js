@@ -1486,9 +1486,10 @@ Pathfinder.FEATURES = {
     SRD35.FEATURES['Aura Of Courage']
     .replaceAll('fear', 'charm'),
   'Channel Positive Energy':
-    'Section=magic ' +
+    'Section=combat ' +
     'Note="Can expend 2 Lay On Hands uses to use Channel Energy effects"',
   'Detect Evil':SRD35.FEATURES['Detect Evil'],
+  'Divine Bond':'Section=feature Note="1 selection"',
   'Divine Grace':SRD35.FEATURES['Divine Grace'],
   'Divine Health':SRD35.FEATURES['Divine Health'],
   'Divine Mount':
@@ -1498,7 +1499,7 @@ Pathfinder.FEATURES = {
     'Section=combat ' +
     'Note="Can add %{(levels.Paladin-2)//3} +1 enhancements (these stack with an existing enhancement to a maximum of +5) or choices of <i>axiomatic</i>, <i>brilliant energy</i>, <i>defending</i>, <i>disruption</i>, <i>flaming</i>, <i>flaming burst</i>, <i>holy</i>, <i>keen</i>, <i>merciful</i>, and <i>speed</i> to a chosen weapon for %{levels.Paladin} min %{levels.Paladin>8?(levels.Paladin-1)//4+\' times\':\'once\'} per day; destruction of the weapon inflicts -1 attacks and damage for 30 days or until a Paladin level is gained"',
   'Holy Champion':
-    'Section=magic ' +
+    'Section=combat ' +
     'Note="Channel Positive Energy and Lay On Hands heal or inflict the maximum possible hit points/Using Smite Evil vs. an outsider immediately ends the use and inflicts <i>Banishment</i> effects" ' +
     'Spells="Banishment" ' +
     'SpellAbility=Charisma ' +
@@ -1507,8 +1508,10 @@ Pathfinder.FEATURES = {
     'Section=magic ' +
     'Note="Touch restores %Vd6 hit points %{%1>1?%1+\' times\':\'once\'} per day; use on undead instead inflicts HP"',
   'Mercy':
-    'Section=magic ' +
-    'Note="Lay On Hands also removes the %V condition%{magicNotes.mercy=~\' and \'?\'s\':\'\'}"',
+    'Section=feature,magic ' +
+    'Note=' +
+      '"%V selections",' +
+      '"Lay On Hands also removes the %V condition%{featureNotes.mercy>1?\'s\':\'\'}"',
   'Mercy (Cursed)':
     'Section=magic ' +
     'Note="Lay On Hands acts as a <i>Remove Curse</i> spell" ' +
@@ -1529,7 +1532,7 @@ Pathfinder.FEATURES = {
     'SpellLevel=casterLevels.Paladin',
   'Smite Evil':
     'Section=combat ' +
-    'Note="Can gain +%{charismaModifier>?0} attack, inflict +%{levels.Paladin} HP, bypass DR, and gain a +%{charismaModifier>?0} deflection bonus to Armor Class vs. a chosen evil foe %{%V>1?%V+\' times\':\'once\'} per day; does an additional +%{levels.Paladin} HP on first the hit if the target is %1"',
+    'Note="Can gain +%{charismaModifier>?0} attack, inflict +%{levels.Paladin} HP, bypass DR, and gain a +%{charismaModifier>?0} deflection bonus to Armor Class vs. a chosen evil foe %{%V>1?%V+\' times\':\'once\'} per day; inflicts an additional %{levels.Paladin} HP on %2 hit if the target is %1"',
   'Spell Resistance (Companion)':SRD35.FEATURES['Spell Resistance (Companion)'],
 
   // Ranger
@@ -5794,8 +5797,9 @@ Pathfinder.CLASSES = {
       '"1:Weapon Proficiency (Simple Weapons; Martial Weapons)",' +
       '"1:Aura Of Good","1:Detect Evil","1:Smite Evil","2:Divine Grace",' +
       '"2:Lay On Hands","3:Aura Of Courage","3:Divine Health",3:Mercy,' +
-      '"4:Channel Positive Energy","8:Aura Of Resolve","11:Aura Of Justice",' +
-      '"14:Aura Of Faith","17:Aura Of Righteousness","20:Holy Champion" ' +
+      '"4:Channel Positive Energy","5:Divine Bond","8:Aura Of Resolve",' +
+      '"11:Aura Of Justice","14:Aura Of Faith","17:Aura Of Righteousness",' +
+      '"20:Holy Champion" ' +
     'Selectables=' +
       '"5:Divine Mount:Divine Bond","5:Divine Weapon:Divine Bond",' +
       '"3:Mercy (Fatigued):Mercy","3:Mercy (Shaken):Mercy",' +
@@ -7328,6 +7332,10 @@ Pathfinder.classRulesExtra = function(rules, name) {
       'features.Smite Evil', '?', null,
       '', '=', '"an antipaladin, outsider, dragon, or undead"'
     );
+    rules.defineRule('combatNotes.smiteEvil.2',
+      'features.Smite Evil', '?', null,
+      '', '=', '"the first"'
+    );
     rules.defineRule
       ('companionMasterLevel', 'companionPaladinLevel', '^=', null);
     rules.defineRule('companionNotes.spellResistance(Companion)',
@@ -7339,6 +7347,8 @@ Pathfinder.classRulesExtra = function(rules, name) {
     );
     rules.defineRule
       ('damageReduction.Evil', 'combatNotes.auraOfRighteousness', '^=', null);
+    rules.defineRule
+      ('featureNotes.mercy', classLevel, '=', 'Math.floor(source / 3)');
     rules.defineRule
       ('features.Channel Energy', 'features.Channel Positive Energy', '=', '1');
     rules.defineRule('features.Spell Resistance (Companion)',
@@ -7352,10 +7362,10 @@ Pathfinder.classRulesExtra = function(rules, name) {
     );
     rules.defineRule('saveNotes.divineGrace', 'charismaModifier', '=', null);
     rules.defineRule('selectableFeatureCount.Paladin (Divine Bond)',
-      classLevel, '=', 'source >= 5 ? 1 : null'
+      'featureNotes.divineBond', '=', '1'
     );
     rules.defineRule('selectableFeatureCount.Paladin (Mercy)',
-      classLevel, '=', 'Math.floor(source / 3)'
+      'featureNotes.mercy', '=', null
     );
     let mercies =
       QuilvynUtils.getKeys(rules.getChoices('selectableFeatures'), /Mercy/).map(x => x.replace(/^.*Mercy/, 'Mercy'));
