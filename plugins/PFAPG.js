@@ -3557,66 +3557,73 @@ PFAPG.FEATURES = {
   'Zen Archery':'Section=combat Note="+%V bow attacks"',
 
   // Paladin
+  // Divine Defender
+  'Divine Bond (Armor)':
+    'Section=combat ' +
+    'Note="Can bind a celestial spirit to armor for %{levels.Paladin} min %{levels.Paladin>8?(levels.Paladin-1)//4+\' times\':\'once\'} per day; while bound, the armor emits light as a torch and gives %{(levels.Paladin-2)//3} benefits chosen from a sacred bonus to Armor Class of up to %{(levels.Paladin-2)//3<?3} and the <i>champion</i>, <i>ghost touch</i>, <i>heavy fortification</i>, <i>invulnerability</i>, <i>light fortification</i>, <i>moderate fortification</i>, <i>spell resistance</i>, <i>energy resistance</i>, <i>improved energy resistance</i>, and <i>righteous</i> properties; destruction of bound armor prevents new binding for 30 days and inflicts -1 attacks and weapon damage during that time"',
+  'Shared Defense':
+    'Section=magic ' +
+    'Note="Can use a standard action and expend 1 Lay On Hands use to give a +%{levels.Paladin>=15?3:levels.Paladin>=9?2:1} sacred bonus to Armor Class and CMD%{levels.Paladin>=18?\', plus automatic stabilization, immunity to bleed damage, and 25% chance to negate sneak attack and crit damage,\':levels.Paladin>=12?\', plus automatic stabilization and immunity to bleed damage,\':levels.Paladin>=6?\', plus automatic stabilization,\':\'\'} to allies within %{5+levels.Paladin//6*5}\' for %{charismaModifier} rd"',
+  // Hospitaler
   'Aura Of Healing':
     'Section=magic ' +
-    'Note="May expend 1 Channel Energy use for a 30\' radius that gives allies stabilization, immunity to bleed damage, save vs. existing affliction 1/dy, and HD hit points healing 1/use for %{levels.Paladin} rd"',
-  'Aura Of Life':
-    'Section=combat ' +
-    'Note="10\' radius inflicts on undead -4 Will vs. positive energy and no recovery of hit points from channeled negative energy"',
+    'Note="Can expend 1 Channel Energy use to create a 30\' emanation that stabilizes allies, restores hit points equal to their HD once per use, gives them immunity to bleed damage, and allows an additional save vs. an existing condition once per day, for %{levels.Paladin} rd"',
+  'Channel Positive Energy (Hospitaler)':
+    'Section=magic ' +
+    'Note="Can use Channel Energy effects %{charismaModifier+3} times per day"',
+  // Sacred Servant
   'Call Celestial Ally':
     'Section=magic ' +
     'Note=' +
-      '"May cast <i>%{levels.Paladin<12? \'Lesser \' : levels.Paladin>=16 ? \'Greater \' : \'\'}Planar Ally</i> 1/wk" ' +
+      '"Can cast <i>%{levels.Paladin<12?\'Lesser \':levels.Paladin>=16?\'Greater \':\'\'}Planar Ally</i> once per week" ' +
     'Spells="Lesser Planar Ally","12:Planar Ally","16:Greater Planar Ally" ' +
     'SpellAbility=Wisdom ' +
     'SpellLevel=levels.Paladin',
-  'Channel Positive Energy (Hospitaler)':
-    'Section=magic ' +
-    'Note="May use Channel Energy effects %{charismaModifier + 3}/dy"',
-  'Divine Bond (Armor)':
-    'Section=combat ' +
-    'Note="Armor lights 30\' radius and gives +%{(levels.Paladin-2)//3} Armor Class or special properties for %{levels.Paladin} min %{(levels.Paladin-1)//4}/dy"',
   'Divine Bond (Holy Symbol)':
     'Section=magic ' +
-    'Note="Holy symbol lights 30\' radius and gives %{(levels.Paladin-2)//3} choices of +1 spell caster level, +1 undead Channel Energy DC, +1d6 Channel Energy, or +1 Lay On Hands use, for %{levels.Paladin} min %{(levels.Paladin-1)//4}/dy"',
+    'Note="Can bind a celestial spirit to holy symbol for %{levels.Paladin} min %{levels.Paladin>8?(levels.Paladin-1)//4+\' times\':\'once\'} per day; while bound, the holy symbol emits light as a torch and gives %{(levels.Paladin-2)//3} benefits chosen from a +1 caster level to Paladin spells, +1 DC to channel energy used to harm undead, +1d6 to Channel Energy effects, or +1 use per day of Lay On Hands; destruction of a bound holy symbol prevents new binding for 30 days and inflicts -1 attacks and weapon damage during that time"',
   'Domain (Paladin)':'Section=feature Note="1 selection"',
+  // Shining Knight
   "Knight's Charge":
     'Section=combat ' +
-    'Note="Mounted charge provokes no AOO/Smite Evil at the end of a mounted charge inflicts panicked (DC %{10+levels.Paladin//2+charismaModifier} Will negates) for %{levels.Paladin//2} rd"',
-  'Power Of Faith':
-   'Section=magic,magic ' +
-   'Note=' +
-     '"+%{levels.Paladin//4} daily uses of Lay On Hands",' +
-     '"May use Lay On Hands for a %{levels.Paladin>=20 ? 60 : 30}\' radius that %{levels.Paladin>=12 ? \'acts a as <i>Daylight</i> spell and \' : \'\'}gives allies +%{levels.Paladin>=20 ? 2 : 1} Armor Class, attack, damage, and saves vs. fear%1 for 1 min" ' +
-    'Spells="Daylight" ' +
-    'SpellAbility=Wisdom ' +
-    'SpellLevel=levels.Paladin',
-  'Shared Defense':
-    'Section=magic ' +
-    'Note="May expend 1 Lay On Hands use to give +%{levels.Paladin>=15 ? 3: levels.Paladin>=9 ? 2 : 1} Armor Class and CMD%1 to allies in %{5+levels.Paladin//6*5}\' radius for %{charismaModifier} rd"',
-  'Shining Light':
-    'Section=combat ' +
-    'Note="30\' radius inflicts %{levels.Paladin//2}d6 HP and 1 rd blindness on evil creatures (1d4 rd blindness on outsider, dragon, or undead) (DC %{10+levels.Paladin//2+charismaModifier} Reflex half HP only); good creatures regain %{levels.Paladin//2}d6 hit points and gain +2 ability checks, attack, saves, and skill checks for 1 rd %{(levels.Paladin-11)//3}/dy"',
+    'Note="Mounted charge provokes no AOO, and Smite Evil at the end of a mounted charge inflicts panicked (save Will DC %{10+levels.Paladin//2+charismaModifier} negates) for %{levels.Paladin//2} rd"',
+  'Shining Knight':'Section=companion Note="Must form Divine Bond with mount"',
   'Skilled Rider':
     'Section=companion,skill ' +
     'Note=' +
       '"+%V saves",' +
       '"Suffers no Ride armor penalty"',
+  // Undead Scourge
+  'Aura Of Life':
+    'Section=combat ' +
+    'Note="Undead within 10\' suffer -4 Will vs. positive energy and no recovery of hit points from channeled negative energy"',
   'Undead Annihilation':
     'Section=combat ' +
-    'Note="Smite Evil hit on undead destroys foes below %{levels.Paladin*2} HD (DC %{10+levels.Paladin//2+charismaModifier} Will negates)"',
+    'Note="Smite Evil destroys undead targets with up to %{levels.Paladin*2-1} HD (save Will DC %{10+levels.Paladin//2+charismaModifier} negates)"',
+  // Warrior Of The Holy Light
+  'Power Of Faith':
+   'Section=magic,magic ' +
+   'Note=' +
+     '"Can use Lay On Hands an additional %{levels.Paladin//4} times per day",' +
+     '"Can use Lay On Hands to create a %{levels.Paladin>=20?60:30}\' emanation that %{levels.Paladin>=12?\'acts a as <i>Daylight</i> spell and \':\'\'}gives allies a +%{levels.Paladin>=20?2:1} morale bonus to Armor Class, attacks, damage, and saves vs. fear%{levels.Paladin>=12?\', resistance \'+(levels.Paladin>=20?20:10)+\' to a chosen energy type\':\'\'}%{levels.Paladin>=16?\', a \'+(levels.Paladin>=20?50:25)+\'% chance of negating critical hits,\':\'\'}%{levels.Paladin>=8?\' and healing of \'+(levels.Paladin>=20?2:1)+\'d4 ability damage once per day\':\'\'}, for 1 min" ' +
+    'Spells="12:Daylight" ' +
+    'SpellAbility=Wisdom ' +
+    'SpellLevel=levels.Paladin',
+  'Shining Light':
+    'Section=combat ' +
+    'Note="30\' emanation inflicts %{levels.Paladin//2}d6 HP and blindness for 1 rd on evil creatures, or blindess for 1d4 rd on evil outsiders, dragons, and undead (save Reflex DC %{10+levels.Paladin//2+charismaModifier} half HP only), and good creatures regain %{levels.Paladin//2}d6 hit points and gain +2 ability checks, attack, saves, and skill checks for 1 rd, %{levels.Paladin>16?(levels.Paladin-11)//3+\' times\':\'once\'} per day"',
 
   // Antipaladin
   'Aura Of Cowardice':
     'Section=combat ' +
     'Note="R10\' Foes suffer -4 vs. fear and lose immunity to fear"',
+  'Aura Of Despair (Antipaladin)':
+    'Section=combat Note="R10\' Foes suffer -2 on all saves"',
   'Aura Of Depravity':
     'Section=combat,combat ' +
     'Note=' +
       '"DR 5/good",' +
       '"R10\' Foes suffer -4 saves vs. compulsion"',
-  'Aura Of Despair (Antipaladin)':
-    'Section=combat Note="R10\' Foes suffer -2 on all saves"',
   'Aura Of Evil':'Section=feature Note="Visible to <i>Detect Evil</i>"',
   'Aura Of Sin':
     'Section=combat ' +
@@ -11151,35 +11158,20 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     );
 
     // Divine Defender
-    rules.defineRule('magicNotes.sharedDefense.1',
-      'features.Shared Defense', '?', null,
-      classLevel, '=', 'source>=18 ? ", plus automatic stabilization, immunity to bleed damage, and 25% chance to negate sneak attack and crit damage," : source>=12 ? ", plus automatic stabilization and immunity to bleed damage," : source>=6 ? ", plus automatic stabilization," : ""'
-    );
-
     // Hospitaler
-    rules.defineRule('hospitalerLevel',
-      'paladinFeatures.Hospitaler', '?', null,
-      classLevel, '=', null
+    rules.defineRule('channelLevel',
+      'paladinFeatures.Hospitaler', '+', '-3'
     );
     rules.defineRule('combatNotes.smiteEvil',
-      'hospitalerLevel', 'v', 'Math.floor((source + 5) / 6)'
+      'paladinFeatures.Hospitaler', 'v', 'Math.floor((dict["levels.Paladin"] + 5) / 6)'
     );
     rules.defineRule('features.Channel Energy',
       'features.Channel Positive Energy (Hospitaler)', '=', '1'
     );
-    rules.defineRule('magicNotes.channelEnergy.1',
-      'hospitalerLevel', '+=', 'Math.floor((source-2)/2) - Math.floor((source+1)/2)'
-    );
-
     // Sacred Servant
-    rules.defineRule('sacredServantLevel',
-      'paladinFeatures.Sacred Servant', '?', null,
-      classLevel, '=', null
-    );
     rules.defineRule('combatNotes.smiteEvil',
-      'sacredServantLevel', 'v', 'Math.floor((source + 5) / 6)'
+      'paladinFeatures.Sacred Servant', 'v', 'Math.floor((dict["levels.Paladin"] + 5) / 6)'
     );
-
     // Shining Knight
     rules.defineRule('animalCompanionStats.Save Fort',
       'companionNotes.skilledRider', '+', null
@@ -11191,26 +11183,22 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
       'companionNotes.skilledRider', '+', null
     );
     rules.defineRule
+      ('companionNotes.shiningKnight', 'paladinFeature.Divine Bond', '?', null);
+    rules.defineRule
       ('companionNotes.skilledRider', 'charismaModifier', '=', null);
     rules.defineRule
       ('skillModifier.Ride', 'skillNotes.skilledRider.1', '+', null);
     rules.defineRule('skillNotes.skilledRider.1',
       'skillNotes.skilledRider', '?', null, // Italics
-      'skillNotes.armorSkillCheckPenalty', '=', null
+      'skillNotes.armorSkillCheckPenalty', '=', '-source'
     );
-
     // Undead Scourge
     rules.defineRule('combatNotes.smiteEvil.1',
       'paladinFeatures.Undead Scourge', '=', '"undead"'
     );
-
     // Warrior Of The Holy Light
     rules.defineRule
       ('magicNotes.layOnHands.1', 'magicNotes.powerOfFaith', '+', null);
-    rules.defineRule('magicNotes.powerOfFaith-1.1',
-      'features.Power Of Faith', '?', null,
-      classLevel, '=', 'source>=20 ? ", 20 resistance to chosen energy, 50% chance of negating crit damage, and healing of 2d4 ability damage" : source>=16 ? ", 10 resistance to chosen energy, 25% chance of negating crit damage, and healing of 1d4 ability damage" : source>=12 ? ", 10 resistance to chosen energy, and healing of 1d4 ability damage" : source>=8 ? " and healing of 1d4 ability damage" : ""'
-    );
 
   } else if(name == 'Antipaladin') {
 
