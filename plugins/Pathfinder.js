@@ -1472,7 +1472,7 @@ Pathfinder.FEATURES = {
   'Aura Of Courage':SRD35.FEATURES['Aura Of Courage'],
   'Aura Of Faith':
     'Section=combat ' +
-    'Note="Self weapons and ally attacks vs. foes within 10\' count as good-aligned"',
+    'Note="Self weapons and ally attacks vs. foes within 10\' count as good-aligned for overcoming DR"',
   'Aura Of Good':SRD35.FEATURES['Aura Of Good'],
   'Aura Of Righteousness':
     SRD35.FEATURES['Aura Of Courage']
@@ -1481,7 +1481,7 @@ Pathfinder.FEATURES = {
     .replace('Note=', 'Note="Has DR %V/evil",'),
   'Aura Of Justice':
     'Section=combat ' +
-    'Note="Can expend 2 Smite Evil uses to allow allies within 10\' to Smite Evil for 1 min"',
+    'Note="Can expend 2 Smite Evil uses to allow allies within 10\' to Smite Evil; must be used before the start of the next turn, and the bonuses last for 1 min"',
   'Aura Of Resolve':
     SRD35.FEATURES['Aura Of Courage']
     .replaceAll('fear', 'charm'),
@@ -1494,10 +1494,10 @@ Pathfinder.FEATURES = {
   'Divine Health':SRD35.FEATURES['Divine Health'],
   'Divine Mount':
     'Section=feature ' +
-    'Note="Can magically summon a companion mount %{levels.Paladin>8?(levels.Paladin-1)//4+\' times\':\'once\'} per day; death of the mount inflicts -1 attacks and damage for 30 days or until a Paladin level is gained"',
+    'Note="Can magically summon a companion mount %{levels.Paladin>8?(levels.Paladin-1)//4+\' times\':\'once\'} per day; death of the mount prevents summoning another and inflicts -1 attacks and damage for 30 days or until a Paladin level is gained"',
   'Divine Weapon':
     'Section=combat ' +
-    'Note="Can add %{(levels.Paladin-2)//3} +1 enhancements (these stack with an existing enhancement to a maximum of +5) or choices of <i>axiomatic</i>, <i>brilliant energy</i>, <i>defending</i>, <i>disruption</i>, <i>flaming</i>, <i>flaming burst</i>, <i>holy</i>, <i>keen</i>, <i>merciful</i>, and <i>speed</i> to a chosen weapon for %{levels.Paladin} min %{levels.Paladin>8?(levels.Paladin-1)//4+\' times\':\'once\'} per day; destruction of the weapon inflicts -1 attacks and damage for 30 days or until a Paladin level is gained"',
+    'Note="Can bind a celestial spirit to a weapon for %{levels.Paladin} min %{levels.Paladin>8?(levels.Paladin-1)//4+\' times\':\'once\'} per day; while bound, the weapon gains %{(levels.Paladin-2)//3} benefits chosen from a +1 enhancement to attacks and damage (this stacks with an existing enhancement to a maximum of +5) or choices of <i>axiomatic</i>, <i>brilliant energy</i>, <i>defending</i>, <i>disruption</i>, <i>flaming</i>, <i>flaming burst</i>, <i>holy</i>, <i>keen</i>, <i>merciful</i>, and <i>speed</i>; destruction of a bound weapon prevents binding another and inflicts -1 attacks and damage for 30 days or until a Paladin level is gained"',
   'Holy Champion':
     'Section=combat ' +
     'Note="Channel Positive Energy and Lay On Hands heal or inflict the maximum possible hit points/Using Smite Evil vs. an outsider immediately ends the use and inflicts <i>Banishment</i> effects" ' +
@@ -1532,7 +1532,7 @@ Pathfinder.FEATURES = {
     'SpellLevel=casterLevels.Paladin',
   'Smite Evil':
     'Section=combat ' +
-    'Note="Can gain +%{charismaModifier>?0} attack, inflict +%{levels.Paladin} HP, bypass DR, and gain a +%{charismaModifier>?0} deflection bonus to Armor Class vs. a chosen evil foe %{%V>1?%V+\' times\':\'once\'} per day; inflicts an additional %{levels.Paladin} HP on %2 hit if the target is %1"',
+    'Note="Can gain +%{charismaModifier>?0} attacks, inflict +%{levels.Paladin} HP, bypass DR, and gain a +%{charismaModifier>?0} deflection bonus to Armor Class vs. a chosen evil foe %{%V>1?%V+\' times\':\'once\'} per day; inflicts an additional %{levels.Paladin} HP on %2 hit if the target is %1"',
   'Spell Resistance (Companion)':SRD35.FEATURES['Spell Resistance (Companion)'],
 
   // Ranger
@@ -7326,7 +7326,7 @@ Pathfinder.classRulesExtra = function(rules, name) {
       classLevel, '=', 'source >= 20 ? 10 : 5'
     );
     rules.defineRule('combatNotes.smiteEvil',
-      classLevel, '+=', '1 + Math.floor((source - 1) / 3)'
+      classLevel, '+=', 'Math.floor((source + 2) / 3)'
     );
     rules.defineRule('combatNotes.smiteEvil.1',
       'features.Smite Evil', '?', null,
@@ -7354,10 +7354,12 @@ Pathfinder.classRulesExtra = function(rules, name) {
     rules.defineRule('features.Spell Resistance (Companion)',
       'animalCompanionFeatures.Spell Resistance (Companion)', '=', null
     );
-    rules.defineRule
-      ('magicNotes.layOnHands', classLevel, '=', 'Math.floor(source / 2)');
+    rules.defineRule('layOnHandsLevel', classLevel, '=', null);
+    rules.defineRule('magicNotes.layOnHands',
+      'layOnHandsLevel', '=', 'Math.floor(source / 2)'
+    );
     rules.defineRule('magicNotes.layOnHands.1',
-      classLevel, '=', 'Math.floor(source / 2)',
+      'layOnHandsLevel', '=', 'Math.floor(source / 2)',
       'charismaModifier', '+', null
     );
     rules.defineRule('saveNotes.divineGrace', 'charismaModifier', '=', null);
