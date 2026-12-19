@@ -100,9 +100,11 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td><b>Feature Notes</b>:       <table id="FeatureNotes" style="width:100%">
       <tr style="text-align:center">
-        <td>Aura Of Evil: Visible to <i>Detect Evil</i></td>
+        <td><i>Cruelty: 6 selections</i></td>
       </tr><tr style="text-align:center">
-        <td>Fiendish Boon: 1 selection</td>
+        <td><i>Fiendish Boon: 1 selection</i></td>
+      </tr><tr style="text-align:center">
+        <td>Aura Of Evil: Visible to <i>Detect Evil</i></td>
       </tr></table>
 </td>
     </tr></table>
@@ -196,7 +198,7 @@ var attributes = {
       <tr style="text-align:center">
         <td><i>Armor Class Modifiers: Armor: +6; Dexterity: +2; Shield: +1</i></td>
       </tr><tr style="text-align:center">
-        <td><i>Aura Of Depravity: DR 5/good</i></td>
+        <td><i>Aura Of Depravity: Has DR 5/good</i></td>
       </tr><tr style="text-align:center">
         <td><i>Constitution Hit Points Adjustment: +60</i></td>
       </tr><tr style="text-align:center">
@@ -208,31 +210,35 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Two-handed Weapon With Buckler Penalty: -1 attack</i></td>
       </tr><tr style="text-align:center">
-        <td><i>Unholy Champion: DR 10/good</i></td>
+        <td><i>Unholy Champion: Has DR 10/good</i></td>
       </tr><tr style="text-align:center">
         <td>Alignment Channel (Law): Can use Channel Energy to heal or harm lawful outsiders</td>
       </tr><tr style="text-align:center">
-        <td>Aura Of Cowardice: R10' Foes suffer -4 vs. fear and lose immunity to fear</td>
+        <td>Aura Of Cowardice: Foes within 10' suffer -4 saves vs. fear and lose immunity to fear</td>
       </tr><tr style="text-align:center">
-        <td>Aura Of Depravity: R10' Foes suffer -4 saves vs. compulsion</td>
+        <td>Aura Of Depravity: Foes within 10' suffer -4 saves vs. compulsion</td>
       </tr><tr style="text-align:center">
-        <td>Aura Of Despair (Antipaladin): R10' Foes suffer -2 on all saves</td>
+        <td>Aura Of Despair (Antipaladin): Foes within 10' suffer -2 on all saves</td>
       </tr><tr style="text-align:center">
-        <td>Aura Of Sin: Self weapons and R10' attacks are considered evil for overcoming DR</td>
+        <td>Aura Of Sin: Self weapons and ally attacks vs. foes within 10' count as evil-aligned for overcoming DR</td>
       </tr><tr style="text-align:center">
-        <td>Aura Of Vengeance: R10' May expend 2 Smite Good uses to grant Smite Good to all allies; must be used w/in 1 rd; bonuses last 1 min</td>
+        <td>Aura Of Vengeance: Can expend 2 Smite Good uses to allow allies within 10' to Smite Good; must be used before the start of the next turn, and the bonuses last for 1 min</td>
       </tr><tr style="text-align:center">
         <td>Channel Energy: Can restore 10d6 hit points or inflict the same amount (<b>save Will</b> DC 22 half) to all creatures within 30' 5 times per day</td>
       </tr><tr style="text-align:center">
+        <td>Channel Negative Energy: Can expend 2 Touch Of Corruption uses to use Channel Energy effects</td>
+      </tr><tr style="text-align:center">
         <td>Elemental Channel (Earth): Can use Channel Energy to heal or harm earth outsiders</td>
       </tr><tr style="text-align:center">
-        <td>Fiendish Weapon: May add 6 enhancements and properties to a weapon for 20 min 4/dy</td>
+        <td>Fiendish Weapon: Can bind a fiendish spirit to a weapon for 20 min 4 times per day; while bound, the weapon gains 6 benefits chosen from a +1 enhancement to attacks and damage (this stacks with an existing enhancement to a maximum of +5) or choices of <i>anarchic</i>, <i>flaming</i>, <i>flaming burst</i>, <i>keen</i>, <i>speed</i>, <i>unholy</i>, <i>vicious</i>, <i>vorpal</i>, or <i>wounding</i>; destruction a bound weapon prevents binding another and inflicts -1 attacks and damage for 30 days or until an Antialadin level is gained</td>
       </tr><tr style="text-align:center">
         <td>Lookout: When an adjacent ally also has this feat, allows taking a full-rd action or a move and standard action during the surprise round when both self and the ally can act; if only the ally can act, allows taking a surprise round action immediately after the ally</td>
       </tr><tr style="text-align:center">
-        <td>Smite Good: May gain +2 attack, +20 HP damage, bypass DR, and +2 Armor Class vs. chosen good foe (+40 HP on first hit vs. outsider, dragon, cleric, or paladin) 7/dy</td>
+        <td>Smite Good: Can gain +2 attacks, inflict +20 HP, bypass DR, and gain a +2 deflection bonus to Armor Class vs. a chosen good foe 7 times per day; inflicts an additional +20 HP on the first hit if the target is an outsider, dragon, cleric, or paladin</td>
       </tr><tr style="text-align:center">
         <td>Two-handed Weapon With Buckler Penalty: Negates shield bonus to Armor Class</td>
+      </tr><tr style="text-align:center">
+        <td>Unholy Champion: Channel Negative Energy and Touch Of Corruption heal or inflict the maximum possible hit points/Using Smite Good vs. an outsider immediately ends the use and inflicts <i>Banishment</i> effects</td>
       </tr></table>
 </td>
     </tr><tr style="text-align:center">
@@ -258,7 +264,7 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>Heart Of The Fields: May ignore fatigued or exhausted effect 1/dy</td>
       </tr><tr style="text-align:center">
-        <td>Plague Bringer: Immune to effects of disease</td>
+        <td>Plague Bringer: Has immunity to the effects of disease; can be a carrier</td>
       </tr></table>
 </td>
     </tr></table>
@@ -273,7 +279,7 @@ var attributes = {
       <td>      <table id="SpellStats" style="width:100%">
       <tr style="text-align:center">
         <td><b>Spell Slots</b>: Antipaladin1: 5; Antipaladin2: 5; Antipaladin3: 3; Antipaladin4: 3</td>
-        <td><b>Spell DC</b>: Antipaladin: 12; Cruelty: 12; Detect Good: 12; Fiendish Servant: 12; Unholy Champion: 12</td>
+        <td><b>Spell DC</b>: Antipaladin: 12; Cruelty: 12; Detect Good: 12; Unholy Champion: 12</td>
       </tr></table>
 </td>
     </tr></table>
@@ -290,8 +296,6 @@ var attributes = {
       <td>Detect Good (Detect Good1 Divi): 60' cone reveals the presence and power of good auras for concentration up to 200 min</td>
     </tr><tr style="text-align:left">
       <td>Poison (Cruelty4 Necr): Touched suffers 1d3 points of Constitution damage each rd (<b>save Fortitude</b> DC 16 ends) for 6 rd</td>
-    </tr><tr style="text-align:left">
-      <td>Summon Monster IX (Fiendish Servant9 Conj): R75' Summons 1 9th-level, 1d3 8th-level, or 1d4+1 lower-level creatures that fight foes and obey orders for 20 rd</td>
     </tr></table>
 </td>
   </tr><tr style="text-align:center">
@@ -299,21 +303,17 @@ var attributes = {
     <tr style="text-align:center">
       <td><i>Charisma Antipaladin Spell Slot Bonus: Spell level Antipaladin1, Antipaladin2</i></td>
     </tr><tr style="text-align:center">
-      <td>Channel Negative Energy: May expend 2 Touch Of Corruption uses to use Channel Energy effects</td>
+      <td>Cruelty: Touch Of Corruption also inflicts a choice of blinded for 20 rd, cursed as <i>Bestow Curse</i>, dazed for 1 rd, deafened for 20 rd, diseased as <i>Contagion</i>, exhausted, fatigued, frightened for 10 rd, nauseated for 6 rd, paralyzed for 1 rd, poisoned as <i>Poison</i>, shaken for 20 rd, sickened for 20 rd, staggered for 10 rd, stunned for 5 rd (<b>save Fortitude</b> DC 22 negates)</td>
     </tr><tr style="text-align:center">
-      <td>Cruelty: Touch Of Corruption inflicts choice of blinded for 20 rd, cursed as <i>Bestow Curse</i>, dazed for 1 rd, deafened for 20 rd, diseased as <i>Contagion</i>, exhausted, fatigued, frightened for 10 rd, nauseated for 6 rd, paralyzed for 1 rd, poisoned as <i>Poison</i>, shaken for 20 rd, sickened for 20 rd, staggered for 10 rd, stunned for 5 rd (DC 22 Fortitude negates)</td>
+      <td>Detect Good: Can use <i>Detect Good</i> effects at will</td>
     </tr><tr style="text-align:center">
-      <td>Detect Good: May use <i>Detect Good</i> effects at will</td>
-    </tr><tr style="text-align:center">
-      <td>Fiendish Servant: May use <i>Summon Monster IX</i> effects to permanently summon an advanced chaotic evil creature or fiendish animal w/SR 31</td>
+      <td>Fiendish Servant: Can permanently select a level 10 chaotic evil creature or fiendish animal with the advanced template and SR 31 that can be summoned 4 times per day; death or banishment of the servant prevents summoning another and inflicts -1 attacks and damage for 30 days or until a Antipaladin level is gained</td>
     </tr><tr style="text-align:center">
       <td>Maximize Spell: Can cast a spell using a spell slot 3 levels higher than normal to maximize all of its variable effects</td>
     </tr><tr style="text-align:center">
       <td>Shielded Caster: +4 concentration when an adjacent ally also has this feat and no shield, +5 if the ally has a buckler or light shield, or +6 if the ally has a heavy or tower shield; a foe who has Disruptive or a similar feature reduces the bonus by half</td>
     </tr><tr style="text-align:center">
-      <td>Touch Of Corruption: Touch inflicts 10d6 HP w/out provoking AOO or heals undead 12/dy</td>
-    </tr><tr style="text-align:center">
-      <td>Unholy Champion: Channel Negative Energy and Touch Of Corruption effects maximized/Smite Good inflicts <i>Banishment</i> effects</td>
+      <td>Touch Of Corruption: Touch inflicts 10d6 HP without provoking AOO 12 times per day; use on undead instead restores hit points</td>
     </tr></table>
 </td>
   </tr></table>

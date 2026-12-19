@@ -3560,7 +3560,7 @@ PFAPG.FEATURES = {
   // Divine Defender
   'Divine Armor':
     'Section=combat ' +
-    'Note="Can bind a celestial spirit to armor for %{levels.Paladin} min %{levels.Paladin>8?(levels.Paladin-1)//4+\' times\':\'once\'} per day; while bound, the armor emits light as a torch and gives %{(levels.Paladin-2)//3} benefits chosen from a sacred bonus to Armor Class of up to +%{(levels.Paladin-2)//3<?3} and the <i>champion</i>, <i>ghost touch</i>, <i>heavy fortification</i>, <i>invulnerability</i>, <i>light fortification</i>, <i>moderate fortification</i>, <i>spell resistance</i>, <i>energy resistance</i>, <i>improved energy resistance</i>, and <i>righteous</i> properties; destruction of bound armor prevents a new binding for 30 days and inflicts -1 attacks and weapon damage during that time"',
+    'Note="Can bind a celestial spirit to armor for %{levels.Paladin} min %{levels.Paladin>8?(levels.Paladin-1)//4+\' times\':\'once\'} per day; while bound, the armor emits light as a torch and gives %{(levels.Paladin-2)//3} benefits chosen from a sacred bonus to Armor Class of up to +%{(levels.Paladin-2)//3<?3} and the <i>champion</i>, <i>ghost touch</i>, <i>heavy fortification</i>, <i>invulnerability</i>, <i>light fortification</i>, <i>moderate fortification</i>, <i>spell resistance</i>, <i>energy resistance</i>, <i>improved energy resistance</i>, and <i>righteous</i> properties; destruction of bound armor prevents a new binding and inflicts -1 attacks and weapon damage for 30 days or until a Paladin level is gained"',
   'Shared Defense':
     'Section=combat ' +
     'Note="Can use a standard action and expend 1 Lay On Hands use to give a +%{levels.Paladin>=15?3:levels.Paladin>=9?2:1} sacred bonus to Armor Class and CMD%{levels.Paladin>=18?\', plus automatic stabilization, immunity to bleed damage, and 25% chance to negate sneak attacks and critical hits,\':levels.Paladin>=12?\', plus automatic stabilization and immunity to bleed damage,\':levels.Paladin>=6?\', plus automatic stabilization,\':\'\'} to allies within %{5+levels.Paladin//6*5}\' for %{charismaModifier} rd"',
@@ -3580,7 +3580,7 @@ PFAPG.FEATURES = {
     'SpellLevel=levels.Paladin',
   'Divine Holy Symbol':
     'Section=magic ' +
-    'Note="Can bind a celestial spirit to holy symbol for %{levels.Paladin} min %{levels.Paladin>8?(levels.Paladin-1)//4+\' times\':\'once\'} per day; while bound, the holy symbol emits light as a torch and gives %{(levels.Paladin-2)//3} benefits chosen from a +1 caster level to Paladin spells, +1 DC to Channel Energy used to harm undead, +1d6 to Channel Energy effects, or +1 use per day of Lay On Hands; destruction of a bound holy symbol prevents a new binding for 30 days and inflicts -1 attacks and weapon damage during that time"',
+    'Note="Can bind a celestial spirit to a holy symbol for %{levels.Paladin} min %{levels.Paladin>8?(levels.Paladin-1)//4+\' times\':\'once\'} per day; while bound, the holy symbol emits light as a torch and gives %{(levels.Paladin-2)//3} benefits chosen from a +1 caster level to paladin spells, +1 DC to Channel Energy used to harm undead, +1d6 to Channel Energy effects, or +1 use per day of Lay On Hands; destruction of a bound holy symbol prevents binding another and inflicts -1 attacks and weapon damage for 30 days or until a Paladin level is gained"',
   'Domain (Paladin)':'Section=feature Note="1 selection"',
   // Shining Knight
   "Knight's Charge":
@@ -3615,57 +3615,59 @@ PFAPG.FEATURES = {
   // Antipaladin
   'Aura Of Cowardice':
     'Section=combat ' +
-    'Note="R10\' Foes suffer -4 vs. fear and lose immunity to fear"',
+    'Note="Foes within 10\' suffer -4 saves vs. fear and lose immunity to fear"',
   'Aura Of Despair (Antipaladin)':
-    'Section=combat Note="R10\' Foes suffer -2 on all saves"',
-  'Aura Of Depravity':
-    'Section=combat,combat ' +
-    'Note=' +
-      '"DR 5/good",' +
-      '"R10\' Foes suffer -4 saves vs. compulsion"',
+    'Section=combat Note="Foes within 10\' suffer -2 on all saves"',
   'Aura Of Evil':'Section=feature Note="Visible to <i>Detect Evil</i>"',
   'Aura Of Sin':
     'Section=combat ' +
-    'Note="Self weapons and R10\' attacks are considered evil for overcoming DR"',
+    'Note="Self weapons and ally attacks vs. foes within 10\' count as evil-aligned for overcoming DR"',
+  'Aura Of Depravity':
+    'Section=combat,combat ' +
+    'Note=' +
+      '"Has DR 5/good",' +
+      '"Foes within 10\' suffer -4 saves vs. compulsion"',
   'Aura Of Vengeance':
     'Section=combat ' +
-    'Note="R10\' May expend 2 Smite Good uses to grant Smite Good to all allies; must be used w/in 1 rd; bonuses last 1 min"',
+    'Note="Can expend 2 Smite Good uses to allow allies within 10\' to Smite Good; must be used before the start of the next turn, and the bonuses last for 1 min"',
   'Channel Negative Energy':
-    'Section=magic ' +
-    'Note="May expend 2 Touch Of Corruption uses to use Channel Energy effects"',
+    'Section=combat ' +
+    'Note="Can expend 2 Touch Of Corruption uses to use Channel Energy effects"',
   'Cruelty':
-    'Section=magic ' +
-    'Note="Touch Of Corruption inflicts choice of %V (DC %{10+levels.Antipaladin//2+charismaModifier} Fortitude negates)" ' +
-    'Spells="Bestow Curse","Contagion","Poison" ' +
+    'Section=feature,magic ' +
+    'Note=' +
+      '"%V selections",' +
+      '"Touch Of Corruption also inflicts a choice of %V (save Fortitude DC %{10+levels.Antipaladin//2+charismaModifier} negates)" ' +
+    'Spells="9:Bestow Curse","9:Contagion","9:Poison" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Antipaladin',
   'Detect Good':
-    'Section=magic Note="May use <i>Detect Good</i> effects at will" ' +
+    'Section=magic ' +
+    'Note="Can use <i>Detect Good</i> effects at will" ' +
     'Spells="Detect Good" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Antipaladin',
   'Fiendish Boon':'Section=feature Note="1 selection"',
   'Fiendish Servant':
     'Section=magic ' +
-    'Note="May use <i>Summon Monster %V</i> effects to permanently summon %{levels.Antipaladin>=11 ? \'an advanced\' : \'a\'} chaotic evil creature or fiendish animal%{levels.Antipaladin>=15 ? \' w/SR \' + (levels.Antipaladin+11) : \'\'}" ' +
-    'Spells="Summon Monster IX" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=levels.Antipaladin',
+    'Note="Can permanently select a level %{(levels.Antipaladin+1)//2} chaotic evil creature or fiendish animal%{levels.Antipaladin>10?\' with the advanced template\'+(levels.Antipaladin>14?\' and SR \'+(levels.Antipaladin+11):\'\'):\'\'} that can be summoned %{levels.Antipaladin>8?(levels.Antipaladin-1)//4+\' times\':\'once\'} per day; death or banishment of the servant prevents summoning another and inflicts -1 attacks and damage for 30 days or until a Antipaladin level is gained"',
   'Fiendish Weapon':
     'Section=combat ' +
-    'Note="May add %V enhancements and properties to a weapon for %1 min %2/dy"',
-  'Plague Bringer':'Section=save Note="Immune to effects of disease"',
+    'Note="Can bind a fiendish spirit to a weapon for %{levels.Antipaladin} min %{levels.Antipaladin>8?(levels.Antipaladin-1)//4+\' times\':\'once\'} per day; while bound, the weapon gains %{(levels.Antipaladin-2)//3} benefits chosen from a +1 enhancement to attacks and damage (this stacks with an existing enhancement to a maximum of +5) or choices of <i>anarchic</i>, <i>flaming</i>, <i>flaming burst</i>, <i>keen</i>, <i>speed</i>, <i>unholy</i>, <i>vicious</i>, <i>vorpal</i>, or <i>wounding</i>; destruction a bound weapon prevents binding another and inflicts -1 attacks and damage for 30 days or until an Antialadin level is gained"',
+  'Plague Bringer':
+    'Section=save ' +
+    'Note="Has immunity to the effects of disease; can be a carrier"',
   'Smite Good':
     'Section=combat ' +
-    'Note="May gain +%{charismaModifier>?0} attack, +%{levels.Antipaladin} HP damage, bypass DR, and +%{charismaModifier>?0} Armor Class vs. chosen good foe (+%{levels.Antipaladin*2} HP on first hit vs. %1) %V/dy"',
+    'Note="Can gain +%{charismaModifier>?0} attacks, inflict +%{levels.Antipaladin} HP, bypass DR, and gain a +%{charismaModifier>?0} deflection bonus to Armor Class vs. a chosen good foe %{levels.Antipaladin>3?(levels.Antipaladin+2)//3+\' times\':\'once\'} per day; inflicts an additional +%{levels.Antipaladin} HP on the first hit if the target is an outsider, dragon, cleric, or paladin"',
   'Touch Of Corruption':
     'Section=magic ' +
-    'Note="Touch inflicts %Vd6 HP w/out provoking AOO or heals undead %1/dy"',
+    'Note="Touch inflicts %Vd6 HP without provoking AOO %{%1>1?%1+\' times\':\'once\'} per day; use on undead instead restores hit points"',
   'Unholy Champion':
-    'Section=combat,magic ' +
+    'Section=combat,combat ' +
     'Note=' +
-      '"DR 10/good",' +
-      '"Channel Negative Energy and Touch Of Corruption effects maximized/Smite Good inflicts <i>Banishment</i> effects" ' +
+      '"Has DR 10/good",' +
+      '"Channel Negative Energy and Touch Of Corruption heal or inflict the maximum possible hit points/Using Smite Good vs. an outsider immediately ends the use and inflicts <i>Banishment</i> effects" ' +
     'Spells="Banishment" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Antipaladin',
@@ -9652,6 +9654,7 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
       ('features.Stand Still', 'featureNotes.stemTheTide', '=', '1');
     // Order Of The Star
     rules.defineRule('channelLevel', 'magicNotes.calling.1', '+'. null);
+    rules.defineRule('layOnHandsLevel', 'magicNotes.calling.1', '+', null);
     rules.defineRule('magicNotes.calling',
       'magicNotes.calling.2', '=', 'source==1 ? "Channel Energy" : source==2 ? "Lay On Hands" : "Channel Energy and Lay On Hands"'
     );
@@ -9664,10 +9667,6 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
       'levels.Cleric', '+=', '1',
       'levels.Paladin', '+=', '2'
     );
-    rules.defineRule
-      ('magicNotes.layOnHands', 'magicNotes.calling.1', '+', null);
-    rules.defineRule
-      ('magicNotes.layOnHands.1', 'magicNotes.calling.1', '+', null);
     // Order Of The Sword
     rules.defineRule
       ('featCount.Order Of The Sword', 'featureNotes.mountedMastery', '=', '1');
@@ -11201,35 +11200,16 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
 
   } else if(name == 'Antipaladin') {
 
-    rules.defineRule('casterLevels.Cruelty', classLevel, '=', null);
-    rules.defineRule('casterLevels.DetectGood', classLevel, '=', null);
-    rules.defineRule('casterLevels.UnholyChampion', classLevel, '=', null);
     rules.defineRule
       ('channelLevel', classLevel, '+=', 'source>=4 ? source : null');
-    rules.defineRule('combatNotes.fiendishWeapon',
-      classLevel, '=', 'Math.floor((source - 2) / 3)'
-    );
-    rules.defineRule('combatNotes.fiendishWeapon.1', classLevel, '=', null);
-    rules.defineRule('combatNotes.fiendishWeapon.2',
-      classLevel, '=', 'Math.floor((source - 1) / 4)'
-    );
-    rules.defineRule('combatNotes.smiteGood',
-      'features.Smite Good', '?', null,
-      classLevel, '=', 'Math.floor((source + 2) / 3)'
-    );
-    rules.defineRule('combatNotes.smiteGood.1',
-      'features.Smite Good', '?', null,
-      '', '=', '"outsider, dragon, cleric, or paladin"'
-    );
     rules.defineRule('damageReduction.good',
       'combatNotes.auraOfDepravity', '^=', '5',
       'combatNotes.unholyChampion', '^=', '10'
     );
     rules.defineRule
+      ('featureNotes.cruelty', classLevel, '=', 'Math.floor(source / 3)');
+    rules.defineRule
       ('features.Channel Energy', 'features.Channel Negative Energy', '=', '1');
-    rules.defineRule('magicNotes.fiendishServant',
-      classLevel, '=', 'source>=17 ? "IX" : ["III", "IV", "V", "VI", "VII", "VIII"][Math.floor((source - 5)/ 2)]'
-    );
     rules.defineRule('magicNotes.touchOfCorruption',
       classLevel, '=', 'Math.floor(source / 2)'
     );
@@ -11243,10 +11223,10 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
       'charismaModifier', '=', 'Math.max(source, 0)'
     );
     rules.defineRule('selectableFeatureCount.Antipaladin (Fiendish Boon)',
-      classLevel, '=', 'source >= 5 ? 1 : null'
+      'featureNotes.fiendishBoon', '=', '1'
     );
     rules.defineRule('selectableFeatureCount.Antipaladin (Cruelty)',
-      classLevel, '=', 'Math.floor(source / 3)'
+      'featureNotes.cruelty', '=', null
     );
     let cruelties =
       QuilvynUtils.getKeys(rules.getChoices('selectableFeatures'), /Cruelty/).map(x => x.replace(/^.*Cruelty/, 'Cruelty'));
