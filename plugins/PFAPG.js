@@ -3674,183 +3674,201 @@ PFAPG.FEATURES = {
   'Unholy Resilience':'Section=save Note="+%V Fortitude/+%V Reflex/+%V Will"',
 
   // Ranger
-  'Adaptation':
-    'Section=feature ' +
-    'Note="May use an adaptation for %{(levels.Ranger+2)//5} favored enemy %{levels.Ranger*10} min/dy"',
-  'Aiding Attack':
-    'Section=combat ' +
-    'Note="May use Hunter\'s Trick to give an ally +2 next attack on a foe hit by self for 1 rd"',
+  // Beast Master
   'Beast Master':
-    'Section=skill ' +
-    'Note="+2 Handle Animal (companion)/+2 Wild Empathy (companion)"',
-  'Blend In':
-    'Section=skill ' +
-    'Note="May substitute Stealth for Disguise w/in favored community"',
-  'Bolster Companion':
-    'Section=companion ' +
-    'Note="May use Hunter\'s Trick to give animal companion immediate +4 Armor Class, +4 CMD, and half damage reduction when hit"',
-  'Catfall':
-    'Section=combat ' +
-    'Note="May use Hunter\'s Trick to ignore 20\' of falling damage"',
-  'Chameleon Step':
-    'Section=combat ' +
-    'Note="May use Hunter\'s Trick to move dbl speed w/out Stealth penalty"',
-  'Cunning Pantomime':
-    'Section=skill ' +
-    'Note="May use Hunter\'s Trick to communicate w/any speaking creature for 10 min; suffers -4 Bluff and Diplomacy"',
-  'Defensive Bow Stance':
-    'Section=combat ' +
-    'Note="May use Hunter\'s Trick to make a ranged attack w/out provoking AOO for 1 rd"',
-  'Deft Stand':
-    'Section=combat ' +
-    'Note="May use Hunter\'s Trick to stand up w/out provoking AOO"',
-  'Distracting Attack':
-    'Section=combat ' +
-    'Note="May use Hunter\'s Trick to inflict -2 attacks on foe for 1 rd w/a successful attack"',
-  'Dual Form Shifter':
-    'Section=feature Note="May use 2 Shifter\'s Blessings simultaneously"',
-  'Favored Community':
-    'Section=combat,feature,skill ' +
-    'Note=' +
-      '"+2 or more Initiative w/in favored community",' +
-      '"%{(levels.Ranger+2)//5} selections",' +
-      '"+2 or more Knowledge (Local), Perception, Stealth, and Survival and leaves no trail w/in favored community"',
-  'Form Of The Bear':'Section=ability Note="+%V Strength%1 in shifted form"',
-  'Form Of The Cat':
-    'Section=ability,skill ' +
-    'Note=' +
-      '"+%V Speed in shifted form",' +
-      '"+%V Acrobatics and Climb in shifted form"',
-  'Form Of The Dragon':
-    'Section=ability,combat ' +
-    'Note=' +
-      '"Fly %V\'/average in shifted form",' +
-      '"+%V Armor Class in shifted form"',
-  'Form Of The Eagle':
-    'Section=ability,skill ' +
-    'Note=' +
-     '"Fly %V\'/good in shifted form",' +
-     '"+10 Perception in shifted form"',
-  'Form Of The Jackal':
-    'Section=combat Note="May move %V speed w/out provoking AOO"',
-  'Form Of The Otter':
-    'Section=ability,skill ' +
-    'Note=' +
-      '"%V\' Swim in shifted form",' +
-      '"+%V Swim in shifted form"',
-  'Hateful Attack':
-    'Section=combat ' +
-    'Note="May use Hunter\'s Trick to dbl threat range against favored enemy for 1 rd"',
-  'Heel':
-    'Section=companion ' +
-    'Note="May use Hunter\'s Trick to move animal companion to self w/out provoking AOO in starting square"',
-  'Hobbling Attack':
-    'Section=combat ' +
-    'Note="May use Hunter\'s Trick to inflict half Speed on land for 1d4 rd with successful attack"',
-  'Horse Lord':
-    'Section=skill ' +
-    'Note="+2 Handle Animal (companion)/+2 Wild Empathy (companion)"',
-  "Hunter's Tricks":
-    'Section=feature ' +
-    'Note="May use %V selections %{levels.Ranger//2+wisdomModifier}/dy"',
+    'Section=skill Note="+2 Handle Animal and Wild Empathy with companion"',
   'Improved Empathic Link':
     'Section=companion ' +
-    'Note="May share emotions and see through animal companions\' eyes up to 1 mi"',
+    'Note="Can communicate emotions with an animal companion and use a swift action to see through its eyes when within 1 mile"',
+  'Strong Bond':
+    'Section=companion ' +
+    'Note="Has a bonding level of %{levels.Ranger} with animal companions"',
+  // Guide
   'Improved Ranger\'s Luck':
-    'Section=combat Note="Increased Ranger\'s Luck effects"',
+    'Section=combat Note="Has increased Ranger\'s Luck effects"',
   'Inspired Moment':
-    'Section=feature ' +
-    'Note="Self gains +10\' Speed, extra move, +4 Armor Class and attack, +4 ability and skill checks, and confirm crit for 1 rd %{levels.Ranger>=19 ? 2 : 1}/dy"',
-  'Invisibility Trick':
-    'Section=magic ' +
-    'Note="My cast self <i>Greater Invisibility</i> %{wisdomModifier>?1}/dy" ' +
-    'Spells="Greater Invisibility" ' +
-    'SpellAbility=Wisdom ' +
-    'SpellLevel=levels.Ranger',
-  'Master Shifter':
-    'Section=feature ' +
-    'Note="Increased Shifter\'s Blessing effects; may polymorph instead" ' +
-    'Spells="Beast Shape IV","Form Of The Dragon I" ' +
-    'SpellAbility=Wisdom ' +
-    'SpellLevel=levels.Ranger',
-  'Mounted Bond':'Section=feature Note="Has the Animal Companion feature with mount"',
-  'Push Through':
     'Section=combat ' +
-    'Note="Not slowed by difficult terrain and can move through spaces occupied by locals w/in favored community"',
-  'Quick Climb':
-    'Section=skill ' +
-    'Note="May use Hunter\'s Trick to Climb at full speed w/out penalty for 1 rd"',
-  'Quick Healing':
-    'Section=combat ' +
-    'Note="May use Hunter\'s Trick for a swift action Heal skill or a move action potion use on an adjacent unconscious ally"',
-  'Quick Swim':
-    'Section=skill Note="May use Hunter\'s Trick for full speed Swim for 1 rd"',
-  "Ranger's Counsel":
-    'Section=skill ' +
-    'Note="R30\' May use Hunter\'s Trick to give allies +2 on self choice of known skill"',
+    'Note="Can use a free action to gain +10 Speed, an extra move or swift action, +4 Armor Class and attacks, +4 ability and skill checks, and automatic critical hit confirmation until the end of the next turn %{levels.Ranger>18?\'2 times\':\'once\'} per day"',
   "Ranger's Focus":
     'Section=combat ' +
-    'Note="+%{2+2*levels.Ranger//5} attack and damage vs. target until surrenders or reduced to 0 or negative hit points %{(levels.Ranger+2)//3}/dy"',
+    'Note="Can gain +%{2+levels.Ranger//5*2} attacks and damage vs. a chosen target until it surrenders or is reduced to 0 or negative hit points %{levels.Ranger>3?(levels.Ranger+2)//3+\' times\':\'once\'} per day"',
   "Ranger's Luck":
     'Section=combat ' +
-    'Note="May gain%1 reroll attack or force foe%2 reroll %{(levels.Ranger-4)//5}/dy"',
-  'Rattling Strike':
-    'Section=combat ' +
-    'Note="May use Hunter\'s Trick to inflict shaken for 1d4 rd w/a successful attack"',
-  'Second Chance Strike':
-    'Section=combat ' +
-    'Note="May use Hunter\'s Trick to immediately reroll a melee miss w/-5 attack"',
-  "Shifter's Blessing":
-    'Section=feature ' +
-    'Note="May use %{(levels.Ranger+2)//5} selections for %{levels.Ranger+wisdomModifier} rd %{(levels.Ranger+2)//5}/dy"',
-  "Sic 'em":
-    'Section=companion ' +
-    'Note="May use Hunter\'s Trick to give animal companion an immediate attack on an adjacent foe"',
-  'Skill Sage':
-    'Section=skill ' +
-    'Note="May use Hunter\'s Trick to take the better of 2 rolls on a known skill"',
-  'Spirit Bond':
-    'Section=magic ' +
-    'Note=' +
-      '"May cast <i>Augury</i> and %{levels.Ranger//4} ranger spells w/in favored terrain 1/dy" ' +
-    'Spells="Augury" ' +
-    'SpellAbility=Wisdom ' +
-    'SpellLevel=levels.Ranger',
-  'Spiritual Bond':'Section=companion Note="R30\' Mount gains %{levels.Ranger} temporary hit points and self may take half of mount\'s damage 1/dy"',
-  "Stag's Leap":
-    'Section=skill ' +
-    'Note="May use Hunter\'s Trick to make a running jump w/out a prior move"',
-  'Strong Bond':'Section=companion Note="+3 Companion Master Level"',
-  'Surprise Shift':
-    'Section=combat ' +
-    'Note="May use Hunter\'s Trick to move 5\' w/out provoking AOO"',
-  'Tangling Attack':
-    'Section=combat ' +
-    'Note="May use Hunter\'s Trick to inflict entangled for 1 rd w/a successful attack"',
+    'Note="Can reroll an attack%{$\\"combatNotes.improvedRanger\'sLuck\\"?\' with a +4 bonus\':\'\'} or force an attacker to reroll%{$\\"combatNotes.improvedRanger\'sLuck\\"?\' with a -4 penalty\':\'\'} %{levels.Ranger>13?(levels.Ranger-4)//5+\' times\':\'once\'} per day"',
   'Terrain Bond':
     'Section=combat,skill ' +
     'Note=' +
-      '"Allies w/in sight and hearing gain +2 Initiative in favored terrain",' +
-      '"Allies w/in sight and hearing gain +2 Perception, Stealth, and Survival and leave no trail in favored terrain"',
-  'Trick Shot':
-    'Section=combat ' +
-    'Note="May use Hunter\'s Trick to ignore concealment, soft cover, and partial cover w/a ranged attack"',
-  'Uncanny Senses':
-    'Section=skill ' +
-    'Note="May use Hunter\'s Trick to gain +10 Perception for 1 rd"',
-  'Upending Strike':
-    'Section=combat ' +
-    'Note="May use Hunter\'s Trick to inflict trip w/a successful attack"',
-  'Vengeance Strike':
-    'Section=combat ' +
-    'Note="May use Hunter\'s Trick to make an immediate attack on an adjacent foe who hits an ally"',
-  'Wisdom Of The Spirits':
-    'Section=magic ' +
+      '"Allies within sight and hearing gain +2 Initiative in a favored terrain",' +
+      '"Allies within sight and hearing gain +2 Perception, Stealth, and Survival and leave no trail in a favored terrain"',
+  // Horse Lord
+  'Mounted Bond':
+    'Section=companion,skill ' +
     'Note=' +
-      '"May cast <i>Divination</i> instead of <i>Augury</i> w/in favored terrain or <i>Augury</i> in any terrain" ' +
-    'Spells="Divination" ' +
+      '"Has the Animal Companion feature with mount",' +
+      '"+2 Handle Animal and Wild Empathy with companion"',
+  'Spiritual Bond':
+    'Section=companion ' +
+    'Note="Can give mount %{levels.Ranger} temporary hit points once per day and, while they last, can decide each time it takes damage and is within 30\' to transfer half the damage to self"',
+  // Strong Bond as above
+  // Infiltrator
+  'Adaptation':
+    'Section=feature ' +
+    'Note="Can use an adaptation associated with %{levels.Ranger>7?(levels.Ranger+2)//5+\' favored enemies\':\'a favored enemy\'} for %{levels.Ranger*10} min per day in 10 min increments"',
+  // Shapeshifter
+  'Dual Form Shifter':
+    'Section=feature Note="Can use 2 Shifter\'s Blessings forms simultaneously"',
+  'Form Of The Bear':
+    'Section=ability ' +
+    'Note="+%{featureNotes.masterShifter?8:4} Strength%{featureNotes.masterShifter?\'\':\' and -10 Speed\'} in shifted form"',
+  'Form Of The Cat':
+    'Section=ability,skill ' +
+    'Note=' +
+      '"+%{featureNotes.masterShifter?20:10} Speed in shifted form",' +
+      '"+%{featureNotes.masterShifter?10:4} Acrobatics and Climb in shifted form"',
+  'Form Of The Dragon':
+    'Section=ability,combat ' +
+    'Note=' +
+      '"Has a 30\' fly Speed with average maneuverability in shifted form",' +
+      '"+%{featureNotes.masterShifter?4:2} natural armor bonus to Armor Class in shifted form"',
+  'Form Of The Eagle':
+    'Section=ability,skill ' +
+    'Note=' +
+      '"Has a 40\' fly Speed with good maneuverability in shifted form",' +
+       '"+10 Perception in shifted form"',
+  'Form Of The Jackal':
+    'Section=combat ' +
+    'Note="Can move %{featureNotes.masterShifter?\'full\':\'half\'} speed without provoking AOO in shifted form"',
+  'Form Of The Otter':
+    'Section=ability,skill ' +
+    'Note=' +
+      '"Has a %{featureNotes.masterShifter?60:30}\' swim Speed in shifted form",' +
+      '"+%{featureNotes.masterShifter?5:8} Swim in shifted form"',
+  'Master Shifter':
+    'Section=feature,magic ' +
+    'Note=' +
+      '"Has increased Shifter\'s Blessing effects",' +
+      '"Can use <i>Beast Shape IV</i> or <i>Form Of The Dragon I</i> effects instead of Shifter\'s Blessing forms" ' +
+    'Spells="Beast Shape IV","Form Of The Dragon I" ' +
     'SpellAbility=Wisdom ' +
     'SpellLevel=levels.Ranger',
+  "Shifter's Blessing":
+    'Section=feature,feature ' +
+    'Note=' +
+      '"%V selection%{levels.Ranger>7?\'s\':\'\'}",' +
+      '"Can shift form for %{levels.Ranger+wisdomModifier} rd %{levels.Ranger>7?(levels.Ranger+2)//5+\' times\':\'once\'} per day"',
+  // Skirmisher
+  'Aiding Attack':
+    'Section=combat ' +
+    'Note="Can use a Hunter\'s Trick as a free action after hitting a foe to give an ally +2 on its next attack on that foe before the start of the next turn"',
+  'Bolster Companion':
+    'Section=companion ' +
+    'Note="Can use a Hunter\'s Trick as an immediate action to give an animal companion +4 Armor Class, +4 CMD, and half damage when a foe hits it"',
+  'Catfall':
+    'Section=save ' +
+    'Note="Can use a Hunter\'s Trick as an immediate action to ignore 20\' of falling damage"',
+  'Chameleon Step':
+    'Section=combat ' +
+    'Note="Can use a Hunter\'s Trick to move double speed without a Stealth penalty"',
+  'Cunning Pantomime':
+    'Section=skill ' +
+    'Note="Can use a Hunter\'s Trick as a standard action to communicate with any speaking creature for 10 min; suffers a -4 penalty to Bluff and Diplomacy"',
+  'Defensive Bow Stance':
+    'Section=combat ' +
+    'Note="Can use a Hunter\'s Trick as a swift action to make ranged attacks without provoking AOO until the start of the next turn"',
+  'Deft Stand':
+    'Section=combat ' +
+    'Note="Can use a Hunter\'s Trick to stand without provoking AOO"',
+  'Distracting Attack':
+    'Section=combat ' +
+    'Note="Can use a Hunter\'s Trick as a free action with an attack to also inflict -2 attacks for 1 rd"',
+  'Hateful Attack':
+    'Section=combat ' +
+    'Note="Can use a Hunter\'s Trick as a free action with an attack on a favored enemy to double the weapon\'s threat range"',
+  'Heel':
+    'Section=companion ' +
+    'Note="Can use a Hunter\'s Trick as an immediate action to allow an animal companion to move to a spot adjacent to self without provoking AOO in its starting square"',
+  'Hobbling Attack':
+    'Section=combat ' +
+    'Note="Can use Hunter\'s Trick as a free action with a successful attack to also inflict half Speed on land for 1d4 rd"',
+  "Hunter's Tricks":
+    'Section=combat,feature ' +
+    'Note=' +
+      '"Can use a Hunter\'s Trick %{levels.Ranger//2+wisdomModifier} times per day",' +
+      '"%V selection%{levels.Ranger>6?\'s\':\'\'}"',
+  'Quick Climb':
+    'Section=skill ' +
+    'Note="Can use a Hunter\'s Trick to climb as a move action at full speed without penalty"',
+  'Quick Healing':
+    'Section=combat ' +
+    'Note="Can use a Hunter\'s Trick as a swift action to use Heal on an adjacent dying creature or as a move action to give a potion to an adjacent unconscious creature"',
+  'Quick Swim':
+    'Section=skill ' +
+    'Note="Can use a Hunter\'s Trick to swim as a move action at full speed without penalty"',
+  "Ranger's Counsel":
+    'Section=skill ' +
+    'Note="Can use a Hunter\'s Trick as a swift action to give allies within sight and hearing +2 on a choice of a known skill for 1 rd"',
+  'Rattling Strike':
+    'Section=combat ' +
+    'Note="Can use Hunter\'s Trick as a free action with an attack to also inflict shaken for 1d4 rd"',
+  'Second Chance Strike':
+    'Section=combat ' +
+    'Note="Can use a Hunter\'s Trick as an immediate action to reroll a melee miss with a -5 penalty"',
+  "Sic 'em":
+    'Section=companion ' +
+    'Note="Can use a Hunter\'s Trick as a swift action to give an animal companion an attack"',
+  'Skill Sage':
+    'Section=skill ' +
+    'Note="Can use a Hunter\'s Trick as a free action to take the better of 2 rolls on a known skill"',
+  "Stag's Leap":
+    'Section=skill ' +
+    'Note="Can use a Hunter\'s Trick to attempt a running jump without a 10\' move"',
+  'Surprise Shift':
+    'Section=combat ' +
+    'Note="Can use a Hunter\'s Trick as a swift action to move 5\' without provoking AOO"',
+  'Tangling Attack':
+    'Section=combat ' +
+    'Note="Can use a Hunter\'s Trick as a free action with an attack to also inflict entangled for 1 rd"',
+  'Trick Shot':
+    'Section=combat ' +
+    'Note="Can use Hunter\'s Trick as a standard action to make a ranged attack that ignores concealment, soft cover, and partial cover"',
+  'Uncanny Senses':
+    'Section=skill ' +
+    'Note="Can use a Hunter\'s Trick as an immediate action to gain +10 Perception for 1 rd"',
+  'Upending Strike':
+    'Section=combat ' +
+    'Note="Can use a Hunter\'s Trick with an attack to make a free Trip attempt if it hits"',
+  'Vengeance Strike':
+    'Section=combat ' +
+    'Note="Can use a Hunter\'s Trick as an immediate action to attack an adjacent foe who hits an ally"',
+  // Spirit Ranger
+  'Spirit Bond':
+    'Section=magic ' +
+    'Note=' +
+      '"Can cast <i>Augury</i>%{levels.Ranger>11?\' in any terrain or <i>Divination</i> when in a favored terrain\':\'\'} and %{levels.Ranger//4} ranger spell%{levels.Ranger>7?\'s\':\'\'} when in a favored terrain once each per day" ' +
+    'Spells="Augury","12:Divination" ' +
+    'SpellAbility=Wisdom ' +
+    'SpellLevel=levels.Ranger',
+  'Wisdom Of The Spirits':
+    'Section=magic Note="Has increased Spirit Bond effects"',
+  // Urban Ranger
+  'Blend In':
+    'Section=skill ' +
+    'Note="Can substitute Stealth for Disguise when in a favored community"',
+  'Favored Community':
+    'Section=combat,skill ' +
+    'Note=' +
+      '"%{combatNotes.favoredCommunity>1?\'Has \'+(combatNotes.favoredCommunity*2-1)+\' +2 Initiative bonuses distributed among %V communities\':\'+2 Initiative in a chosen community\'}",' +
+      '"%{skillNotes.favoredCommunity>1?\'Has \'+(skillNotes.favoredCommunity*2-1)+\' +2 bonuses on Knowledge (Local), Perception, Stealth, and Survival distributed among %V communities and and leaves no trail in those communities\':\'+2 Knowledge (Local), Perception, Stealth, and survival in a chosen community and leaves no tracks in that community\'}"',
+  'Invisibility Trick':
+    'Section=magic ' +
+    'Note="Can use a swift action to cast self <i>Greater Invisibility</i> %{wisdomModifier!=1?wisdomModifier+\' times\':\'once\'} per day" ' +
+    'Spells="Greater Invisibility" ' +
+    'SpellAbility=Wisdom ' +
+    'SpellLevel=levels.Ranger',
+  'Push Through':
+    'Section=combat ' +
+    'Note="Not slowed by difficult terrain and can move through spaces occupied by locals when in a favored community"',
+  'Trapfinding':Pathfinder.FEATURES.Trapfinding,
 
   // Rogue
   'Accuracy':
@@ -4959,7 +4977,7 @@ PFAPG.FEATURES = {
   'Animal Speech':
     'Section=magic ' +
     'Note=' +
-      '"May use <i>Speak With Animals</i> effects at will in favored terrain, 1/dy elsewhere" ' +
+      '"May use <i>Speak With Animals</i> effects at will in a favored terrain, 1/dy elsewhere" ' +
     'Spells="Speak With Animals" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel="levels.Nature Warden"',
@@ -4979,7 +4997,7 @@ PFAPG.FEATURES = {
     'SpellLevel="levels.Nature Warden"',
   'Companion Walk':
     'Section=companion ' +
-    'Note="May affect animal companion w/self travel and polymorph spells"',
+    'Note="May affect an animal companion w/self travel and polymorph spells"',
   'Favored Terrain':Pathfinder.FEATURES['Favored Terrain'],
   'Guarded Lands':
     'Section=feature ' +
@@ -4987,17 +5005,17 @@ PFAPG.FEATURES = {
   'Ironpaw':
     'Section=companion,magic ' +
     'Note=' +
-      '"May give animal companion DR %{$\'levels.Nature Warden\'}/cold iron/Natural weapons are considered cold iron for overcoming DR",' +
+      '"May give an animal companion DR %{$\'levels.Nature Warden\'}/cold iron/Natural weapons are considered cold iron for overcoming DR",' +
       '"May give summoned creatures DR %{$\'levels.Nature Warden\'}/cold iron/Natural weapons are considered cold iron for overcoming DR"',
   'Mystic Harmony':
     'Section=combat Note="Adds half favored terrain bonus to Armor Class"',
   'Natural Empathy':
     'Section=skill ' +
-    'Note="+%V Wild Empathy checks when in favored terrain/May use Wild Empathy to demoralize%1"',
+    'Note="+%V Wild Empathy checks when in a favored terrain/May use Wild Empathy to demoralize%1"',
   'Plant Speech':
     'Section=magic ' +
     'Note=' +
-      '"May use <i>Speak With Plants</i> effects at will in favored terrain, 1/dy elsewhere" ' +
+      '"May use <i>Speak With Plants</i> effects at will in a favored terrain, 1/dy elsewhere" ' +
     'Spells="Speak With Plants" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel="levels.Nature Warden"',
@@ -5011,7 +5029,7 @@ PFAPG.FEATURES = {
     'Note="Suffers no penalty for improvised weapon and tool use%1"',
   'Wild Stride':
     'Section=feature ' +
-    'Note="Self and animal companion may move normally through natural hazards while in favored terrain"',
+    'Note="Self and an animal companion may move normally through natural hazards while in a favored terrain"',
   'Woodforging':
     'Section=magic ' +
     'Note="May combine <i>Wood Shape</i> and <i>Ironwood</i> effects 1/dy" ' +
@@ -10654,31 +10672,19 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     };
 
     rules.defineRule('classSkills.Knowledge (Geography)',
-      classLevel, '=', 'null',
-      'druidHasKnowledgeGeography', '=', 'source==1 ? 1 : null'
+      'features.Cave Druid', '=', 'null', // recomputation trigger
+      classLevel, '=', 'dict["features.Cave Druid"] ? null : 1',
     );
-    rules.defineRule('druidHasKnowledgeGeography',
-      classLevel, '=', '1',
-      'druidFeatures.Cave Druid', '=', '0'
-    );
-    rules.defineRule('druidHasWoodlandStride',
+    rules.defineRule('druidFeatures.Woodland Stride',
       // Woodland Stride for a Jungle Druid is delayed rather than replaced
-      'jungleDruidLevel', '=', 'source>=3 ? null : 0'
+      'features.Jungle Druid', '=', 'dict["levels.Druid"]>=3 ? null : 0'
     );
     rules.defineRule('druidFeatures.A Thousand Faces',
       // Urban Druid gets ATF early
-      'urbanDruidLevel', '=', 'source>=6 ? 1 : null'
+      'features.Urban Druid', '=', 'dict["levels.Druid"]>=6 ? 1 : null'
     );
     rules.defineRule('druidFeatures.Wild Shape',
       'wildShapeLevel', '?', 'source >= 4'
-    );
-    rules.defineRule('jungleDruidLevel',
-      'druidFeatures.Jungle Druid', '?', null,
-      classLevel, '=', null
-    );
-    rules.defineRule('urbanDruidLevel',
-      'druidFeatures.Urban Druid', '?', null,
-      classLevel, '=', null
     );
     rules.defineRule
       ('selectableFeatureCount.Druid (Archetype)', classLevel, '=', '1');
@@ -11318,13 +11324,9 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     let allSkills = rules.getChoices('skills');
     for(let s in allSkills) {
       if(['Knowledge (Dungeoneering)', 'Knowledge (Geography)', 'Spellcraft'].includes(s) || s.startsWith('Profession')) {
-        rules.defineRule('rangerClassSkills.' + s,
-          'levels.Ranger', '=', '1',
-          'features.Beast Master', '=', '0'
-        );
         rules.defineRule('classSkills.' + s,
-          'levels.Ranger', '=', 'null',
-          'rangerClassSkills.' + s, '=', 'source==1 ? 1 : null'
+          'features.Beast Master', '=', 'null', // recomputation trigger
+          'levels.Ranger', '=', 'dict["features.Beast Master"] ? null : 1'
         );
       }
     }
@@ -11342,98 +11344,53 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
       'rangerFeatures.Beast Master', '?', null,
       classLevel, '=', null
     );
+    rules.defineRule
+      ('companionRangerLevel', 'companionNotes.strongBond', '+', '3');
     rules.defineRule('rangerFeatures.Animal Companion',
       'beastMasterLevel', '=', 'source>=4 ? 1 : null'
     );
-
     // Guide
-    rules.defineRule("combatNotes.ranger'sLuck.1",
-      "rangerFeatures.Ranger's Luck", '?', null,
-      classLevel, '=', '""',
-      "combatNotes.improvedRanger'sLuck", '=', '" +4"'
-    );
-    rules.defineRule("combatNotes.ranger'sLuck.2",
-      "combatNotes.ranger'sLuck.1", '=', 'source ? " -4" : ""'
-    );
-
     // Horse Lord
     rules.defineRule('rangerFeatures.Animal Companion',
-      'features.Mounted Bond', '=', '1'
+      'companionNotes.mountedBond', '=', '1'
     );
-
     // Shapeshifter
-    rules.defineRule('abilityNotes.formOfTheBear',
-      '', '=', '4',
-      'featureNotes.masterShifter', '^', '8'
-    );
-    rules.defineRule('abilityNotes.formOfTheBear.1',
-      'features.Form Of The Bear', '?', null,
-      '', '=', '" and -10 Speed"',
-      'featureNotes.masterShifter', '=', '""'
-    );
-    rules.defineRule('abilityNotes.formOfTheCat',
-      '', '=', '10',
-      'featureNotes.masterShifter', '^', '20'
-    );
-    rules.defineRule('abilityNotes.formOfTheDragon',
-      '', '=', '0',
-      'featureNotes.masterShifter', '^', '30'
-    );
-    rules.defineRule('abilityNotes.formOfTheEagle',
-      '', '=', '0',
-      'featureNotes.masterShifter', '^', '40'
-    );
-    rules.defineRule('abilityNotes.formOfTheOtter',
-      '', '=', '30',
-      'featureNotes.masterShifter', '^', '60'
-    );
-    rules.defineRule('combatNotes.formOfTheDragon',
-      '', '=', '2',
-      'featureNotes.masterShifter', '^', '4'
-    );
-    rules.defineRule('combatNotes.formOfTheJackal',
-      '', '=', '"half"',
-      'featureNotes.masterShifter', '=', '"full"'
-    );
-    rules.defineRule('skillNotes.formOfTheCat',
-      '', '=', '4',
-      'featureNotes.masterShifter', '^', '10'
-    );
-    rules.defineRule('skillNotes.formOfTheOtter',
-      '', '=', '8',
-      'featureNotes.masterShifter', 'v', '5'
+    rules.defineRule
+      ('abilityNotes.formOfTheDragon', 'featureNotes.masterShifter', '?', null);
+    rules.defineRule
+      ('abilityNotes.formOfTheEagle', 'featureNotes.masterShifter', '?', null);
+    rules.defineRule("featureNotes.shifter'sBlessing",
+      'levels.Ranger', '=', 'Math.floor((source + 2) / 5)'
     );
     rules.defineRule("selectableFeatureCount.Ranger (Shifter's Blessing)",
-      'rangerFeatures.Shapeshifter', '?', null,
-      classLevel, '=', 'Math.floor((source + 2) / 5)'
+      "featureNotes.shifter'sBlessing", '=', null
     );
-
     // Skirmisher
     rules.defineRule("featureNotes.hunter'sTricks",
       classLevel, '=', 'Math.floor((source - 3) / 2)'
     );
     rules.defineRule("selectableFeatureCount.Ranger (Hunter's Trick)",
-      'rangerFeatures.Skirmisher', '?', null,
-      classLevel, '=', 'Math.floor((source - 3) / 2)'
+      "featureNotes.hunter'sTricks", '=', null
     );
-
     // Urban Ranger
     rules.defineRule
       ('skillNotes.trapfinding', classLevel, '+=', 'Math.floor(source / 2)');
     ['Handle Animal', 'Knowledge (Nature)'].forEach(s => {
-      rules.defineRule('rangerClassSkills.' + s,
-        'levels.Ranger', '=', '1',
-        'features.Urban Ranger', '=', '0'
-      );
       rules.defineRule('classSkills.' + s,
-        'levels.Ranger', '=', 'null',
-        'rangerClassSkills.' + s, '=', 'source==1 ? 1 : null'
+        'features.Urban Ranger', '=', 'null', // recomputation trigger
+        'levels.Ranger', '=', 'dict["features.Urban Ranger"] ? null : 1'
       );
     });
     rules.defineRule
       ('classSkills.Disable Device', 'features.Urban Ranger', '=', '1');
     rules.defineRule
       ('classSkills.Knowledge (Local)', 'features.Urban Ranger', '=', '1');
+    rules.defineRule('combatNotes.favoredCommunity',
+      classLevel, '+=', 'Math.floor((source + 2) / 5)'
+    );
+    rules.defineRule('skillNotes.favoredCommunity',
+      classLevel, '+=', 'Math.floor((source + 2) / 5)'
+    );
 
   } else if(name == 'Rogue') {
 
