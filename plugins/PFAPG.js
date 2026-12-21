@@ -1903,7 +1903,7 @@ PFAPG.FEATURES = {
     'Note="2 successful attacks with claws inflict +%{eidolonDamageLight}%{animalCompanionStats.Str<10?(animalCompanionStats.Str-10)//2:animalCompanionStats.Str>11?\'+\'+(animalCompanionStats.Str-10)//2*1.5//1:\'\'} HP"',
   'Trample Evolution':
     'Section=companion ' +
-    'Note="Can make a full-round automatic overrun that inflicts %{eidolonDamageMedium}%{animalCompanionStats.Str<10?(animalCompanionStats.Str-10)//2:animalCompanionStats.Str>11?\'+\'+(animalCompanionStats.Str-10)//2*1.5//1:\'\'} HP (save Reflex DC %{10+animalCompanionStats.HD//2+(animalCompanionStats.Str-10)//2} half; a target can forego the save to make an AOO at a -4 penalty)"',
+    'Note="Can make a full-round automatic overrun that inflicts %{eidolonDamageMedium}%{animalCompanionStats.Str<10?(animalCompanionStats.Str-10)//2:animalCompanionStats.Str>11?\'+\'+(animalCompanionStats.Str-10)//2*1.5//1:\'\'} HP (save Reflex DC %{10+animalCompanionStats.HD//2+(animalCompanionStats.Str-10)//2} half; a target can forgo the save to make an AOO at a -4 penalty)"',
   'Tremorsense Evolution':
     'Section=companion Note="R30\' Can sense creatures via ground vibrations"',
   'Trip Evolution':
@@ -2151,7 +2151,7 @@ PFAPG.FEATURES = {
     'Note="Can convert energy damage to self into a single R60\' line or R30\' cone breath attack that inflicts equal HP (save Reflex DC %{10+ragePowerLevel//2+constitutionModifier} half), usable until the end of the rage, once per rage"',
   'Energy Resistance':
     'Section=save ' +
-    'Note="Has resistance %{ragePowerLevel//2>?1} to %{$\'barbarianFeatures.Energy Resistance\'} choice%{$\'barbarianFeatures.Energy Resistance\'>1?\'s\':\'\'} of acid, cold, electricty, fire, and sonic during rage"',
+    'Note="Has resistance %{ragePowerLevel//2>?1} to %{$\'barbarianFeatures.Energy Resistance\'} choice%{$\'barbarianFeatures.Energy Resistance\'>1?\'s\':\'\'} of acid, cold, electricity, fire, and sonic during rage"',
   'Greater Energy Resistance':
     'Section=save ' +
     'Note="Can reduce by half the damage from a energy type subject to Energy Resistance before applying the resistance once per rage"',
@@ -2202,7 +2202,7 @@ PFAPG.FEATURES = {
     'Note="R30\' Can use a move action to share Reckless Abandon with allies for %{charismaModifier>?1} rd during rage"',
   'Knockdown':
     'Section=combat ' +
-    'Note="Can make a Trip attack that inflicts %{strengthModifier} HP and knocks prone withoutout provoking AOO once per rage"',
+    'Note="Can make a Trip attack that inflicts %{strengthModifier} HP and knocks prone without provoking AOO once per rage"',
   'Liquid Courage':
     'Section=save ' +
     'Note="Alcohol gives +1 per drink (maximum +%{ragePowerLevel//4}) vs. mind-affecting effects during rage"',
@@ -2225,7 +2225,7 @@ PFAPG.FEATURES = {
     'Note="Can ignore hardness when attacking an object once per rage"',
   'Spirit Steed':
     'Section=combat ' +
-    'Note="Mount gains DR %{ragePowerLevel//2}/magic, and its natural weapons count as magic for overcomming DR, during rage"',
+    'Note="Mount gains DR %{ragePowerLevel//2}/magic, and its natural weapons count as magic for overcoming DR, during rage"',
   'Spirit Totem':
     'Section=combat ' +
     'Note="Adjacent spirits inflict a 20% miss chance on foes\' ranged and non-adjacent attacks during rage"',
@@ -2322,7 +2322,7 @@ PFAPG.FEATURES = {
     'Note="R30\' Can use Bardic Performance to give a weapon or a collection of 50 pieces of ammunition %{levels.Bard>8?(levels.Bard-3)//3+\' choices\':\' a choice\'} of a +1 enhancement bonus (+5 maximum) or a <i>defending</i>, <i>distance</i>, <i>ghost touch</i>, <i>keen</i>, <i>mighty cleaving</i>, <i>returning</i>, <i>shock</i>, <i>shocking burst</i>, <i>seeking</i>, <i>speed</i>, or <i>wounding</i> property; only +1 or better weapons can be given a property"',
   'Mass Bladethirst':
     'Section=skill ' +
-    'Note="R30\' Can use Bardic Performance to give an enhanement bonus to the weapons of multiple allies: +4 to 2 allies, +3 to 3 allies, +2 to 4 allies, or +1 to 5 or more allies"',
+    'Note="R30\' Can use Bardic Performance to give an enhancement bonus to the weapons of multiple allies: +4 to 2 allies, +3 to 3 allies, +2 to 4 allies, or +1 to 5 or more allies"',
   'Rallying Cry':
     'Section=skill ' +
     'Note="R30\' Can use Bardic Performance to make Intimidate checks each rd that allies can use for saves vs. fear and despair"',
@@ -2559,7 +2559,7 @@ PFAPG.FEATURES = {
   // Catastrophe Subdomain
   'Deadly Weather':
     'Section=magic ' +
-    'Note="%{levels.Cleric*5}\' radius creates a choice of rain (inflicts -4 Perception and ranged attacks), winds (inflicts -8 Fly and ranged attacks), snow (inflcits difficult terrain), or <i>Call Lightning</i> effects for %{levels.Cleric} rd per day" ' +
+    'Note="%{levels.Cleric*5}\' radius creates a choice of rain (inflicts -4 Perception and ranged attacks), winds (inflicts -8 Fly and ranged attacks), snow (inflicts difficult terrain), or <i>Call Lightning</i> effects for %{levels.Cleric} rd per day" ' +
     'Spells="Call Lightning" ' +
     'SpellAbility=Wisdom ' +
     'SpellLevel=casterLevels.Catastrophe',
@@ -2715,7 +2715,7 @@ PFAPG.FEATURES = {
   // Love Subdomain
   'Adoration':
     'Section=combat ' +
-    'Note="Can force a foe to forego an attack on self (save Will DC %{10+levels.Cleric//2+wisdomModifier} negates) %{wisdomModifier+3} times per day"',
+    'Note="Can force a foe to forgo an attack on self (save Will DC %{10+levels.Cleric//2+wisdomModifier} negates) %{wisdomModifier+3} times per day"',
   // Lust Subdomain
   'Anything To Please':
     'Section=magic ' +
@@ -2797,7 +2797,7 @@ PFAPG.FEATURES = {
   // Storms Subdomain
   'Gale Aura':
     'Section=magic ' +
-    'Note="30\' emanation inflicts loss of 5\' Steps, plus difficult terrain when approaching self, for %{levels.Cleric} rd per day"',
+    'Note="30\' emanation inflicts loss of 5\' step, plus difficult terrain when approaching self, for %{levels.Cleric} rd per day"',
   // Tactics Subdomain
   'Seize The Initiative':
     'Section=magic ' +
@@ -2907,7 +2907,7 @@ PFAPG.FEATURES = {
     'Section=feature,magic,skill ' +
     'Note=' +
       '"Can choose the Darkness Domain, but not the Air Domain or Weather Domain, for Nature Bond",' +
-      '"Cannot Wild Shape into a plant creature%{levels.Druid>9?\'/Can Wild Shape into a \'+(levels.Druid<12?\'Small to Medium\':\'Tiny to Large\')+\' ooze with immunity to poison, sneak attack, and crititcal hits\':\'\'}",' +
+      '"Cannot Wild Shape into a plant creature%{levels.Druid>9?\'/Can Wild Shape into a \'+(levels.Druid<12?\'Small to Medium\':\'Tiny to Large\')+\' ooze with immunity to poison, sneak attack, and critical hits\':\'\'}",' +
       '"Can use Wild Empathy on oozes with a -4 penalty, but not on magical beasts"',
   'Cavesense':
     'Section=skill ' +
@@ -3083,7 +3083,7 @@ PFAPG.FEATURES = {
     'Note="Can gain the ability to use <i>Speak With Animals</i> with reptiles at will and one of: 20\' climb and swim Speeds; a +2 natural armor bonus to Armor Class; Low-Light Vision and Scent; a +2 grapple CMB and a poison bite attack that inflicts 1d4 HP plus 1 point of Constitution damage per rd for 6 rd (save Fortitude DC %{10+levels.Druid//2+wisdomModifier} ends), for %{levels.Druid} min per day"',
   'Totem Transformation (Wolf)':
     'Section=magic ' +
-    'Note="Can gain the ability to use <i>Speak With Animals</i> with canines at will and one of: +20 speed; Low-Light Vision, Scent, and +4 Survival to track via scent; 1d4 HP bite attack that also inficts a +2 CMB Trip, for %{levels.Druid} min per day"',
+    'Note="Can gain the ability to use <i>Speak With Animals</i> with canines at will and one of: +20 speed; Low-Light Vision, Scent, and +4 Survival to track via scent; 1d4 HP bite attack that also inflicts a +2 CMB Trip, for %{levels.Druid} min per day"',
   'Totemic Summons':
     'Section=magic ' +
     'Note="Can cast <i>Summon Nature\'s Ally</i> to summon %V with %{levels.Druid} temporary hit points; summoning a young creature lowers the spell level by 1, summoning an advanced or giant creature raises it by 1, and summoning an advanced giant creature raises it by 2"',
@@ -3176,7 +3176,7 @@ PFAPG.FEATURES = {
     'Note="+%{(levels.Fighter-1)//4} attack and damage after moving at least 5\'"',
   'Rapid Attack':
     'Section=combat ' +
-    'Note="Can combine a move with a full-attack action by foregoing the highest bonus attack"',
+    'Note="Can combine a move with a full-attack action by forgoing the highest bonus attack"',
   'Whirlwind Blitz':
     'Section=combat ' +
     'Note="Can take a full-attack action or use Whirlwind Attack as a standard action"',
@@ -3491,7 +3491,7 @@ PFAPG.FEATURES = {
     'SpellLevel=levels.Monk',
   'Touch Of Serenity':
     'Section=combat ' +
-    'Note="Can forego attack damage to prevent a foe from attacking or spellcasting for %{1+($\'features.Monk Of The Lotus\'?levels.Monk//6:0)} rd (save Will DC %{10+level//2+wisdomModifier} negates) %{(levels.Monk||0)+(level-(levels.Monk||0))//4>1?(levels.Monk||0)+(level-(levels.Monk||0))//4+\' times\':\'once\'} per day"',
+    'Note="Can forgo attack damage to prevent a foe from attacking or spellcasting for %{1+($\'features.Monk Of The Lotus\'?levels.Monk//6:0)} rd (save Will DC %{10+level//2+wisdomModifier} negates) %{(levels.Monk||0)+(level-(levels.Monk||0))//4>1?(levels.Monk||0)+(level-(levels.Monk||0))//4+\' times\':\'once\'} per day"',
   'Touch Of Surrender':
     'Section=magic ' +
     'Note="When a self melee attack reduces the target to 0 or negative hit points, can spend 6 Ki Points to instead inflict reduction to 0 hit points, disabled, and <i>Charm Monster</i> effects with no save that last for %{levels.Monk} days; can have only 1 Touch Of Surrender active at a time" ' +
@@ -3610,7 +3610,7 @@ PFAPG.FEATURES = {
     'SpellLevel=levels.Paladin',
   'Shining Light':
     'Section=combat ' +
-    'Note="30\' emanation inflicts %{levels.Paladin//2}d6 HP and blindness for 1 rd on evil creatures, or blindess for 1d4 rd on evil outsiders, dragons, and undead (save Reflex DC %{10+levels.Paladin//2+charismaModifier} half HP only), and good creatures regain %{levels.Paladin//2}d6 hit points and gain +2 ability checks, attack, saves, and skill checks for 1 rd, %{levels.Paladin>16?(levels.Paladin-11)//3+\' times\':\'once\'} per day"',
+    'Note="30\' emanation inflicts %{levels.Paladin//2}d6 HP and blindness for 1 rd on evil creatures, or blindness for 1d4 rd on evil outsiders, dragons, and undead (save Reflex DC %{10+levels.Paladin//2+charismaModifier} half HP only), and good creatures regain %{levels.Paladin//2}d6 hit points and gain +2 ability checks, attack, saves, and skill checks for 1 rd, %{levels.Paladin>16?(levels.Paladin-11)//3+\' times\':\'once\'} per day"',
 
   // Antipaladin
   'Aura Of Cowardice':
@@ -3821,7 +3821,7 @@ PFAPG.FEATURES = {
     'Note="Can use a Hunter\'s Trick as a free action to take the better of 2 rolls on a known skill"',
   "Stag's Leap":
     'Section=skill ' +
-    'Note="Can use a Hunter\'s Trick to attempt a running jump without a 10\' move"',
+    'Note="Can use a Hunter\'s Trick as a free action to make a running jump from a standing start"',
   'Surprise Shift':
     'Section=combat ' +
     'Note="Can use a Hunter\'s Trick as a swift action to move 5\' without provoking AOO"',
@@ -3871,176 +3871,197 @@ PFAPG.FEATURES = {
   'Trapfinding':Pathfinder.FEATURES.Trapfinding,
 
   // Rogue
-  'Accuracy':
-    'Section=combat ' +
-    'Note="Suffers only half range penalty on bow and crossbow attacks"',
-  'Another Day':
-    'Section=combat ' +
-    'Note="May take 5\' step to avoid disabling damage 1/dy; staggered for 1 rd afterward"',
+  // Talents
   'Assault Leader':
     'Section=combat ' +
-    'Note="May give an immediate attack to a flanking ally after missing a flanked foe 1/dy"',
+    'Note="Can give an immediate attack to a flanking ally after missing a foe once per day"',
   'Befuddling Strike':
     'Section=combat ' +
-    'Note="Successful sneak attack target suffers -2 attacks on self for 1d4 rd"',
-  "Bravado's Blade":
-    'Section=combat ' +
-    'Note="May forego 1d6 HP sneak attack damage for Intimidate check to demoralize; may forego additional damage to gain +5 Intimidate for each 1d6 HP"',
-  'Brutal Beating':
-    'Section=combat ' +
-    'Note="May forego 1d6 HP sneak attack damage to inflict sickened for %{levels.Rogue//2} rd"',
+    'Note="Successful Sneak Attacks also inflict -2 attacks on self for 1d4 rd"',
   'Camouflage (Rogue)':
     'Section=skill ' +
-    'Note="1 min prep using local foliage gives +4 Stealth in same terrain for remainder of day (damage from area acid, cold, or fire effect ends) 1/dy"',
+    'Note="1 min process using local foliage gives +4 Stealth in terrain that matches the foliage for the remainder of the day once per day; damage from an area acid, cold, or fire effect ends"',
   'Canny Observer':
     'Section=skill ' +
-    'Note="+4 Perception (hear conversation, find concealed and secret items)"',
-  'Careful Disarm':
-    'Section=skill ' +
-    'Note="Disable Device springs trap only on fail by 10+; dbl Trap Sense bonus to avoid trap effects on failure"',
+    'Note="+4 Perception to hear conversations and to find concealed and secret items"',
   'Charmer':
     'Section=skill ' +
-    'Note="May take better of 2 Diplomacy rolls %{levels.Rogue//5+1}/dy"',
+    'Note="Can take the better of 2 Diplomacy rolls %{levels.Rogue>4?levels.Rogue//5+1+\' times\':\'once\'} per day"',
   'Coax Information':
     'Section=skill ' +
-    'Note="May use Bluff or Diplomacy instead of Intimidate to change foe attitude"',
-  'Combat Swipe':'Section=feature Note="Has Improved Steal feature"',
+    'Note="Can use Bluff or Diplomacy instead of Intimidate to change a foe\'s actions"',
+  'Combat Swipe':'Section=feature Note="Has the Improved Steal feature"',
   'Cunning Trigger':
-    'Section=combat Note="R30\' May trigger self trap w/a swift action"',
+    'Section=combat ' +
+    'Note="Can use a swift action to trigger a self trap within 30\'"',
+  'Distracting Attack (Rogue)':
+    'Section=combat ' +
+    'Note="Can forgo Sneak Attack damage to inflict flat-footed vs. a chosen ally (Uncanny Dodge negates)"',
+  'Expert Leaper':
+    'Section=skill ' +
+    'Note="Can make running jumps from a standing start/Successful DC 15 Acrobatics negates 20\' of damage from deliberate falls"',
+  'Fast Fingers':
+    'Section=skill ' +
+    'Note="Can take the better of 2 Sleight Of Hand rolls %{levels.Rogue>4?levels.Rogue//5+1+\' times\':\'once\'} per day"',
+  'Fast Getaway':
+    'Section=combat,skill ' +
+    'Note=' +
+      '"Can make an immediate %{speed}\' withdraw after a successful Sneak Attack",' +
+      '"Can make an immediate %{speed}\' withdraw after a successful Sleight Of Hand"',
+  'Fast Picks':
+    'Section=skill ' +
+    'Note="Can use a standard action to open a lock using Disable Device"',
+  'Follow Clues':'Section=skill Note="Can use Perception to follow tracks"',
+  'Guileful Polyglot':'Section=skill Note="+%V Language Count"',
+  'Hard To Fool':
+    'Section=skill ' +
+    'Note="Can take the better of 2 Sense Motive rolls %{levels.Rogue>4?levels.Rogue//5+1+\' times\':\'once\'} per day"',
+  'Honeyed Words':
+    'Section=skill ' +
+    'Note="Can take the better of 2 Bluff rolls %{levels.Rogue>4?levels.Rogue//5+1+\' times\':\'once\'} per day"',
+  'Lasting Poison':
+    'Section=combat ' +
+    'Note="Can apply a poison to a weapon to last for 2 successful attacks; the targets gain +2 on their saves against it"',
+  'Nimble Climber':
+    'Section=skill ' +
+    'Note="Can avoid a fall after a failed Climb check with a successful DC +10 Climb check"',
+  'Offensive Defense':
+    'Section=combat ' +
+    'Note="Successful Sneak Attack gives self a +%{sneakAttack} dodge bonus to Armor Class for 1 rd"',
+  'Peerless Maneuver':
+    'Section=skill ' +
+    'Note="Can take the better of 2 Acrobatics rolls %{levels.Rogue>4?levels.Rogue//5+1+\' times\':\'once\'} per day"',
+  'Positioning Attack':
+    'Section=combat ' +
+    'Note="Can move 30\' without provoking AOO after a successful melee attack once per day, ending adjacent to the same foe"',
+  'Powerful Sneak':
+    'Section=combat ' +
+    'Note="During a full attack action, can suffer -2 attacks to treat 1s as %{combatNotes.deadlySneak?3:2}s on Sneak Attack damage rolls"',
+  'Quick Disguise':
+    'Section=skill ' +
+    'Note="Reduces the time needed to create an effective disguise to a full-rd action for minor details, or 1 min per change in gender, race, age, and size"',
+  'Quick Trapsmith':
+    'Section=skill ' +
+    'Note="Can set a CR %{levels.Rogue//2} trap as a full-rd action"',
+  'Snap Shot':
+    'Section=combat ' +
+    'Note="Can treat Initiative rolls as 20s to make ranged attacks during the surprise round"',
+  "Sniper's Eye":
+    'Section=combat ' +
+    'Note="Can inflict ranged Sneak Attack damage on concealed foes within 30\'"',
+  'Strong Impression':
+    'Section=feature Note="Has the Intimidating Prowess feature"',
+  'Survivalist':'Section=skill Note="Heal and Survival are class skills"',
+  'Swift Poison':
+    'Section=combat Note="Can apply poison to a weapon as a move action"',
+  // Advanced Talents
+  'Another Day':
+    'Section=combat ' +
+    'Note="Can take a 5\' step to avoid damage that would reduce hit points to 0 or negative once per day, suffering staggered for 1 rd afterward"',
+  'Deadly Cocktail':
+    'Section=combat ' +
+    'Note="Can apply 2 different poisons or 2 doses of 1 poison, giving a +2 save DC and +50% frequency, to a weapon at once"',
+  'Deadly Sneak':'Section=combat Note="Has increased Powerful Sneak effects"',
+  'Entanglement Of Blades':
+    'Section=combat ' +
+    'Note="Successful Sneak Attack prevents the target from taking a 5\' step until the start of the next turn"',
+  'Fast Tumble':
+    'Section=skill ' +
+    'Note="Suffers no Acrobatics penalty to move at full Speed through a threatened square without provoking an AOO"',
+  'Frugal Trapsmith':
+    'Section=skill Note="Can construct traps for 75% of the normal cost"',
+  "Hunter's Surprise":
+    'Section=combat ' +
+    'Note="Can add Sneak Attack damage to successful attacks on an adjacent foe until the end of the next turn once per day"',
+  'Knock-Out Blow':
+    'Section=combat ' +
+    'Note="Can forgo Sneak Attack damage to inflict unconsciousness for 1d4 rd (save Fortitude DC %{10+levels.Rogue//2+intelligenceModifier} inflicts staggered for 1 rd) once per day"',
+  'Master Of Disguise':
+    'Section=skill Note="Can gain +10 Disguise once per day"',
+  'Redirect Attack':
+    'Section=combat ' +
+    'Note="Can use a free action to redirect a successful attack on self into a new attack on an adjacent creature once per day"',
+  'Stealthy Sniper':
+    'Section=skill Note="Reduces the sniping Stealth penalty to -10"',
+  'Thoughtful Reexamining':
+    'Section=skill ' +
+    'Note="Can reroll Knowledge, Perception, or Sense Motive once per day"',
+  // Acrobat
+  'Expert Acrobat':
+    'Section=skill ' +
+    'Note="Suffers no armor penalty to Acrobatics, Climb, Fly, Sleight Of Hand, or Stealth in light armor/+2 Acrobatics and Fly when wearing no armor"',
+  'Second Chance (Rogue)':
+    'Section=skill ' +
+    'Note="Can reroll Acrobatics, Climb, or Fly with a -5 penalty %{levels.Rogue>5?levels.Rogue//3+\' times\':\'once\'} per day"',
+  // Burglar
+  'Careful Disarm':
+    'Section=skill ' +
+    'Note="Disable Device springs a trap only on a failure by 10 or more, and a failure allows a +%{saveNotes.trapSense*2} bonus to avoid trap effects"',
+  'Distraction (Rogue)':
+    'Section=skill ' +
+    'Note="Can use Bluff vs. Sense Motive to avoid detection after a failed Stealth"',
+  // Cutpurse
+  'Measure The Mark':
+    'Section=skill ' +
+    'Note="Knows the target\'s Perception roll before a Sleight Of Hand attempt and can attempt Bluff vs. Sense Motive to avoid detection after aborting Sleight Of Hand"',
+  'Stab And Grab':
+    'Section=combat ' +
+    'Note="Successful attack with Sneak Attack or before the target acts in the surprise rd allows using Sleight Of Hand to steal from the target and inflicts -5 Perception to notice the theft"',
+  // Investigator
+  'Follow Up':
+    'Section=skill ' +
+    'Note="Can roll 2 Diplomacy checks to gather information, gaining info from both"',
+  // Poisoner
+  'Master Poisoner':
+    'Section=skill ' +
+    'Note="+%{levels.Rogue//2} Craft (Alchemy) with poisons and can use Craft (Alchemy) and 1 hr lab work to change the type of a poison"',
+  'Poison Use':Pathfinder.FEATURES['Poison Use'],
+  // Rake
+  "Bravado's Blade":
+    'Section=combat ' +
+    'Note="Can forgo 1d6 HP of Sneak Attack damage to make an Intimidate check to demoralize; can forgo additional damage to gain +5 on the check for each 1d6 HP"',
+  "Rake's Smile":'Section=skill Note="+%V Bluff/+%V Diplomacy"',
+  // Scout
+  "Scout's Charge":
+    'Section=combat ' +
+    'Note="Charge inflicts Sneak Attack damage (Uncanny Dodge negates)"',
+  'Skirmisher (Rogue)':
+    'Section=combat ' +
+    'Note="First attack after a 10\' move inflicts Sneak Attack damage (Uncanny Dodge negates)"',
+  // Sniper
+  'Accuracy':
+    'Section=combat ' +
+    'Note="Reduces the range penalty on bow and crossbow attacks by half"',
+  'Deadly Range':
+    'Section=combat ' +
+    'Note="+%{levels.Rogue//3*10}\' maximum range for Sneak Attack"',
+  // Spy
+  // Poison Use as above
+  'Skilled Liar':'Section=skill Note="+%{levels.Rogue//2>?1} Bluff to deceive"',
+  // Swashbuckler
   'Daring':
     'Section=save,skill ' +
     'Note=' +
       '"+%{levels.Rogue//3} vs. fear",' +
       '"+%V Acrobatics"',
-  'Deadly Cocktail':
-    'Section=combat ' +
-    'Note="May apply 2 different poisons or 2 doses of 1 poison (+2 save DC, +50% frequency) to a weapon at once"',
-  'Deadly Range':
-    'Section=combat Note="+%{levels.Rogue//3*10}\' ranged sneak attack"',
-  'Deadly Sneak':
-    'Section=combat ' +
-    'Note="During a full-attack action, may suffer -2 attack to treat sneak attack damage 1s and 2s as 3s"',
-  'Distracting Attack (Rogue)':
-    'Section=combat ' +
-    'Note="May forego sneak attack damage to inflict flat-footed vs. chosen ally (Uncanny Dodge negates)"',
-  'Distraction (Rogue)':
-    'Section=skill ' +
-    'Note="May use Bluff vs. Sense Motive to avoid detection after a failed Stealth attempt"',
-  'Entanglement Of Blades':
-    'Section=combat ' +
-    'Note="Successful sneak attack prevents foe 5\' step for 1 rd"',
-  'Expert Acrobat':
-    'Section=skill ' +
-    'Note="Suffers no light armor Acrobatics, Climb, Fly, Sleight Of Hand, or Stealth penalties/+2 Acrobatics and Fly in no armor"',
-  'Expert Leaper':
-    'Section=skill ' +
-    'Note="Always gains running start benefit on jumps/Successful DC 15 Acrobatics negates 20\' damage on deliberate falls"',
-  'Fast Fingers':
-    'Section=skill ' +
-    'Note="May take better of 2 Sleight Of Hand rolls %{levels.Rogue//5+1}/dy"',
-  'Fast Getaway':
-    'Section=combat ' +
-    'Note="May make an immediate %{speed}\' withdraw after a successful sneak attack or Sleight Of Hand"',
-  'Fast Picks':
-    'Section=skill ' +
-    'Note="May use Disable Device to open a lock as a standard action"',
-  'Fast Tumble':
-    'Section=skill ' +
-    'Note="Suffers no Acrobatics penalty to move through a threatened square w/out AOO"',
-  'Follow Clues':'Section=skill Note="May use Perception to follow tracks"',
-  'Follow Up':
-    'Section=skill ' +
-    'Note="May roll 2 Diplomacy (gather information) checks, gaining info from both"',
-  'Frightening':
-    'Section=skill ' +
-    'Note="Shaken condition from successful Intimidate lasts +1 rd; may inflict frightened for 1 rd instead of shaken for 4+ rd"',
-  'Frugal Trapsmith':'Section=feature Note="May construct traps for 75% cost"',
-  'Guileful Polyglot':'Section=skill Note="+%V Language Count"',
-  'Hard To Fool':
-    'Section=skill ' +
-    'Note="May take better of 2 Sense Motive rolls %{levels.Rogue//5+1}/dy"',
-  'Honeyed Words':
-    'Section=skill ' +
-    'Note="May take better of 2 Bluff rolls %{levels.Rogue//5+1}/dy"',
-  "Hunter's Surprise":
-    'Section=combat ' +
-    'Note="May add sneak attack damage to successful attacks on an adjacent foe for 1 rd 1/dy"',
-  'Knock-Out Blow':
-    'Section=combat ' +
-    'Note="May forego sneak attack damage to inflict unconscious for 1d4 rd (DC %{10+levels.Rogue//2+intelligenceModifier} Fortitude staggered 1 rd) 1/dy"',
-  'Lasting Poison':
-    'Section=combat ' +
-    'Note="May apply poison to last 2 attacks; targets gain +2 save"',
   'Martial Training':
     'Section=feature,feature ' +
     'Note=' +
-      '"1 Combat Feat (Martial Weapon Proficiency)",' +
-      '"May choose Combat Trick rogue talent twice"',
-  'Master Of Disguise':'Section=skill Note="May gain +10 Disguise 1/dy"',
-  'Master Poisoner':
+      // TODO: does randomize work with this?
+      '"+1 Fighter Feat (Martial Weapon Proficiency)",' +
+      '"Can choose the Combat Trick rogue talent twice"',
+  // Thug
+  'Brutal Beating':
+    'Section=combat ' +
+    'Note="Can forgo 1d6 HP Sneak Attack damage to inflict sickened for %{levels.Rogue//2} rd"',
+  'Frightening':
     'Section=skill ' +
-    'Note="+%{levels.Rogue//2} Craft (Alchemy) (poisons)/May use Craft (Alchemy) and 1 hr lab work to change type of poison"',
-  'Measure The Mark':
-    'Section=skill ' +
-    'Note="Knows target Perception roll before Sleight Of Hand attempt; may make Bluff vs. Sense Motive to avoid detection after aborting Sleight Of Hand"',
-  'Nimble Climber':
-    'Section=skill ' +
-    'Note="Successful DC +10 Climb check after failed Climb avoids falling"',
-  'Offensive Defense':
-    'Section=combat ' +
-    'Note="Successful sneak attack gives self +%{sneakAttack} Armor Class for 1 rd"',
-  'Peerless Maneuver':
-    'Section=skill ' +
-    'Note="May take better of 2 Acrobatics rolls %{levels.Rogue//5+1}/dy"',
-  // Poison Use in Pathfinder
-  'Positioning Attack':
-    'Section=combat ' +
-    'Note="May move 30\' w/out provoking AOO after a successful melee attack, ending adjacent to the same foe, 1/dy"',
-  'Powerful Sneak':
-    'Section=combat ' +
-    'Note="During a full-attack action, may suffer -2 attack to treat sneak attack damage 1s as 2s"',
-  'Quick Disguise':
-    'Section=skill ' +
-    'Note="Reduces the time needed to create an effective disguise"',
-  'Quick Trapsmith':
-    'Section=skill ' +
-    'Note="May set CR %{levels.Rogue//2} trap as a full-round action"',
-  "Rake's Smile":'Section=skill Note="+%V Bluff/+%V Diplomacy"',
-  'Redirect Attack':
-    'Section=combat ' +
-    'Note="May redirect successful attack on self to a new attack on an adjacent creature 1/dy"',
-  "Scout's Charge":
-    'Section=combat ' +
-    'Note="Charge attack inflicts sneak attack damage (Uncanny Dodge negates)"',
-  'Second Chance (Rogue)':
-    'Section=skill ' +
-    'Note="May make -5 reroll on Acrobatics, Climb, or Fly %{levels.Rogue//3}/dy"',
-  'Skilled Liar':'Section=skill Note="+%{levels.Rogue//2>?1} Bluff (deceive)"',
-  'Skirmisher (Rogue)':
-    'Section=combat ' +
-    'Note="First attack after 10\' move inflicts sneak attack damage (Uncanny Dodge negates)"',
-  'Snap Shot':
-    'Section=combat ' +
-    'Note="May make a ranged attack at Initiative 20 during the surprise round"',
-  "Sniper's Eye":
-    'Section=combat ' +
-    'Note="R30\' May inflict ranged sneak attack damage on concealed foes"',
-  'Stab And Grab':
-    'Section=combat ' +
-    'Note="Successful attack with sneak attack or before target acts in the surprise rd inflicts -5 Perception vs. Sleight Of Hand to steal from target"',
-  'Stealthy Sniper':
-    'Section=combat Note="Reduces sniping Stealth penalty to -10"',
-  'Strong Impression':'Section=feature Note="Has Intimidating Prowess feature"',
-  'Survivalist':
-    'Section=skill Note="Heal is a class skill/Survival is a class skill"',
-  'Swift Poison':
-    'Section=combat Note="May apply poison to a weapon as a move action"',
-  'Thoughtful Reexamining':
-    'Section=skill ' +
-    'Note="May reroll Knowledge, Perception, or Sense Motive 1/dy"',
+    'Note="Foes\' shaken condition from a successful Intimidate lasts +1 rd; can inflict frightened for 1 rd instead of shaken for 4 or more rd"',
+  // Trapsmith
+  // Careful Disarm as above
   'Trap Master':
     'Section=skill ' +
-    'Note="May bypass a trap on any successful Disable Device/May change which creatures can safely pass a magical trap"',
+    'Note="Can bypass a trap with any successful Disable Device check and change which creatures can safely pass a magical trap"',
 
   // Sorcerer
   'Aquatic Adaptation (Sorcerer)':
@@ -5130,7 +5151,7 @@ PFAPG.FEATURES = {
     'Section=combat Note="Has claws that inflict 1d%{size==\'Small\'?3:4} HP"',
   'Aspect Of The Beast (Night Senses)':'Section=feature Note="%V"',
   "Aspect Of The Beast (Predator's Leap)":
-    'Section=skill Note="Can make a running jump from a standing start"',
+    'Section=skill Note="Can make running jumps from a standing start"',
   'Aspect Of The Beast (Wild Instinct)':
     'Section=combat,skill ' +
     'Note=' +
@@ -5518,7 +5539,7 @@ PFAPG.FEATURES = {
     'Note="Can use an immediate reaction with a shield to give an adjacent ally a +2 shield bonus to Armor Class"',
   'Second Chance':
     'Section=combat ' +
-    'Note="Can forego the additional attacks of a full-attack action to reroll a miss on the first attack"',
+    'Note="Can forgo the additional attacks of a full-attack action to reroll a miss on the first attack"',
   'Selective Spell':
     'Section=magic ' +
     // Can't incorporate ability modifier value, since feat can be applied to
@@ -5565,7 +5586,7 @@ PFAPG.FEATURES = {
     'Note="Can cast a damaging spell using a spell slot 2 levels higher than normal to have it also inflict sickened for a number of rd equal to the spell level (<b>save</b> negates&mdash;the spell save if it allows one and Fortitude otherwise)"',
   'Sidestep':
     'Section=combat ' +
-    'Note="Can move 5\' after a foe miss, staying within its threatened area, without provoking AOO%{combatNotes.improvedSidestep?\'\':\\"; requires foregoing a 5\' step or subtracting 5\' from movement during the next turn\\"}"',
+    'Note="Can move 5\' after a foe miss, staying within its threatened area, without provoking AOO%{combatNotes.improvedSidestep?\'\':\\"; requires forgoing a 5\' step or subtracting 5\' from movement during the next turn\\"}"',
   'Smash':
     'Section=ability,combat ' +
     'Note=' +
@@ -6086,7 +6107,7 @@ PFAPG.SPELLS = {
     'School="Enchantment (Compulsion) [Fear,Language-Dependent,Mind-Affecting]" ' +
     'Level=Inquisitor5 ' +
     'Description=' +
-      '"R%{100+lvl*10}\' Causes %{lvl} targets in a 15\' radius to cower with fear for %{lvl} rd (save Will ech rd ends after inflicting shaken for 1 rd%{deity != \'None\' ? \'; worshipers of \' + deity + \' have a -2 penalty on the saves\' : \'\'})"',
+      '"R%{100+lvl*10}\' Causes %{lvl} targets in a 15\' radius to cower with fear for %{lvl} rd (save Will each rd ends after inflicting shaken for 1 rd%{deity != \'None\' ? \'; worshipers of \' + deity + \' have a -2 penalty on the saves\' : \'\'})"',
   'Challenge Evil':
     'School="Enchantment (Compulsion) [Mind-Affecting]" ' +
     'Level=P1 ' +
@@ -11414,16 +11435,10 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
       rules.defineRule
         ('rogueFeatures.' + f, 'rogueHas' + f.replaceAll(/ /g, ''), '?', null);
     });
-    rules.defineRule
-      ('features.Improved Steal', 'featureNotes.combatSwipe', '=', '1');
-    rules.defineRule('features.Intimidating Prowess',
-      'featureNotes.strongImpression', '=', '1'
-    );
     rules.defineRule('skillNotes.guilefulPolyglot',
       '', '=', '2',
       'skills.Linguistics', '+', '2'
     );
-
     // Acrobat
     rules.defineRule('skillModifier.Acrobatics',
       'skillNotes.expertAcrobat.1', '+', null,
@@ -11442,18 +11457,16 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
       ('skillModifier.Stealth', 'skillNotes.expertAcrobat.1', '+', null);
     rules.defineRule('skillNotes.expertAcrobat.1',
       'skillNotes.expertAcrobat', '?', null,
-      'armorWeight', '?', 'source==1',
-      'skillNotes.armorSkillCheckPenalty', '=', null
+      'armorWeight', '?', 'source=="Light"',
+      'skillNotes.armorSkillCheckPenalty', '=', '-source'
     );
     rules.defineRule('skillNotes.expertAcrobat.2',
       'skillNotes.expertAcrobat', '?', null,
-      'armorWeight', '=', 'source==0 ? 2 : null'
+      'armor', '=', 'source=="None" ? 2 : null'
     );
-
     // Rake
     rules.defineRule
       ("skillNotes.rake'sSmile", classLevel, '=', 'Math.floor(source / 3)');
-
     // Spy
     rules.defineRule('levelsUntilPoisonUse',
       'rogueFeatures.Poisoner', '=', '1',
@@ -11462,10 +11475,9 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     );
     rules.defineRule
       ('rogueFeatures.Poison Use', 'levelsUntilPoisonUse', '?', 'source<=0');
-
     // Swashbucker
     rules.defineRule
-      ('featCount.Combat', 'featureNotes.martialTraining', '+=', '1');
+      ('featCount.Fighter', 'featureNotes.martialTraining', '+=', '1');
     rules.defineRule
       ('skillNotes.daring', classLevel, '=', 'Math.floor(source / 3)');
 
