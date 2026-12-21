@@ -1584,7 +1584,7 @@ Pathfinder.FEATURES = {
     'Section=combat ' +
     'Note="Sneak Attack inflicts %{combatNotes.sneakAttack} HP bleed each rd; magical healing or a DC 15 Heal ends"',
   'Feat (Rogue)':'Section=feature Note="+1 General Feat"',
-  'Combat Trick':'Section=feature Note="+1 Fighter Feat"',
+  'Combat Trick':'Section=feature Note="+%V Fighter Feat"',
   'Crippling Strike':SRD35.FEATURES['Crippling Strike'],
   'Defensive Roll':SRD35.FEATURES['Defensive Roll'],
   'Dispelling Attack':
@@ -1617,7 +1617,7 @@ Pathfinder.FEATURES = {
     'Note="Can gain %{(rogueFeatures.Resiliency?levels.Rogue:0)+(shadowdancerFeatures.Resiliency?levels.Shadowdancer:0)} temporary hit points for 1 min when reduced to negative hit points once per day"',
   'Rogue Crawl':
     'Section=ability ' +
-    'Note="Has a %{speed//2}\' crawl Speed and can take a 5\' Step while crawling"',
+    'Note="Has a %{speed//2}\' crawl Speed and can take a 5\' step while crawling"',
   'Rogue Talents':
     'Section=feature ' +
     'Note="%V selection%{featureNotes.rogueTalents>1?\'s\':\'\'}"',
@@ -2673,7 +2673,7 @@ Pathfinder.FEATURES = {
   'Stealthy':'Section=skill Note="+%V Escape Artist/+%1 Stealth"',
   'Step Up':
     'Section=combat ' +
-    'Note="Can follow a foe\'s 5\' step; requires foregoing a 5\' step or subtracting 5\' from movement during the next turn"',
+    'Note="Can follow a foe\'s 5\' step; requires forgoing a 5\' step or subtracting 5\' from movement during the next turn"',
   'Still Spell':SRD35.FEATURES['Still Spell'],
   'Strike Back':
     'Section=combat ' +
@@ -7440,9 +7440,11 @@ Pathfinder.classRulesExtra = function(rules, name) {
     );
     rules.defineRule('combatNotes.sneakAttack', 'sneakAttack', '=', null);
     rules.defineRule('featCount.Fighter',
-      'featureNotes.combatTrick', '+=', '1',
+      'featureNotes.combatTrick', '+=', null,
       'featureNotes.weaponTraining(Rogue)', '+=', '1'
     );
+    rules.defineRule
+      ('featureNotes.combatTrick', 'rogueFeatures.Combat Trick', '=', null);
     rules.defineRule
       ('features.Weapon Finesse', 'featureNotes.finesseRogue', '=', '1');
     rules.defineRule('featureNotes.rogueTalents',
