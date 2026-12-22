@@ -3630,7 +3630,7 @@ Pathfinder.SPELLS = {
     SRD35.SPELLS.Blasphemy + ' ' +
     // Significant changes to Description
     'Description=' +
-      '"Inflicts on nonevil creatures within 40\' a set of effects: banishment for 24 hr on extraplanar creatures (save Will -4 negates); killed or destroyed on creatures with up to %{lvl-10} HD (save Will inflicts 3d6+%{lvl<?25} HP); paralyzed for 1d10 min on creatures with up to %{lvl-5} HD (save Will inflicts paralyzed for 1 rd); -2d6 Strength for 2d4 rd on creatures with up to %{lvl-1} HD (save Will half); dazed for 1 rd on creatures with up to %{lvl} HD (save Will negates)"',
+      '"Inflicts on nonevil creatures within 40\' a set of effects: banishment for 24 hr on extraplanar creatures (save Will with a -4 penalty negates); killed or destroyed on creatures with up to %{lvl-10} HD (save Will inflicts 3d6+%{lvl<?25} HP); paralyzed for 1d10 min on creatures with up to %{lvl-5} HD (save Will inflicts paralyzed for 1 rd); -2d6 Strength for 2d4 rd on creatures with up to %{lvl-1} HD (save Will half); dazed for 1 rd on creatures with up to %{lvl} HD (save Will negates)"',
   'Bleed':
     'School=Necromancy ' +
     'Level=C0,S0,W0 ' +
@@ -3681,7 +3681,7 @@ Pathfinder.SPELLS = {
     .replace(',Blackguard1', ''),
   'Chain Lightning':
     SRD35.SPELLS['Chain Lightning']
-    .replace('save Reflex', 'save Reflex (DC -2)')
+    .replace('save Reflex', 'save Reflex -2')
     .replace('and half as much to', '(save Reflex half) and'),
   'Changestaff':null,
   'Chaos Hammer':
@@ -3879,7 +3879,7 @@ Pathfinder.SPELLS = {
     SRD35.SPELLS.Dictum + ' ' +
     // Significant changes to Description
     'Description=' +
-      '"Inflicts on nonlawful creatures within 40\' a set of effects: banishment for 24 hr (save Will -4 negates) on extraplanar creatures; killed or destroyed on creatures with up to %{lvl-10} HD (save Will inflicts 3d6+%{lvl<?25} HP); paralyzed for 1d10 min on creatures with up to %{lvl-5} HD (save Will inflicts paralyzed for 1 rd); staggered for 2d4 rd on creatures with up to %{lvl-1} HD (save Will inflicts staggered for 1d4 rd); deafened for 1d4 rd on creatures with up to %{lvl} HD (save Will negates)"',
+      '"Inflicts on nonlawful creatures within 40\' a set of effects: banishment for 24 hr (save Will with a -4 penalty negates) on extraplanar creatures; killed or destroyed on creatures with up to %{lvl-10} HD (save Will inflicts 3d6+%{lvl<?25} HP); paralyzed for 1d10 min on creatures with up to %{lvl-5} HD (save Will inflicts paralyzed for 1 rd); staggered for 2d4 rd on creatures with up to %{lvl-1} HD (save Will inflicts staggered for 1d4 rd); deafened for 1d4 rd on creatures with up to %{lvl} HD (save Will negates)"',
   'Dimension Door':
     SRD35.SPELLS['Dimension Door']
     .replace('Assassin4,', ''),
@@ -4217,7 +4217,7 @@ Pathfinder.SPELLS = {
     SRD35.SPELLS['Holy Word'] + ' ' +
     // Significant changes to Description
     'Description=' +
-      '"Inflicts on nongood creatures within 40\' a set of effects: banishment for 24 hr (save Will -4 negates) on extraplanar creatures; killed or destroyed on creatures with up to %{lvl-10} HD (save Will inflicts 3d6+%{lvl<?25} HP; paralyzed for 1d10 min on creatures with up to %{lvl-5} HD (save Will inflicts paralyzed for 1 rd); blinded for 2d4 rd on creatures with up to %{lvl-1} HD (save Will inflicts blinded for 1d4 rd); deafened for 1d4 rd on creatures with up to %{lvl} HD (save negates)"',
+      '"Inflicts on nongood creatures within 40\' a set of effects: banishment for 24 hr (save Will with a -4 penalty negates) on extraplanar creatures; killed or destroyed on creatures with up to %{lvl-10} HD (save Will inflicts 3d6+%{lvl<?25} HP; paralyzed for 1d10 min on creatures with up to %{lvl-5} HD (save Will inflicts paralyzed for 1 rd); blinded for 2d4 rd on creatures with up to %{lvl-1} HD (save Will inflicts blinded for 1d4 rd); deafened for 1d4 rd on creatures with up to %{lvl} HD (save negates)"',
   'Horrid Wilting':null,
   'Hypnotic Pattern':null,
   'Hypnotism':null,
@@ -4345,7 +4345,7 @@ Pathfinder.SPELLS = {
     SRD35.SPELLS["Mage's Disjunction"] + ' ' +
     // Significant changes to Description
     'Description=' +
-      '"R%{25+lvl//2*5}\' 40\' radius dispels spells and spell-like effects, disenchants magic items (save Will negates) for %{lvl} min, and gives a %{lvl}% chance to destroy antimagic fields; targeting a single magic item destroys it (save Will -5 negates); targeting an artifact has a %{lvl}% chance of success, permanently strips self of spellcasting abilities (save Will DC 25 negates), and is likely to attract the attention of a powerful being"',
+      '"R%{25+lvl//2*5}\' 40\' radius dispels spells and spell-like effects, disenchants magic items (save Will negates) for %{lvl} min, and gives a %{lvl}% chance to destroy antimagic fields; targeting a single magic item destroys it (save Will with a -5 penalty negates); targeting an artifact has a %{lvl}% chance of success, permanently strips self of spellcasting abilities (save Will DC 25 negates), and is likely to attract the attention of a powerful being"',
   "Mage's Faithful Hound":null,
   "Mage's Lucubration":null,
   "Mage's Magnificent Mansion":null,
@@ -4993,7 +4993,7 @@ Pathfinder.SPELLS = {
     SRD35.SPELLS['Word Of Chaos'] + ' ' +
     // Significant changes to Description
     'Description=' +
-      '"Inflicts on nonchaotic creatures within 40\' a set of effects: banishment for 24 hr on extraplanar creatures (save Will -4 negates); killed or destroyed on creatures with up to %{lvl-10} HD (save Will inflicts 3d6+%{lvl<?25} HP); confused for 1d10 min on creatures with up to %{lvl-5} HD (save Will inflicts confused for 1 rd); stunned for 1 rd on creatures with up to %{lvl-1} HD (save Will negates); deafened for 1d4 rd on creatures with up to %{lvl} HD (save Will negates)"',
+      '"Inflicts on nonchaotic creatures within 40\' a set of effects: banishment for 24 hr on extraplanar creatures (save Will with a -4 penalty negates); killed or destroyed on creatures with up to %{lvl-10} HD (save Will inflicts 3d6+%{lvl<?25} HP); confused for 1d10 min on creatures with up to %{lvl-5} HD (save Will inflicts confused for 1 rd); stunned for 1 rd on creatures with up to %{lvl-1} HD (save Will negates); deafened for 1d4 rd on creatures with up to %{lvl} HD (save Will negates)"',
   'Word Of Recall':null,
 
   'Zone Of Silence':null,
