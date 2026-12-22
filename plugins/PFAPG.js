@@ -4064,21 +4064,102 @@ PFAPG.FEATURES = {
     'Note="Can bypass a trap with any successful Disable Device check and change which creatures can safely pass a magical trap"',
 
   // Sorcerer
+  // Bloodline Aquatic
   'Aquatic Adaptation (Sorcerer)':
     'Section=ability,combat,feature,save ' +
     'Note=' +
-      '"%{levels.Sorcerer>=15 ? 60 : 30}\' Swim",' +
-      '"+1 Armor Class",' +
-      '"Has %{levels.Sorcerer>=15 ? 60 : 30}\' Blindsense underwater",' +
-      '"Cold resistance 5"',
+      '"Has a %{levels.Sorcerer>=15?60:30}\' swim Speed",' +
+      '"+1 natural armor bonus to Armor Class",' +
+      '"Has %{levels.Sorcerer>=15?60:30}\' Blindsense underwater",' +
+      '"Has resistance 5 to cold"',
   'Aquatic Telepathy':
     'Section=feature,magic ' +
     'Note=' +
-      '"May use 100\' telepathy w/aquatic and swimming creatures",' +
-      '"May cast on aquatic and swimming creatures <i>Suggestion</i> %{charismaModifier}/dy%{levels.Sorcerer>=15 ? \' and <i>Demand</i> or <i>Greater Planar Ally</i> 1/dy\' : \'\'}" ' +
+      '"R100\' Can communicate telepathically with aquatic, water, and swimming creatures",' +
+      '"Can cast <i>Suggestion</i> on aquatic, water, and swimming creatures %{charismaModifier} times per day%{levels.Sorcerer>=15?\' and <i>Demand</i> or <i>Greater Planar Ally</i> once per day\':\'\'}" ' +
     'Spells="Suggestion","15:Demand","15:Greater Planar Ally" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Sorcerer',
+  'Bloodline Aquatic':
+    'Section=magic,magic,skill ' +
+    'Note=' +
+      '"+1 caster level on Water spells",' +
+      '"Summoned aquatic, water, and swimming creatures gain +1 attack and damage",' +
+      '"Swim is a class skill" ' +
+    'Spells=' +
+      '"3:Hydraulic Push","5:Slipstream","7:Aqueous Orb",' +
+      '"9:Geyser","11:Control Water","13:Beast Shape IV",' +
+      '"15:Summon Monster VII","17:Seamantle","19:World Wave" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Sorcerer',
+  'Deep One':
+    'Section=combat,features,feature,magic,save,save ' +
+    'Note=' +
+      '"Has DR 10/piercing",' +
+      '"Has 60\' Blindsense",' +
+      '"Has 120\' Blindsight and the Evasion feature when underwater",' +
+      '"Has continuous <i>Freedom Of Movement</i> effects",' +
+      '"Has resistance 20 to cold",' +
+      '"Has immunity to water pressure damage" ' +
+    'Spells="Freedom Of Movement" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Sorcerer',
+  'Dehydrating Touch':
+    'Section=combat ' +
+    'Note="Touch inflicts 1d6+%{levels.Sorcerer//2} HP nonlethal, or lethal to oozes, plants, aquatic, and water creatures, and sickened for 1 rd %{charismaModifier+3} times per day"',
+  'Raise The Deep':
+    'Section=magic ' +
+    'Note="Can raise water as per <i>Control Water</i>%{levels.Sorcerer>=20?\' with double normal dimensions\':\'\'} for %{levels.Sorcerer} rd even when no water is present once per day" ' +
+    'Spells="Control Water" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Sorcerer',
+  // Bloodline Boreal
+  'Blizzard (Sorcerer)':
+    'Section=magic ' +
+    'Note=' +
+      '"Can use combined <i>Control Winds</i> and <i>Sleet Storm</i> effects centered on self once per day" ' +
+    'Spells="Control Winds","Sleet Storm" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Sorcerer',
+  'Bloodline Boreal':
+    'Section=magic,skill ' +
+    'Note=' +
+      // TODO does this work?
+      '"+1 Spell DC (Cold)",' +
+      '"Survival is a class skill" ' +
+    'Spells=' +
+      '"3:Enlarge Person","5:Rage","7:Elemental Aura",' +
+      '"9:Wall Of Ice","11:Cone Of Cold","13:Transformation",' +
+      '"15:Giant Form I","17:Polar Ray","19:Meteor Swarm" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Sorcerer',
+  'Child Of Ancient Winters':
+    'Section=feature,save ' +
+    'Note=' +
+      '"Has the cold subtype",' +
+      '"Has immunity to fatigue, exhaustion, Sneak Attack, and critical hits/Has vulnerability to fire"',
+  'Cold Steel':
+    'Section=magic ' +
+    'Note="Touched weapon or collection of 50 pieces of ammunition gains the <i>frost</i> property for %{levels.Sorcerer//2>?1} rd%{levels.Sorcerer>=9?\' or the <i>icy burst</i> property for \'+(levels.Sorcerer//4)+\' rd\':\'\'} %{charismaModifier+3} times per day"',
+  'Icewalker':
+    'Section=ability,magic,save ' +
+    'Note=' +
+      '"Can move across ice and snow at full speed without leaving tracks",' +
+      '"Can use <i>Spider Climb</i> effects at will on icy surfaces",' +
+      '"Has resistance %V to cold" ' +
+    'Spells="Spider Climb" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Sorcerer',
+  'Snow Shroud':
+    'Section=combat,magic,skill ' +
+    'Note=' +
+      '"Ignores concealment from snowy, icy, or foggy weather",' +
+      '"Can use cold <i>Fire Shield</i> effects that inflict a 20% miss chance on attackers and give +%{levels.Sorcerer//2} Stealth in snowy or icy areas for %{levels.Sorcerer} rd %{levels.Sorcerer>16(levels.Sorcerer-11)//3+\' times\':\'once\'} per day",' +
+      '"Suffers no Perception penalty from snowy, icy, or foggy weather" ' +
+    'Spells="Fire Shield" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Sorcerer',
+
   'Aurora Borealis':
     'Section=magic ' +
     'Note=' +
@@ -4091,35 +4172,6 @@ PFAPG.FEATURES = {
     'Note=' +
       '"+2 save DC and spell penetration vs. lawful creatures",' +
       '"Immune to acid, petrification, and polymorph"',
-  'Blizzard (Sorcerer)':
-    'Section=magic ' +
-    'Note=' +
-      '"May use combined <i>Control Winds</i> and <i>Sleet Storm</i> effects centered on self 1/dy" ' +
-    'Spells="Control Winds","Sleet Storm" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=levels.Ranger',
-  'Bloodline Aquatic':
-    'Section=magic,skill ' +
-    'Note=' +
-      '"+1 Caster Level on water spells/Summoned water and swimming creatures gain +1 attack and damage",' +
-      '"Swim is a class skill" ' +
-    'Spells=' +
-      '"3:Hydraulic Push","5:Slipstream","7:Aqueous Orb",' +
-      '"9:Geyser","11:Control Water","13:Beast Shape IV",' +
-      '"15:Summon Monster VII","17:Seamantle","19:World Wave" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=bloodlineLevels.Aquatic',
-  'Bloodline Boreal':
-    'Section=magic,skill ' +
-    'Note=' +
-      '"+1 save DC on cold spells",' +
-      '"Survival is a class skill" ' +
-    'Spells=' +
-      '"3:Enlarge Person","5:Rage","7:Elemental Aura",' +
-      '"9:Wall Of Ice","11:Cone Of Cold","13:Transformation",' +
-      '"15:Giant Form I","17:Polar Ray","19:Meteor Swarm" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=bloodlineLevels.Boreal',
   'Bloodline Deep Earth':
     'Section=magic,skill ' +
     'Note=' +
@@ -4130,7 +4182,7 @@ PFAPG.FEATURES = {
       '"9:Stoneskin","1:Spike Stones","13:Stone Tell",' +
       '"15:Repel Metal Or Stone","17:Earthquake","19:Clashing Rocks" ' +
     'SpellAbility=Charisma ' +
-    'SpellLevel="bloodlineLevels.Deep Earth"',
+    'SpellLevel="levels.Sorcerer"',
   'Bloodline Dreamspun':
     'Section=magic,skill ' +
     'Note=' +
@@ -4141,7 +4193,7 @@ PFAPG.FEATURES = {
       '"9:Divination","11:Dream","13:Shadow Walk",' +
       '"15:Vision","17:Moment Of Prescience","19:Astral Projection" ' +
     'SpellAbility=Charisma ' +
-    'SpellLevel=bloodlineLevels.Dreamspun',
+    'SpellLevel=levels.Sorcerer',
   'Bloodline Protean':
     'Section=magic,skill ' +
     'Note=' +
@@ -4152,7 +4204,7 @@ PFAPG.FEATURES = {
       '"9:Confusion","11:Major Creation","13:Disintegrate",' +
       '"15:Greater Polymorph","17:Polymorph Any Object","19:Shapechange" ' +
     'SpellAbility=Charisma ' +
-    'SpellLevel=bloodlineLevels.Protean',
+    'SpellLevel=levels.Sorcerer',
   'Bloodline Serpentine':
     'Section=magic,skill ' +
     'Note=' +
@@ -4163,7 +4215,7 @@ PFAPG.FEATURES = {
       '"9:Poison","11:Hold Monster","13:Mass Suggestion",' +
       '"15:Summon Monster VII","17:Irresistible Dance","19:Dominate Monster" ' +
     'SpellAbility=Charisma ' +
-    'SpellLevel=bloodlineLevels.Serpentine',
+    'SpellLevel=levels.Sorcerer',
   'Bloodline Shadow':
     'Section=magic,skill ' +
     'Note=' +
@@ -4174,7 +4226,7 @@ PFAPG.FEATURES = {
       '"9:Shadow Conjuration","11:Shadow Evocation","13:Shadow Walk",' +
       '"15:Power Word Blind","17:Greater Shadow Evocation","19:Shades" ' +
     'SpellAbility=Charisma ' +
-    'SpellLevel=bloodlineLevels.Shadow',
+    'SpellLevel=levels.Sorcerer',
   'Bloodline Starsoul':
     'Section=magic,skill ' +
     'Note=' +
@@ -4185,7 +4237,7 @@ PFAPG.FEATURES = {
       '"9:Call Lightning Storm","11:Overland Flight","13:Repulsion",' +
       '"15:Reverse Gravity","17:Greater Prying Eyes","19:Meteor Swarm" ' +
     'SpellAbility=Charisma ' +
-    'SpellLevel=bloodlineLevels.Starsoul',
+    'SpellLevel=levels.Sorcerer',
   'Bloodline Stormborn':
     'Section=magic,skill ' +
     'Note=' +
@@ -4196,7 +4248,7 @@ PFAPG.FEATURES = {
       '"9:Shout","11:Overland Flight","13:Chain Lightning",' +
       '"15:Control Weather","17:Whirlwind","19:Storm Of Vengeance" ' +
     'SpellAbility=Charisma ' +
-    'SpellLevel=bloodlineLevels.Stormborn',
+    'SpellLevel=levels.Sorcerer',
   'Bloodline Verdant':
     'Section=magic,skill ' +
     'Note=' +
@@ -4207,36 +4259,14 @@ PFAPG.FEATURES = {
       '"9:Command Plants","11:Wall Of Thorns","13:Transport Via Plants",' +
       '"15:Plant Shape III","17:Animate Plants","19:Shambler" ' +
     'SpellAbility=Charisma ' +
-    'SpellLevel=bloodlineLevels.Verdant',
+    'SpellLevel=levels.Sorcerer',
   'Breaching The Gulf':
     'Section=magic ' +
     'Note="+3 caster level on teleportation spells/R30\' May teleport target to void, inflicting 6d6 HP cold/rd and suffocation (DC %{10+levels.Sorcerer//2+charismaModifier} Will negates or ends) 1/dy"',
-  'Child Of Ancient Winters':
-    'Section=feature,save ' +
-    'Note=' +
-      '"Has cold subtype",' +
-      '"Has immunity to fatigue, exhaustion, sneak attacks, and crit/Has vulnerability to fire"',
-  'Cold Steel':
-    'Section=magic ' +
-    'Note="Touched weapon inflicts +1d6 HP cold for %{levels.Sorcerer//2>?1} rd%{levels.Sorcerer>=9 ? \' or gains <i>icy burst</i> property for \' + (levels.Sorcerer//4) + \' rd\' : \'\'} %{charismaModifier+3}/dy"',
   'Combat Precognition':'Section=combat Note="+%V Initiative"',
   'Crystal Shard':
     'Section=magic ' +
     'Note="Touched metal or stone weapon gains +2 attack and +2d6 HP damage vs. earth, ooze, stone, and metal creatures for 1 min %{levels.Sorcerer>=20 ? 3 : levels.Sorcerer>=17 ? 2 : 1}/dy"',
-  'Deep One':
-    'Section=feature,feature,magic,save,save ' +
-    'Note=' +
-      '"Has 60\' Blindsense",' +
-      '"Has 120\' Blindsight and Evasion feature underwater",' +
-      '"Has continuous <i>Freedom Of Movement</i> effects",' +
-      '"DR 10/piercing",' +
-      '"Resistance 20 to cold/Immune to water pressure damage" ' +
-    'Spells="Freedom Of Movement" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=levels.Sorcerer',
-  'Dehydrating Touch':
-    'Section=combat ' +
-    'Note="Touch inflicts 1d6+%{levels.Sorcerer//2} HP nonlethal (oozes, plants, and water creatures lethal) and sickened for 1 rd %{charismaModifier+3}/dy"',
   'Den Of Vipers':
     'Section=magic ' +
     'Note=' +
@@ -4265,15 +4295,6 @@ PFAPG.FEATURES = {
     'Note=' +
     '"May use <i>Arcane Eye</i> effects, optionally with <i>Symbol Of Sleep</i> effects, 1/dy" ' +
     'Spells="Arcane Eye","Symbol Of Sleep" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=levels.Sorcerer',
-  'Icewalker':
-    'Section=ability,magic,save ' +
-    'Note=' +
-      '"Moves across ice and snow at full speed w/out leaving tracks",' +
-      '"May use <i>Spider Climb</i> effects at will on icy surfaces",' +
-      '"Has cold resistance %{levels.Sorcerer>=9 ? 10 : 5}" ' +
-    'Spells="Spider Climb" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Sorcerer',
   'Lullaby':
@@ -4307,12 +4328,6 @@ PFAPG.FEATURES = {
   'Protoplasm':
     'Section=magic ' +
     'Note="R30\' Hurled protoplasm inflicts entanglement and 1 HP acid/rd for 1d3 rd %{charismaModifier+3}/dy"',
-  'Raise The Deep':
-    'Section=magic ' +
-    'Note="May raise water as per%{levels.Sorcerer>=20 ? \' dbl dimension\' : \'\'} <i>Control Water</i> for %{levels.Sorcerer} rd even when no water is present 1/dy" ' +
-    'Spells="Control Water" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=levels.Sorcerer',
   'Reality Wrinkle':
     'Section=combat ' +
     'Note="10\' radius inflicts 20% miss chance on outside attacks for %{levels.Sorcerer} rd/dy"',
@@ -4377,15 +4392,6 @@ PFAPG.FEATURES = {
       '"+%V Armor Class",' +
       '"+%{(levels.Sorcerer-1)//4} vs. poison",' +
       '"+%V Escape Artist"',
-  'Snow Shroud':
-    'Section=combat,magic,skill ' +
-    'Note=' +
-      '"Ignores concealment from snowy, icy, or foggy weather",' +
-      '"May use cold <i>Fire Shield</i> effects that give 20% attack miss and +%{levels.Sorcerer//2} Stealth in snowy or icy areas for %{levels.Sorcerer} rd %{levels.Sorcerer>=20 ? 3 : levels.Sorcerer>=17 ? 2 : 1}/dy",' +
-      '"Suffers no Perception penalty from snowy, icy, or foggy weather" ' +
-    'Spells="Fire Shield" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=levels.Sorcerer',
   'Solipsism':
     'Section=magic Note="May become incorporeal %{levels.Sorcerer} min/dy"',
   'Spatial Tear':
@@ -11542,10 +11548,6 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
         continue;
       let bloodline =
         s.replace('Sorcerer - Bloodline ', '').replace(/ \(.*\)/, '');
-      rules.defineRule('bloodlineLevels.' + bloodline,
-        'features.Bloodline ' +  bloodline, '?', null,
-        'levels.Sorcerer', '+=', null
-      );
       rules.defineRule('featCount.Bloodline ' + bloodline,
         'features.Bloodline ' + bloodline, '?', null,
         classLevel, '+=', 'source>=7 ? Math.floor((source - 1) / 6) : null'
@@ -11565,7 +11567,7 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     rules.defineRule
       ('combatNotes.aquaticAdaptation(Sorcerer)', classLevel, '?', 'source>=9');
     rules.defineRule
-      ('damageReduction.Piercing', 'saveNotes.deepOne', '+=', '10');
+      ('damageReduction.Piercing', 'combatNotes.deepOne', '+=', '10');
     rules.defineRule('featureNotes.aquaticAdaptation(Sorcerer)',
       classLevel, '?', 'source>=9'
     );
@@ -11578,10 +11580,10 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
       ('skillNotes.blindsense', 'featureNotes.deepOne', '^=', '60');
     rules.defineRule
       ('skillNotes.blindsight', 'featureNotes.deepOne', '^=', '120');
-
     // Bloodline Boreal
     rules.defineRule('magicNotes.icewalker', classLevel, '?', 'source>=9');
-    rules.defineRule('casterLevels.Blizzard', classLevel, '+=', null);
+    rules.defineRule
+      ('saveNotes.icewalker', classLevel, '=', 'source>=9 ? 10 : 5');
 
     // Bloodline Deep Earth
     rules.defineRule('deepEarthLevel',
