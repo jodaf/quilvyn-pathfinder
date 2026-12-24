@@ -2912,7 +2912,7 @@ PFAPG.FEATURES = {
   'Cavesense':
     'Section=skill ' +
     'Note="Knowledge (Dungeoneering) is a class skill/Knowledge (Geography) is not a class skill/+2 Knowledge (Dungeoneering)/+2 Survival"',
-  'Lightfoot':'Section=ability Note="Undetectable via tremorsense"',
+  'Lightfoot':'Section=ability Note="Undetectable via Tremorsense"',
   'Resist Subterranean Corruption':
     'Section=save Note="+2 vs. the abilities of oozes and aberrations"',
   'Tunnelrunner':
@@ -4159,19 +4159,7 @@ PFAPG.FEATURES = {
     'Spells="Fire Shield" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Sorcerer',
-
-  'Aurora Borealis':
-    'Section=magic ' +
-    'Note=' +
-      '"May use modified <i>Wall Of Fire</i> effects that inflict cold damage and fascinate %{levels.Sorcerer*2} HD of creatures w/in 10\' (DC %{10+levels.Sorcerer//2+charismaModifier} Will negates) for %{levels.Sorcerer} rd/dy" ' +
-    'Spells="Wall Of Fire" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=levels.Sorcerer',
-  'Avatar Of Chaos':
-    'Section=magic,save ' +
-    'Note=' +
-      '"+2 save DC and spell penetration vs. lawful creatures",' +
-      '"Immune to acid, petrification, and polymorph"',
+  // Bloodline Deep Earth
   'Bloodline Deep Earth':
     'Section=magic,skill ' +
     'Note=' +
@@ -4183,10 +4171,34 @@ PFAPG.FEATURES = {
       '"15:Repel Metal Or Stone","17:Earthquake","19:Clashing Rocks" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel="levels.Sorcerer"',
+  'Crystal Shard':
+    'Section=magic ' +
+    'Note="Touched metal or stone weapon or collection of 50 pieces of ammunition gains +2 attack and +2d6 HP damage vs. earth, ooze, stone, and metal creatures for 1 min %{levels.Sorcerer>=20?\'3 times\':levels.Sorcerer>=17?\'2 times\':\'once\'} per day"',
+  'Earth Glide':
+    // TODO: inline %V? Oracle min, Sorcerer min, Wizard rd
+    'Section=ability ' +
+    'Note="Can move through earth and stone at %{$\'features.Deep Earth\'?\'half\':\'full\'} Speed, leaving no trace, for %V per day"',
+  'Rockseer':
+    'Section=feature,magic,skill ' +
+    'Note=' +
+      '"Has the Stonecunning feature%{levels.Sorcerer>=9?\\" and 30\' Tremorsense\\":\'\'}",' +
+      '"Can see 20\' through 1\' of stone 1\\" of metal, or 3\' of wood and dirt for %{levels.Sorcerer} rd per day",' +
+      '"+2 Perception for unusual stonework"',
+  'Strength Of Stone':
+    'Section=ability,combat,combat,save ' +
+    'Note=' +
+      '"Suffers no penalty for squeezing through tight spaces",' +
+      '"Has DR 10/adamantine",' +
+      '"Immune to Bull Rush, Drag, Grapple, Reposition, and Trip maneuvers and Push and Pull effects when standing on ground",' +
+      '"Has immunity to petrification"',
+  'Tremor':
+    'Section=combat ' +
+    'Note="R30\' Shaking ground inflicts +%{levels.Sorcerer+charismaModifier} CMB Trip %{charismaModifier+3} times per day"',
+  // Dreamspun
   'Bloodline Dreamspun':
     'Section=magic,skill ' +
     'Note=' +
-      '"Casting targeted spells gives +0.5/spell level to Armor Class and saves vs. target for 1 rd",' +
+      '"Casting targeted spells gives an insight bonus to Armor Class and saves vs. the target equal to half the spell level for 1 rd",' +
       '"Sense Motive is a class skill" ' +
     'Spells=' +
       '"3:Sleep","5:Augury","7:Deep Slumber",' +
@@ -4194,6 +4206,35 @@ PFAPG.FEATURES = {
       '"15:Vision","17:Moment Of Prescience","19:Astral Projection" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Sorcerer',
+  'Combat Precognition':'Section=combat Note="+%V Initiative"',
+  'Dreamshaper':
+    'Section=magic ' +
+    'Note="Can use <i>Modify Memory</i> or <i>Speak With Dead</i> effects (save Will DC %{10+levels.Sorcerer//2+charismaModifier} negates) %{levels.Sorcerer>=20?\'3 times\':levels.Sorcerer>=17?\'2 times\':\'once\'} per day" ' +
+    'Spells="Modify Memory","Speak With Dead" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Sorcerer',
+  'Eye Of Somnus':
+    'Section=magic ' +
+    'Note="Can use <i>Arcane Eye</i> effects once per day; can cause the sensor to halt and become visible to inflict <i>Symbol Of Sleep</i> effects" ' +
+    'Spells="Arcane Eye","Symbol Of Sleep" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Sorcerer',
+  'Lullaby':
+    'Section=magic ' +
+    'Note=' +
+      '"Can use <i>Lullaby</i> effects that inflict -4 saves vs. sleep effects for 1 min %{charismaModifier+3} times per day" ' +
+    'Spells="Lullaby" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Sorcerer',
+  'Solipsism':
+    'Section=magic ' +
+    'Note="Can become incorporeal for %{levels.Sorcerer} min per day"',
+  // Bloodline Protean
+  'Avatar Of Chaos':
+    'Section=magic,save ' +
+    'Note=' +
+      '"+2 save DC and spell penetration vs. lawful creatures",' +
+      '"Has immunity to acid, petrification, and polymorph"',
   'Bloodline Protean':
     'Section=magic,skill ' +
     'Note=' +
@@ -4205,10 +4246,29 @@ PFAPG.FEATURES = {
       '"15:Greater Polymorph","17:Polymorph Any Object","19:Shapechange" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Sorcerer',
+  'Protean Resistances':
+    'Section=save,save ' +
+    'Note=' +
+      '"Has resistance %V to acid",' +
+      '"+%{levels.Sorcerer>=9?4:2} vs. polymorph, petrification, and transmutation"',
+  'Protoplasm':
+    'Section=magic ' +
+    'Note="R30\' Hurled protoplasm inflicts entanglement and 1 HP acid per rd for 1d3 rd %{charismaModifier+3} times per day"',
+  'Reality Wrinkle':
+    'Section=combat ' +
+    'Note="10\' radius inflicts a 20% miss chance on outside attacks for %{levels.Sorcerer} rd per day"',
+  'Spatial Tear':
+    'Section=magic ' +
+    'Note=' +
+      '"Can use combined <i>Dimension Door</i> and <i>Black Tentacles</i> effects %{levels.Sorcerer>=20?\'2 times\':\'once\'} per day" ' +
+    'Spells="Black Tentacles","Dimension Door" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Sorcerer',
+  // Bloodline Serpentine
   'Bloodline Serpentine':
     'Section=magic,skill ' +
     'Note=' +
-      '"May affect animals, magical beasts, and monstrous humanoids with mind-affecting and language-dependent spells",' +
+      '"Can use mind-affecting and language-dependent spells to affect animals, magical beasts, and monstrous humanoids as if they were humanoids",' +
       '"Diplomacy is a class skill" ' +
     'Spells=' +
       '"3:Hypnotism","5:Delay Poison","7:Summon Monster III",' +
@@ -4216,15 +4276,83 @@ PFAPG.FEATURES = {
       '"15:Summon Monster VII","17:Irresistible Dance","19:Dominate Monster" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Sorcerer',
+  'Den Of Vipers':
+    'Section=magic ' +
+    'Note=' +
+      '"Can use <i>Creeping Doom</i> effects to summon serpents that inflict Constitution damage and entanglement once per day" ' +
+    'Spells="Creeping Doom" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Sorcerer',
+  'Scaled Soul':
+    'Section=combat,feature,magic,save ' +
+    'Note=' +
+      '"Can use Serpent\'s Fang at will; its poison inflicts damage on a choice of ability",' +
+      '"Has the shapechanger subtype",' +
+      '"Can use <i>Alter Self</i> or <i>Beast Shape III</i> effects to become a reptilian humanoid or snake at will",' +
+      '"Has immunity to poison and paralysis" ' +
+    'Spells="Alter Self","Beast Shape III" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Sorcerer',
+  "Serpent's Fang":
+    'Section=combat ' +
+    'Note="Can attack with %{levels.Sorcerer>=5?\'magical\':\'\'} fangs that inflict 1d%{features.Small?3:4}%{strengthModifier>0?\'+\'+strengthModifier:strengthModifier<0?strengthModifier:\'\'} HP plus poison that inflicts 1%{levels.Sorcerer>=11?\'d4\':levels.Sorcerer>=5?\'d2\':\'\'} point%{levels.Sorcerer>=5?\'s\':\'\'} of Constitution damage per rd for 6 rd (save Fortitude DC %{10+levels.Sorcerer//2+constitutionModifier} negates; additional saves each rd end%{levels.Sorcerer>=7?\' after 2 successes\':\'\'}) for %{charismaModifier+3} rd per day"',
+  'Serpentfriend':
+    'Section=feature,magic ' +
+    'Note=' +
+      '"Has the Familiar feature with a viper",' +
+      '"Can use <i>Speak With Animals</i> at will with reptiles" ' +
+    'Spells="Speak With Animals" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Sorcerer',
+  'Snakeskin':
+    'Section=combat,save,skill ' +
+    'Note=' +
+      '"+%V natural armor bonus to Armor Class",' +
+      '"+%{(levels.Sorcerer-1)//4} vs. poison",' +
+      '"+%V Escape Artist"',
+  // Bloodline Shadow
   'Bloodline Shadow':
     'Section=magic,skill ' +
     'Note=' +
-      '"Casting darkness or shadow spell gives +1/spell level to Stealth for 1d4 rd",' +
+      '"Casting a darkness or shadow spell gives +1 Stealth per spell level for 1d4 rd",' +
       '"Stealth is a class skill" ' +
     'Spells=' +
       '"3:Ray Of Enfeeblement","5:Darkvision","7:Deeper Darkness",' +
       '"9:Shadow Conjuration","11:Shadow Evocation","13:Shadow Walk",' +
       '"15:Power Word Blind","17:Greater Shadow Evocation","19:Shades" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Sorcerer',
+  'Enveloping Darkness':
+    'Section=magic ' +
+    'Note="Can use entangling <i>Deeper Darkness</i> effects once per day" ' +
+    'Spells="Deeper Darkness" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Sorcerer',
+  'Nighteye':
+    'Section=feature ' +
+    'Note="+%{levels.Sorcerer>=9?60:30}\' Darkvision"',
+  'Shadow Master (Sorcerer)':
+    'Section=feature,magic ' +
+    'Note=' +
+      '"Suffers no vision penalty from natural or magical darkness",' +
+      '"<i>Shadow Conjuration</i> and <i>Shadow Evocation</i> effects are 20% more real, and summoned creatures gain +4 Strength and +4 Constitution"',
+  'Shadow Well':
+    'Section=magic,skill ' +
+    'Note=' +
+      '"Can use <i>Dimension Door</i> effects in darkness or dim light to swap places with an ally within 60\'%{levels.Sorcerer>=13?\' or to swap 2 allies\':\'\'} %{levels.Sorcerer>=20?\'3 times\':levels.Sorcerer>=17?\'2 times\':\'once\'} per day",' +
+      '"Can use Stealth while being observed when within 10\' of a shadow" ' +
+    'Spells="Dimension Door" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=levels.Sorcerer',
+  'Shadowstrike':
+    'Section=combat ' +
+    'Note="Touch inflicts 1d4 HP+%{levels.Sorcerer//2} nonlethal and dazzled for 1 min (Darkvision or Low-Light Vision HP only) %{charismaModifier+3} times per day"',
+
+  'Aurora Borealis':
+    'Section=magic ' +
+    'Note=' +
+      '"May use modified <i>Wall Of Fire</i> effects that inflict cold damage and fascinate %{levels.Sorcerer*2} HD of creatures w/in 10\' (DC %{10+levels.Sorcerer//2+charismaModifier} Will negates) for %{levels.Sorcerer} rd/dy" ' +
+    'Spells="Wall Of Fire" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Sorcerer',
   'Bloodline Starsoul':
@@ -4263,47 +4391,6 @@ PFAPG.FEATURES = {
   'Breaching The Gulf':
     'Section=magic ' +
     'Note="+3 caster level on teleportation spells/R30\' May teleport target to void, inflicting 6d6 HP cold/rd and suffocation (DC %{10+levels.Sorcerer//2+charismaModifier} Will negates or ends) 1/dy"',
-  'Combat Precognition':'Section=combat Note="+%V Initiative"',
-  'Crystal Shard':
-    'Section=magic ' +
-    'Note="Touched metal or stone weapon gains +2 attack and +2d6 HP damage vs. earth, ooze, stone, and metal creatures for 1 min %{levels.Sorcerer>=20 ? 3 : levels.Sorcerer>=17 ? 2 : 1}/dy"',
-  'Den Of Vipers':
-    'Section=magic ' +
-    'Note=' +
-      '"May use <i>Creeping Doom</i> effects w/serpents that inflict Constitution damage and entanglement 1/dy" ' +
-    'Spells="Creeping Doom" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=levels.Sorcerer',
-  'Dreamshaper':
-    'Section=magic ' +
-    'Note=' +
-      '"May use <i>Modify Memory</i> or mental <i>Speak With Dead</i> effects %{levels.Sorcerer>=20 ? 3 : levels.Sorcerer>=17 ? 2 : 1}/dy" ' +
-    'Spells="Modify Memory","Speak With Dead" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=levels.Sorcerer',
-  'Earth Glide':
-    'Section=ability ' +
-    'Note="May move through earth and stone%1, leaving no trace, for %V/dy"',
-  'Enveloping Darkness':
-    'Section=magic ' +
-    'Note="May use entangling <i>Deeper Darkness</i> effects 1/dy" ' +
-    'Spells="Deeper Darkness" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=levels.Sorcerer',
-  'Eye Of Somnus':
-    'Section=magic ' +
-    'Note=' +
-    '"May use <i>Arcane Eye</i> effects, optionally with <i>Symbol Of Sleep</i> effects, 1/dy" ' +
-    'Spells="Arcane Eye","Symbol Of Sleep" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=levels.Sorcerer',
-  'Lullaby':
-    'Section=magic ' +
-    'Note=' +
-      '"May use <i>Lullaby</i> effects that inflict -4 saves vs. sleep effects for 1 min %{charismaModifier+3}/dy" ' +
-    'Spells="Lullaby" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=levels.Sorcerer',
   'Massmorph':
     'Section=magic ' +
     'Note=' +
@@ -4314,93 +4401,23 @@ PFAPG.FEATURES = {
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Sorcerer',
   'Minute Meteors':'Section=magic Note="R30\' 5\' diameter inflicts 1d4+%{levels.Sorcerer//2} HP fire (DC %{10+levels.Sorcerer//2+charismaModifier} Reflex negates) %{charismaModifier+3}/dy"',
-  'Nighteye':
-    'Section=feature ' +
-    'Note="%{(features.Darkvision ? 60 : 0) + (levels.Sorcerer>=9 ? 60 : 30)}\' b/w vision in darkness"',
   'Photosynthesis':
     'Section=feature,save ' +
     'Note=' +
       '"Has no need to eat/2 hr sleep gives benefits of 8 hr",' +
       '"+%{levels.Sorcerer>=9 ? 4 : 2} vs. poison and sleep"',
-  'Protean Resistances':
-    'Section=save ' +
-    'Note="Has acid resistance %{levels.Sorcerer>=9 ? 10 : 5}/+%{levels.Sorcerer>=9 ? 4 : 2} vs. polymorph, petrification, and transmutation"',
-  'Protoplasm':
-    'Section=magic ' +
-    'Note="R30\' Hurled protoplasm inflicts entanglement and 1 HP acid/rd for 1d3 rd %{charismaModifier+3}/dy"',
-  'Reality Wrinkle':
-    'Section=combat ' +
-    'Note="10\' radius inflicts 20% miss chance on outside attacks for %{levels.Sorcerer} rd/dy"',
   'Ride The Lightning':
     'Section=magic ' +
     'Note="Full-round action moves self %{speed*10}\' w/out provoking AOO, inflicts Thunderbolt effect for %{levels.Sorcerer} rd 1/dy"',
-  'Rockseer':
-    'Section=feature,magic,skill ' +
-    'Note=' +
-      '"Has Stonecunning feature%{levels.Sorcerer>=9 ? \'/Has 30\\\' tremorsense\' : \'\'}",' +
-      '"Can see 20\' through 1\'/1\\"/3\' stone/metal/wood and dirt for %{levels.Sorcerer} rd/dy",' +
-      '"+2 Perception (stone)"',
   'Rooting':
     'Section=magic ' +
-    'Note="May suffer Speed reduction to 5\' to gain +4 Armor Class, +10 CMD vs. bull rush, overrun, reposition, and trip, 30\' tremorsense, and regain 1 hit points/rd for %{levels.Sorcerer} min/dy"',
-  'Scaled Soul':
-    'Section=combat,feature,magic,save ' +
-    'Note=' +
-      '"May use Serpent\'s Fang at will, inflicting damage on choice of ability",' +
-      '"Has shapechanger subtype",' +
-      '"May use <i>Alter Self</i> or <i>Beast Shape III</i> effects to become a reptilian humanoid or snake at will",' +
-      '"Immune to poison and paralysis" ' +
-    'Spells="Alter Self","Beast Shape III" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=levels.Sorcerer',
-  "Serpent's Fang":
-    'Section=combat ' +
-    'Note="%{levels.Sorcerer>=5 ? \'Magical fangs\' : \'Fangs\'} inflict 1d%{features.Small ? 3 : 4}%{strengthModifier>=0 ? \'+\' + strengthModifier : strengthModifier} HP plus poison (1%{levels.Sorcerer>=11 ? \'d4\' : levels.Sorcerer>=5 ? \'d2\' : \'\'} Constitution/rd for 6 rd (DC %{10+levels.Sorcerer//2+constitutionModifier} negates or%{levels.Sorcerer>=7 ? \' twice to\' : \'\'} end)) for %{charismaModifier+3} rd/dy"',
-  'Serpentfriend':
-    'Section=feature,magic ' +
-    'Note=' +
-      '"Has Familiar feature (Viper)",' +
-      '"May use <i>Speak With Animals</i> at will with reptiles" ' +
-    'Spells="Speak With Animals" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=levels.Sorcerer',
-  'Shadow Master (Sorcerer)':
-    'Section=feature,magic ' +
-    'Note=' +
-      '"Suffers no sight penalty from natural or magical darkness",' +
-      '"Summoned shadow creatures gain +4 Strength, +4 Constitution, and 20% more reality"',
-  'Shadow Well':
-    'Section=magic,skill ' +
-    'Note=' +
-      '"R60\' May use <i>Dimension Door</i> effects in darkness or dim light to swap places w/an ally%{levels.Sorcerer>=13 ? \' or swap 2 allies\' : \'\'} %{levels.Sorcerer>=20 ? 3 : levels.Sorcerer>=17 ? 2 : 1}/dy",' +
-      '"May use Stealth while being observed when w/in 10\' of a shadow" ' +
-    'Spells="Dimension Door" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=levels.Sorcerer',
-  'Shadowstrike':
-    'Section=combat ' +
-    'Note="Touch inflicts 1d4 HP+%{levels.Sorcerer//2} nonlethal and dazzled for 1 min (Darkvision or Low-Light Vision HP only) %{charismaModifier+3}/dy"',
+    'Note="May suffer Speed reduction to 5\' to gain +4 Armor Class, +10 CMD vs. bull rush, overrun, reposition, and trip, 30\' Tremorsense, and regain 1 hit points/rd for %{levels.Sorcerer} min/dy"',
   'Shepherd Of The Trees':
     'Section=combat,feature,save ' +
     'Note=' +
       '"+4 Armor Class",' +
-      '"Has 30\' tremorsense",' +
+      '"Has 30\' Tremorsense",' +
       '"Immune to paralysis, poison, polymorph, sleep, and stunning"',
-  'Snakeskin':
-    'Section=combat,save,skill ' +
-    'Note=' +
-      '"+%V Armor Class",' +
-      '"+%{(levels.Sorcerer-1)//4} vs. poison",' +
-      '"+%V Escape Artist"',
-  'Solipsism':
-    'Section=magic Note="May become incorporeal %{levels.Sorcerer} min/dy"',
-  'Spatial Tear':
-    'Section=magic ' +
-    'Note=' +
-      '"May use combined <i>Dimension Door</i> and <i>Black Tentacles</i> effects %{levels.Sorcerer>=20 ? 2 : 1}/dy" ' +
-    'Spells="Black Tentacles","Dimension Door" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=levels.Sorcerer',
   'Starborn':
     'Section=combat,feature,save ' +
     'Note=' +
@@ -4418,13 +4435,6 @@ PFAPG.FEATURES = {
     'Note=' +
       '"Has 60\' Blindsense vs. concealment from fog, mist, and weather",' +
       '"Resistance 5 to electricity/Resistance 5 to sonic/Treats wind effects as %{levels.Sorcerer>=9 ? \'2 steps\' : \'1 step\'} less"',
-  'Strength Of Stone':
-    'Section=ability,combat,combat,save ' +
-    'Note=' +
-      '"Suffers no penalty for squeezing through tight spaces",' +
-      '"DR 10/adamantine",' +
-      '"Immune to bull rush, drag, grapple, reposition, and trip maneuvers and push and pull effects when standing on ground",' +
-      '"Immune to petrification"',
   'Tanglevine':
     'Section=combat ' +
     'Note="May make R15\' +%{levels.Sorcerer+charismaModifier} CMB disarm, steal, or trip maneuver %{charismaModifier+3}/dy"',
@@ -4434,9 +4444,6 @@ PFAPG.FEATURES = {
   'Thunderstaff':
     'Section=magic ' +
     'Note="Touched weapon inflicts +1d6 HP electricity for %{levels.Sorcerer//2>?1} rd%{levels.Sorcerer>=9 ? \' or gains <i>shocking burst</i> property for \' + (levels.Sorcerer//4) + \' rd\' : \'\'} %{charismaModifier+3}/dy"',
-  'Tremor':
-    'Section=combat ' +
-    'Note="R30\' Shaking ground inflicts +%{levels.Sorcerer+charismaModifier} CMB trip on target %{charismaModifier+3}/dy"',
   'Tremorsense':
     'Section=feature Note="R30\' Senses creatures via ground vibrations"',
   'Voidwalker':
@@ -5619,10 +5626,10 @@ PFAPG.FEATURES = {
     'Note="Can make a melee AOO after using Step Up or Following Step"',
   'Stone Sense':
     'Section=feature ' +
-    'Note="10\' tremorsense allows detecting creatures that are in contact with the ground"',
+    'Note="10\' Tremorsense allows detecting creatures that are in contact with the ground"',
   'Stone Singer':
     'Section=skill ' +
-    'Note="Audible Bardic Performance has double the normal range or area of effect underground and can affect deaf creatures with tremorsense/+2 Bardic Performance save DC vs. earth creatures"',
+    'Note="Audible Bardic Performance has double the normal range or area of effect underground and can affect deaf creatures with Tremorsense/+2 Bardic Performance save DC vs. earth creatures"',
   'Stone-Faced':
     'Section=skill ' +
     'Note="+4 Bluff to lie or conceal feelings or motives, and others have a 25 DC when using Sense Motive to get a hunch about self"',
@@ -9989,10 +9996,6 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     // Stone Mystery
     rules.defineRule
       ('abilityNotes.earthGlide', 'mysteryLevel', '=', 'source + " min"');
-    rules.defineRule('abilityNotes.earthGlide.1',
-      'features.Earth Glide', '?', null,
-      'mysteryLevel', '=', '""'
-    );
     rules.defineRule('featureNotes.stoneStability',
       'mysteryLevel', '=', 'source<5 ? null : source<10 ? "Improved Trip feature" : "Improved Trip and Greater Trip features"'
     );
@@ -11584,44 +11587,31 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     rules.defineRule('magicNotes.icewalker', classLevel, '?', 'source>=9');
     rules.defineRule
       ('saveNotes.icewalker', classLevel, '=', 'source>=9 ? 10 : 5');
-
     // Bloodline Deep Earth
-    rules.defineRule('deepEarthLevel',
-      'sorcererFeatures.Bloodline Deep Earth', '?', null,
-      classLevel, '=', null
-    );
     rules.defineRule
       ('abilityNotes.earthGlide', classLevel, '=', 'source + " min"');
-    rules.defineRule('abilityNotes.earthGlide.1',
-      'features.Earth Glide', '?', null,
-      classLevel, '=', '" at half speed"'
-    );
     rules.defineRule
       ('damageReduction.Adamantine', 'combatNotes.strengthOfStone', '+=', '10');
     rules.defineRule
       ('features.Stonecunning', 'featureNotes.rockseer', '=', '1');
-    rules.defineRule
-      ('features.Tremorsense', 'deepEarthLevel', '=', 'source>=9 ? 1 : null');
     rules.defineRule('magicNotes.rockseer', classLevel, '?', 'source>=15');
     rules.defineRule
       ('skillNotes.rockseer', 'race', '?', 'source.match(/Dwarf/)');
-
     // Bloodline Dreamspun
     rules.defineRule('combatNotes.combatPrecognition',
       classLevel, '=', 'Math.floor((source + 1) / 4)'
     );
-
     // Bloodline Serpentine
     rules.defineRule
       ('combatNotes.snakeskin', classLevel, '=', 'Math.floor((source-5) / 4)');
-    rules.defineRule('featureNotes.serpentfriend.1',
+    rules.defineRule
+      ('familiarMasterLevel', 'serpentineMasterLevel', '+=', null);
+    rules.defineRule
+      ('features.Familiar', 'featureNotes.serpentfriend', '=', '1');
+    rules.defineRule('serpentineMasterLevel',
       'featureNotes.serpentfriend', '?', null,
       classLevel, '=', 'source - 2'
     );
-    rules.defineRule
-      ('familiarMasterLevel', 'featureNotes.serpentfriend.1', '+=', null);
-    rules.defineRule
-      ('features.Familiar', 'featureNotes.serpentfriend', '=', '1');
     rules.defineRule
       ('skillNotes.snakeskin', classLevel, '=', 'Math.floor((source - 1) / 4)');
 
@@ -12322,10 +12312,6 @@ PFAPG.schoolRulesExtra = function(rules, name) {
   } else if(name == 'Earth') {
     rules.defineRule
       ('abilityNotes.earthGlide', schoolLevel, '=', 'source + " rd"');
-    rules.defineRule('abilityNotes.earthGlide.1',
-      'features.Earth Glide', '?', null,
-      schoolLevel, '=', '""'
-    );
     rules.defineRule
       ('magicNotes.earthSupremacy', schoolLevel, '?', 'source>=20');
   } else if(name == 'Water') {
