@@ -912,13 +912,13 @@ Pathfinder.FEATURES = {
     'Section=combat ' +
     'Note="Can gain a +%{ragePowerLevel//6+1} dodge bonus to Armor Class for %{(constitutionModifier+2+(combatNotes.greaterRage?1:0)+(combatNotes.mightyRage?1:0))>?1} rd during rage"',
   'Fearless Rage':
-    'Section=save Note="Has immunity to shaken and frightened during rage"',
+    'Section=save Note="Becomes immune to shaken and frightened during rage"',
   'Greater Rage':SRD35.FEATURES['Greater Rage'],
   'Improved Uncanny Dodge':SRD35.FEATURES['Improved Uncanny Dodge'],
   'Increased Damage Reduction':'Section=combat Note="Has +%V DR/- during rage"',
   'Indomitable Will':SRD35.FEATURES['Indomitable Will'],
   'Internal Fortitude':
-    'Section=save Note="Has immunity to sickened and nauseated during rage"',
+    'Section=save Note="Becomes immune to sickened and nauseated during rage"',
   'Intimidating Glare':
     'Section=skill ' +
     'Note="Successful Intimidate during rage shakes the target for 1d4 rd plus 1 rd per 5 points over the DC"',
@@ -1452,7 +1452,7 @@ Pathfinder.FEATURES = {
     .replace('magic', 'chaotic'),
   'Purity Of Body':
     SRD35.FEATURES['Purity Of Body']
-    .replace('natural', 'all'),
+    .replace('natural diseases', 'disease'),
   'Quivering Palm':
     SRD35.FEATURES['Quivering Palm']
     .replace('week', 'day'),
@@ -1652,7 +1652,7 @@ Pathfinder.FEATURES = {
     'Section=combat,combat,skill ' +
     'Note=' +
       '"Has DR 5/-",' +
-      '"Has immunity to critical hits and Sneak Attacks",' +
+      '"Immune to critical hits and Sneak Attacks",' +
       '"Has the Blindsight feature"',
   'Acidic Ray':
     'Section=combat ' +
@@ -1698,12 +1698,12 @@ Pathfinder.FEATURES = {
   'Demon Resistances':
     'Section=save,save ' +
       'Note=' +
-        '"Has %{!%V?\'immunity\':\'resistance %V\'} to electricity",' +
+        '"Has resistance %V to electricity",' +
         '"+%V vs. poison"',
   'Demonic Might':
     'Section=save,skill ' +
     'Note=' +
-      '"Has immunity to electricity and poison and resistance 10 to acid, cold, and fire",' +
+      '"Has immunity to electricity and poison/Has resistance 10 to acid, cold, and fire",' +
       '"R60\' Can communicate telepathically with any speaking creature"',
   'Strength Of The Abyss':'Section=ability Note="+%V Strength"',
   // Arcane
@@ -1736,7 +1736,7 @@ Pathfinder.FEATURES = {
   'Ascension':
     'Section=save,save,skill ' +
     'Note=' +
-      '"Has immunity to acid, cold, and petrification and resistance 10 to electricity and fire",' +
+      '"Has immunity to acid, cold, and petrification/Has resistance 10 to electricity and fire",' +
       '"+4 vs. poison",' +
       '"Can communicate with any speaking creature"',
   'Bloodline Celestial':
@@ -1838,7 +1838,7 @@ Pathfinder.FEATURES = {
   'Elemental Body':
     'Section=combat,save ' +
     'Note=' +
-      '"Has immunity to critical hits and Sneak Attacks",' +
+      '"Immune to critical hits and Sneak Attacks",' +
       '"Has immunity to %{bloodlineEnergy}"',
   'Elemental Movement (Air)':
     'Section=ability Note="Has a 60\' fly Speed with average maneuverability"',
@@ -1912,7 +1912,7 @@ Pathfinder.FEATURES = {
   'Power Of The Pit':
     'Section=save,skill ' +
     'Note=' +
-      '"Has resistance 10 to acid and cold and immunity to fire and poison",' +
+      '"Has immunity to fire and poison/Has resistance 10 to acid and cold",' +
       '"R60\' Has full vision in complete darkness, including magical darkness"',
   // Undead
   'Bloodline Undead':
@@ -7058,7 +7058,7 @@ Pathfinder.classRulesExtra = function(rules, name) {
     // N.B. Quilvyn.js replaces Infinity with "immune" on the character sheet
     // Air Domain
     rules.defineRule
-      ('resistance.Electricity', 'saveNotes.electricityResistance', '^=', null);
+      ('resistance.Electricity', 'saveNotes.electricityResistance', '^=', null)
     rules.defineRule('saveNotes.electricityResistance',
       'casterLevels.Air', '=', 'source>=20 ? Infinity : source>=12 ? 20 : 10'
     );
@@ -7066,14 +7066,12 @@ Pathfinder.classRulesExtra = function(rules, name) {
     rules.defineRule
       ('companionMasterLevel', 'casterLevels.Animal', '^=', 'source - 3');
     // Earth Domain
-    rules.defineRule
-      ('resistance.Acid', 'saveNotes.acidResistance', '^=', null);
+    rules.defineRule('resistance.Acid', 'saveNotes.acidResistance', '^=', null)
     rules.defineRule('saveNotes.acidResistance',
       'casterLevels.Earth', '=', 'source>=20 ? Infinity : source>=12 ? 20 : 10'
     );
     // Fire Domain
-    rules.defineRule
-      ('resistance.Fire', 'saveNotes.fireResistance', '^=', null);
+    rules.defineRule('resistance.Fire', 'saveNotes.fireResistance', '^=', null)
     rules.defineRule('saveNotes.fireResistance',
       'casterLevels.Fire', '=', 'source>=20 ? Infinity : source>=12 ? 20 : 10'
     );
@@ -7082,7 +7080,7 @@ Pathfinder.classRulesExtra = function(rules, name) {
       'levels.Cleric', '=', '1 + Math.floor(source / 5)'
     );
     // Water Domain
-    rules.defineRule('resistance.Cold', 'saveNotes.coldResistance', '^=', null);
+    rules.defineRule('resistance.Cold', 'saveNotes.coldResistance', '^=', null)
     rules.defineRule('saveNotes.coldResistance',
       'casterLevels.Water', '=', 'source>=20 ? Infinity : source>=12 ? 20 : 10'
     );
@@ -7298,8 +7296,6 @@ Pathfinder.classRulesExtra = function(rules, name) {
     rules.defineRule('featureNotes.bonusFeats(Monk)',
       classLevel, '=', '1 + Math.floor((source + 2) / 4)'
     );
-    rules.defineRule
-      ('resistance.Disease', 'saveNotes.purityOfBody', '=', '"immune"');
     rules.defineRule
       ('saveNotes.diamondSoul', classLevel, '=', '10 + source');
     rules.defineRule('selectableFeatureCount.Monk (Bonus Feats)',
@@ -7621,17 +7617,6 @@ Pathfinder.classRulesExtra = function(rules, name) {
     rules.defineRule('combatNotes.claws',
       'clawsDamageLevel', '=', '["1d3", "1d4", "1d6", "1d8"][source]'
     );
-    rules.defineRule('resistance.Acid', 'saveNotes.demonicMight', '^=', '10');
-    rules.defineRule('resistance.Cold', 'saveNotes.demonicMight', '^=', '10');
-    // N.B. Quilvyn.js replaces Infinity with "immune" on the character sheet
-    rules.defineRule('resistance.Electricity',
-      'saveNotes.demonResistances', '^=', null,
-      'saveNotes.demonicMight', '=', 'Infinity'
-    );
-    rules.defineRule('resistance.Fire', 'saveNotes.demonicMight', '^=', '10');
-    rules.defineRule('resistance.Poison',
-      'saveNotes.demonicMight', '=', 'Infinity'
-    );
     rules.defineRule('saveNotes.demonResistances',
       'bloodlineLevels.Abyssal', '=', 'source>=9 ? 10 : 5'
     );
@@ -7656,20 +7641,6 @@ Pathfinder.classRulesExtra = function(rules, name) {
     rules.defineRule('spellsAvailable.S', 'magicNotes.newArcana', '+=', null);
 
     // Bloodline Celestial
-    // N.B. Quilvyn.js replaces Infinity with "immune" on the character sheet
-    rules.defineRule('resistance.Acid',
-      'saveNotes.celestialResistances', '^=', null,
-      'saveNotes.ascension', '=', 'Infinity'
-    );
-    rules.defineRule('resistance.Cold',
-      'saveNotes.celestialResistances', '^=', null,
-      'saveNotes.ascension', '=', 'Infinity'
-    );
-    rules.defineRule
-      ('resistance.Electricity', 'saveNotes.ascension', '^=', '10');
-    rules.defineRule('resistance.Fire', 'saveNotes.ascension', '^=', '10');
-    rules.defineRule
-      ('resistance.Petrification', 'saveNotes.ascension', '=', 'Infinity');
     rules.defineRule('saveNotes.celestialResistances',
       'bloodlineLevels.Celestial', '=', 'source>=9 ? 10 : 5'
     );
@@ -7713,10 +7684,6 @@ Pathfinder.classRulesExtra = function(rules, name) {
         'saveNotes.powerOfWyrms', '^=', 'dict.bloodlineEnergy=="' + e.toLowerCase() + '" ? Infinity : null'
       );
     });
-    rules.defineRule
-      ('resistance.Paralysis', 'saveNotes.powerOfWyrms', '=', 'Infinity');
-    rules.defineRule
-      ('resistance.Sleep', 'saveNotes.powerOfWyrms', '=', 'Infinity');
     rules.defineRule('saveNotes.dragonResistances',
       'bloodlineLevels.Draconic', '=', 'source>=9 ? 10 : 5'
     );
@@ -7755,25 +7722,12 @@ Pathfinder.classRulesExtra = function(rules, name) {
       ('casterLevels.SoulOfTheFey', 'bloodlineLevels.Fey', '=', null);
 
     // Bloodline Infernal
-    rules.defineRule('resistance.Acid', 'saveNotes.powerOfThePit', '^=', '10');
-    rules.defineRule('resistance.Cold', 'saveNotes.powerOfThePit', '^=', '10');
-    // N.B. Quilvyn.js replaces Infinity with "immune" on the character sheet
-    rules.defineRule('resistance.Fire',
-      'saveNotes.infernalResistances', '^=', null,
-      'saveNotes.powerOfThePit', '^=', 'Infinity'
-    );
-    rules.defineRule
-      ('resistance.Poison', 'saveNotes.powerOfThePit', '^=', 'Infinity');
     rules.defineRule('saveNotes.infernalResistances',
       'bloodlineLevels.Infernal', '=', 'source>=9 ? 10 : 5'
     );
 
     // Bloodline Undead
     rules.defineRule('damageReduction.-', 'combatNotes.oneOfUs', '^=', '5');
-    ['Cold', 'Nonlethal', 'Paralysis', 'Sleep'].forEach(c => {
-      rules.defineRule
-       ('resistance.' + c, 'saveNotes.oneOfUs', '^=', 'Infinity');
-    });
     rules.defineRule("saveNotes.death'sGift",
       'bloodlineLevels.Undead', '=', 'source>=9 ? 10 : 5'
     );
