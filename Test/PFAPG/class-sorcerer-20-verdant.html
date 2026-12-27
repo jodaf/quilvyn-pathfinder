@@ -91,12 +91,6 @@ var attributes = {
         <td><i>Bloodline: 1 selection</i></td>
       </tr><tr style="text-align:center">
         <td><i>Bonus Feat (Human): +1 General Feat</i></td>
-      </tr><tr style="text-align:center">
-        <td><i>Shepherd Of The Trees: Has 30' tremorsense</i></td>
-      </tr><tr style="text-align:center">
-        <td>Photosynthesis: Has no need to eat/2 hr sleep gives benefits of 8 hr</td>
-      </tr><tr style="text-align:center">
-        <td>Tremorsense: R30' Senses creatures via ground vibrations</td>
       </tr></table>
 </td>
     </tr></table>
@@ -137,6 +131,8 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Deft Hands: +4 Disable Device/+2 Sleight Of Hand</i></td>
       </tr><tr style="text-align:center">
+        <td><i>Shepherd Of The Trees: Has 30' Tremorsense</i></td>
+      </tr><tr style="text-align:center">
         <td><i>Skill Focus (Craft (Armor)): +3 Craft (Armor)</i></td>
       </tr><tr style="text-align:center">
         <td><i>Skill Focus (Handle Animal): +3 Handle Animal</i></td>
@@ -148,6 +144,8 @@ var attributes = {
         <td><i>Skill Focus (Use Magic Device): +3 Use Magic Device</i></td>
       </tr><tr style="text-align:center">
         <td><i>Skilled: +20 Skill ranks</i></td>
+      </tr><tr style="text-align:center">
+        <td>Tremorsense: R30' Can sense creatures via ground vibrations</td>
       </tr></table>
 </td>
     </tr></table>
@@ -163,7 +161,7 @@ var attributes = {
       <tr style="text-align:center">
         <td><b>Hit Points</b>: 91</td>
         <td><b>Initiative</b>: +6</td>
-        <td><b>AC/Touch/Flat</b>: 16/16/14</td>
+        <td><b>AC/Touch/Flat</b>: 16/12/14</td>
         <td><b>Attacks Per Round</b>: 2</td>
         <td><b>Base/Melee/Ranged Attack</b>: +10/+12/+12</td>
         <td><b>Combat Maneuver Bonus/Defense</b>: +12/24</td>
@@ -186,13 +184,13 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td><b>Combat Notes</b>:       <table id="CombatNotes" style="width:100%">
       <tr style="text-align:center">
-        <td><i>Armor Class Modifiers: Dexterity: +2</i></td>
+        <td><i>Armor Class Modifiers: Dexterity: +2; Natural Armor: +4</i></td>
       </tr><tr style="text-align:center">
         <td><i>Dexterity Attack Adjustment: +2</i></td>
       </tr><tr style="text-align:center">
         <td><i>Improved Initiative: +4 Initiative</i></td>
       </tr><tr style="text-align:center">
-        <td><i>Shepherd Of The Trees: +4 Armor Class</i></td>
+        <td><i>Shepherd Of The Trees: +4 natural armor bonus to Armor Class</i></td>
       </tr><tr style="text-align:center">
         <td><i>Strength Attack Adjustment: +2</i></td>
       </tr><tr style="text-align:center">
@@ -204,13 +202,14 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>Killer: Inflicts extra damage equal to the weapon damage multiplier on critical hits</td>
       </tr><tr style="text-align:center">
-        <td>Tanglevine: May make R15' +23 CMB disarm, steal, or trip maneuver 6/dy</td>
+        <td>Tanglevine: Can use a standard action to make a R15' +23 CMB Disarm, Steal, or Trip maneuver 6 times per day</td>
       </tr></table>
 </td>
     </tr><tr style="text-align:center">
       <td>      <table id="SavesAndResistance" style="width:100%">
       <tr style="text-align:center">
         <td><b>Save</b>: Fortitude: +7; Reflex: +8; Will: +13</td>
+        <td><b>Resistance</b>: Paralysis: immune; Poison: immune; Polymorph: immune; Sleep: immune; Stunning: immune</td>
       </tr></table>
 </td>
     </tr><tr style="text-align:center">
@@ -220,11 +219,11 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Resilient: +1 Fortitude</i></td>
       </tr><tr style="text-align:center">
+        <td><i>Shepherd Of The Trees: Has immunity to paralysis, poison, polymorph, sleep, and stunning</i></td>
+      </tr><tr style="text-align:center">
         <td><i>Wisdom Will Adjustment: +1</i></td>
       </tr><tr style="text-align:center">
-        <td>Photosynthesis: +4 vs. poison and sleep</td>
-      </tr><tr style="text-align:center">
-        <td>Shepherd Of The Trees: Immune to paralysis, poison, polymorph, sleep, and stunning</td>
+        <td>Photosynthesis: +4 vs. poison and sleep/Has no need to eat/2 hr of sleep gives the benefits of 8 hr</td>
       </tr></table>
 </td>
     </tr></table>
@@ -284,7 +283,7 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td><i>Spell Focus (Necromancy): +1 Spell DC (Necromancy)</i></td>
     </tr><tr style="text-align:center">
-      <td>Bloodline Verdant: Casting personal spell gives +1/spell level to Armor Class for 1d4 rd</td>
+      <td>Bloodline Verdant: Casting a personal spell gives a natural armor bonus to Armor Class equal to the spell level for 1d4 rd</td>
     </tr><tr style="text-align:center">
       <td>Cantrips: Knows 0-level spells</td>
     </tr><tr style="text-align:center">
@@ -298,9 +297,9 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td>Expanded Arcana: +1 spells known, or +2 of a lower level than maximum</td>
     </tr><tr style="text-align:center">
-      <td>Massmorph: May use <i>Plant Growth</i> and <i>Diminish Plants</i> at will, <i>Tree Shape</i> or <i>Plant Shape II</i> 1/dy</td>
+      <td>Massmorph: Can use <i>Plant Growth</i> and <i>Diminish Plants</i> effects at will and <i>Tree Shape</i> or <i>Plant Shape II</i> once per day</td>
     </tr><tr style="text-align:center">
-      <td>Rooting: May suffer Speed reduction to 5' to gain +4 Armor Class, +10 CMD vs. bull rush, overrun, reposition, and trip, 30' tremorsense, and regain 1 hit points/rd for 20 min/dy</td>
+      <td>Rooting: Can use a move action and reduce Speed to 5' to regain 1 hit point per rd and gain a +4 natural armor bonus to Armor Class, +10 CMD vs. Bull Rush, Overrun, Reposition, and Trip, and 30' Tremorsense, for 20 min per day</td>
     </tr><tr style="text-align:center">
       <td>Thundering Spell: Can cast a damaging spell using a spell slot 2 levels higher than normal to have it also inflict deafened for a number of rd equal to the spell level (<b>save</b> negates—the spell save it it allows one and Fortitude otherwise)</td>
     </tr></table>

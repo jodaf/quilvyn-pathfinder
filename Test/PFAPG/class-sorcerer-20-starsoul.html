@@ -92,13 +92,11 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Bonus Feat (Human): +1 General Feat</i></td>
       </tr><tr style="text-align:center">
-        <td><i>Voidwalker: Has Low-Light Vision feature</i></td>
+        <td><i>Voidwalker: Has the Low-Light Vision feature</i></td>
       </tr><tr style="text-align:center">
         <td>Low-Light Vision: Can see double the normal distance in poor light</td>
       </tr><tr style="text-align:center">
-        <td>Starborn: Suffers no sight penalty from natural or magical darkness</td>
-      </tr><tr style="text-align:center">
-        <td>Voidwalker: Does not need to breathe</td>
+        <td>Starborn: Suffers no vision penalty from natural or magical darkness</td>
       </tr></table>
 </td>
     </tr></table>
@@ -204,13 +202,14 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>Killer: Inflicts extra damage equal to the weapon damage multiplier on critical hits</td>
       </tr><tr style="text-align:center">
-        <td>Starborn: Self regains 1 hit points/rd at night when outdoors</td>
+        <td>Starborn: Regains 1 hit point per rd at night when outdoors</td>
       </tr></table>
 </td>
     </tr><tr style="text-align:center">
       <td>      <table id="SavesAndResistance" style="width:100%">
       <tr style="text-align:center">
         <td><b>Save</b>: Fortitude: +7; Reflex: +8; Will: +13</td>
+        <td><b>Resistance</b>: Blindness: immune; Cold: immune; Fire: 5</td>
       </tr></table>
 </td>
     </tr><tr style="text-align:center">
@@ -220,11 +219,13 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Resilient: +1 Fortitude</i></td>
       </tr><tr style="text-align:center">
+        <td><i>Starborn: Has immunity to cold and blindness</i></td>
+      </tr><tr style="text-align:center">
+        <td><i>Voidwalker: Has resistance 5 to cold and fire</i></td>
+      </tr><tr style="text-align:center">
         <td><i>Wisdom Will Adjustment: +1</i></td>
       </tr><tr style="text-align:center">
-        <td>Starborn: Immune to cold and blindness</td>
-      </tr><tr style="text-align:center">
-        <td>Voidwalker: Resistance 5 to cold/Resistance 5 to fire</td>
+        <td>Voidwalker: Does not need to breathe</td>
       </tr></table>
 </td>
     </tr></table>
@@ -272,15 +273,17 @@ var attributes = {
   </tr><tr style="text-align:center">
     <td><b>Magic Notes</b>:     <table id="MagicNotes" style="width:100%">
     <tr style="text-align:center">
-      <td><i>Breaching The Gulf: +3 caster level on teleportation spells/R30' May teleport target to void, inflicting 6d6 HP cold/rd and suffocation (DC 23 Will negates or ends) 1/dy</i></td>
+      <td><i>Breaching The Gulf: +3 caster level on Teleportation spells</i></td>
     </tr><tr style="text-align:center">
       <td><i>Charisma Sorcerer Spell Slot Bonus: Spell level S1, S2, S3</i></td>
     </tr><tr style="text-align:center">
       <td><i>Spell Focus (Necromancy): +1 Spell DC (Necromancy)</i></td>
     </tr><tr style="text-align:center">
-      <td>Aurora Borealis: May use modified <i>Wall Of Fire</i> effects that inflict cold damage and fascinate 40 HD of creatures w/in 10' (DC 23 Will negates) for 20 rd/dy</td>
+      <td>Aurora Borealis: Can use modified <i>Wall Of Fire</i> effects that inflict cold damage upon contact and fascinate 40 HD of creatures within 10' of a chosen side (<b>save Will</b> DC 23 negates) for 20 rd per day</td>
     </tr><tr style="text-align:center">
-      <td>Bloodline Starsoul: Evocation spells inflict dazzled for 1 rd/spell level</td>
+      <td>Bloodline Starsoul: Evocation spells inflict dazzled for 1 rd per spell level on those who fail their saves</td>
+    </tr><tr style="text-align:center">
+      <td>Breaching The Gulf: R30' Can teleport the target into the void, inflicting 6d6 HP cold per rd and suffocation (<b>save Will</b> DC 23 negates; additional saves each rd end) once per day</td>
     </tr><tr style="text-align:center">
       <td>Cantrips: Knows 0-level spells</td>
     </tr><tr style="text-align:center">
@@ -294,7 +297,7 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td>Expanded Arcana: +1 spells known, or +2 of a lower level than maximum</td>
     </tr><tr style="text-align:center">
-      <td>Minute Meteors: R30' 5' diameter inflicts 1d4+10 HP fire (DC 23 Reflex negates) 6/dy</td>
+      <td>Minute Meteors: R30' 5' diameter, 30' high cylinder inflicts 1d4+10 HP fire (<b>save Reflex</b> DC 23 negates) 6 times per day</td>
     </tr><tr style="text-align:center">
       <td>Thundering Spell: Can cast a damaging spell using a spell slot 2 levels higher than normal to have it also inflict deafened for a number of rd equal to the spell level (<b>save</b> negates—the spell save it it allows one and Fortitude otherwise)</td>
     </tr></table>

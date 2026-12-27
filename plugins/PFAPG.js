@@ -1483,10 +1483,11 @@ PFAPG.FEATURES = {
      'Section=magic ' +
      'Note="Caster level bonus for <i>Cure</i> spell effects is +%{mysteryLevel}"',
   'Final Revelation (Life Mystery)':
-    'Section=combat,save ' +
+    'Section=combat,save,save ' +
     'Note=' +
       '"Does not die until reaching -%{constitution*2+1} hit points",' +
-      '"Has immunity to bleed, death attack, exhaustion, fatigue, nausea, sickened, and negative level effects/Ability scores cannot be drained below 1/Automatically saves vs. massive damage"',
+      '"Has immunity to bleed, death attack, exhaustion, fatigue, nausea, sickened, and negative level effects",' +
+      '"Ability scores cannot be drained below 1/Saves vs. massive damage automatically succeed"',
   'Healing Hands':
     'Section=skill,skill ' +
     'Note=' +
@@ -1883,7 +1884,7 @@ PFAPG.FEATURES = {
     'Note="Successful attack with a chosen natural weapon allows a free combat maneuver to grapple/+4 grapple CMB"',
   'Immunity Evolution':
     'Section=companion ' +
-    'Note="Has immunity to %{$\'features.Immunity Evolution\'>1?$\'features.Immunity Evolution\'+\' choices\':\'a choice\'} of acid, cold, electricity, fire, and sonic"',
+    'Note="Companion has immunity to %{$\'features.Immunity Evolution\'>1?$\'features.Immunity Evolution\'+\' choices\':\'a choice\'} of acid, cold, electricity, fire, and sonic"',
   'Limbs (Arms) Evolution':
     'Section=companion ' +
     'Note="Has %{$\'features.Limbs (Arms) Evolution\'>1?$\'features.Limbs (Arms) Evolution\'+\' pairs\':\'a pair\'} of arms"',
@@ -2837,7 +2838,7 @@ PFAPG.FEATURES = {
 
   // Druid
   // Aquatic Druid
-  'Aquatic Adaptation':
+  'Aquatic Adaptation (Druid)':
     'Section=ability,combat,skill ' +
     'Note=' +
       '"Cannot be tracked in aquatic terrain",' +
@@ -2864,8 +2865,10 @@ PFAPG.FEATURES = {
       '"Remains comfortable down to -50F"',
   // Arctic Druid
   'Arctic Endurance':
-    'Section=save ' +
-    'Note="Remains comfortable down to -50F/Has immunity to being dazzled"',
+    'Section=save,save ' +
+    'Note=' +
+      '"Has immunity to dazzled",' +
+      '"Remains comfortable down to -50F"',
   'Arctic Native':
     'Section=ability,combat,skill ' +
     'Note=' +
@@ -2941,8 +2944,10 @@ PFAPG.FEATURES = {
       '"Suffers no Speed penalty in sandy or desert terrain",' +
       '"Suffers no Acrobatics or Stealth penalty in sandy or desert terrain"',
   'Shaded Vision':
-    'Section=save ' +
-    'Note="+2 vs. gaze, figments, and patterns/Has immunity to blinding and dazzling"',
+    'Section=save,save ' +
+    'Note=' +
+      '"Has immunity to blinded and dazzled",' +
+      '"+2 vs. gaze, figments, and patterns"',
   // Jungle Druid
   'Jungle Guardian':
     'Section=ability,combat,skill ' +
@@ -2978,10 +2983,11 @@ PFAPG.FEATURES = {
       '"+%{levels.Druid//2} Initiative in mountainous terrain",' +
       '"+%{levels.Druid//2} Climb, Knowledge (Geography), Perception, Stealth, and Survival in mountainous terrain"',
   'Spire Walker':
-    'Section=combat,save ' +
+    'Section=combat,save,save ' +
     'Note=' +
       '"Retains Dexterity bonus to Armor Class while climbing",' +
-      '"Remains comfortable to -50F/Has immunity to altitude sickness"',
+      '"Has immunity to altitude sickness",' +
+      '"Remains comfortable to -50F"',
   'Sure-Footed (Druid)':
     'Section=ability,skill ' +
     'Note=' +
@@ -3036,7 +3042,7 @@ PFAPG.FEATURES = {
     'Section=skill ' +
     'Note="+2 Diplomacy/+2 Knowledge (History)/+2 Knowledge (Local)/+2 Knowledge (Nobility)/Diplomacy, Knowledge (History), Knowledge (Local), and Knowledge (Nobility) are class skills"',
   'Mental Strength':
-    'Section=save Note="Has immunity to charm/Has immunity to compulsion"',
+    'Section=save Note="Has immunity to charm and compulsion"',
   'Resist Temptation':'Section=save Note="+2 vs. divinations and enchantments"',
   'Spontaneous Casting (Urban Druid)':
     'Section=magic Note="Can cast domain spells in place of prepared spells"',
@@ -3506,7 +3512,7 @@ PFAPG.FEATURES = {
       '"Can spend 1 Ki Point to gain DR %{combatNotes.adamantineMonk*2}/- until the start of the next turn"',
   'Bastion Stance':
     'Section=combat ' +
-    'Note="%{levels.Monk>15?\'Has immunity to all forced movement\':\'Ending a turn in the same space that it started gives immunity to knocked prone and forced movement until the start of the next turn\'}"',
+    'Note="%{levels.Monk>15?\'Immune to forced movement\':\'Ending a turn in the same space that it started gives immunity to knocked prone and forced movement until the start of the next turn\'}"',
   'Iron Limb Defense':
     'Section=combat ' +
     'Note="Ending a turn in the same space that it started gives a +2 shield bonus Armor Class and CMD until the start of the next turn; can spend 1 Ki Point to increase this to +4"',
@@ -3656,7 +3662,7 @@ PFAPG.FEATURES = {
     'Note="Can bind a fiendish spirit to a weapon for %{levels.Antipaladin} min %{levels.Antipaladin>8?(levels.Antipaladin-1)//4+\' times\':\'once\'} per day; while bound, the weapon gains %{(levels.Antipaladin-2)//3} benefits chosen from a +1 enhancement to attacks and damage (this stacks with an existing enhancement to a maximum of +5) or choices of <i>anarchic</i>, <i>flaming</i>, <i>flaming burst</i>, <i>keen</i>, <i>speed</i>, <i>unholy</i>, <i>vicious</i>, <i>vorpal</i>, or <i>wounding</i>; destruction a bound weapon prevents binding another and inflicts -1 attacks and damage for 30 days or until an Antialadin level is gained"',
   'Plague Bringer':
     'Section=save ' +
-    'Note="Has immunity to the effects of disease; can be a carrier"',
+    'Note="Immune to the effects of disease, but can be a carrier"',
   'Smite Good':
     'Section=combat ' +
     'Note="Can gain +%{charismaModifier>?0} attacks, inflict +%{levels.Antipaladin} HP, bypass DR, and gain a +%{charismaModifier>?0} deflection bonus to Armor Class vs. a chosen good foe %{levels.Antipaladin>3?(levels.Antipaladin+2)//3+\' times\':\'once\'} per day; inflicts an additional +%{levels.Antipaladin} HP on the first hit if the target is an outsider, dragon, cleric, or paladin"',
@@ -4064,19 +4070,21 @@ PFAPG.FEATURES = {
     'Note="Can bypass a trap with any successful Disable Device check and change which creatures can safely pass a magical trap"',
 
   // Sorcerer
+  'Tremorsense':
+    'Section=skill Note="R30\' Can sense creatures via ground vibrations"',
   // Bloodline Aquatic
   'Aquatic Adaptation (Sorcerer)':
-    'Section=ability,combat,feature,save ' +
+    'Section=ability,combat,save,skill ' +
     'Note=' +
       '"Has a %{levels.Sorcerer>=15?60:30}\' swim Speed",' +
       '"+1 natural armor bonus to Armor Class",' +
-      '"Has %{levels.Sorcerer>=15?60:30}\' Blindsense underwater",' +
-      '"Has resistance 5 to cold"',
+      '"Has resistance 5 to cold",' +
+      '"Has %{levels.Sorcerer>=15?60:30}\' Blindsense underwater"',
   'Aquatic Telepathy':
-    'Section=feature,magic ' +
+    'Section=magic,skill ' +
     'Note=' +
-      '"R100\' Can communicate telepathically with aquatic, water, and swimming creatures",' +
-      '"Can cast <i>Suggestion</i> on aquatic, water, and swimming creatures %{charismaModifier} times per day%{levels.Sorcerer>=15?\' and <i>Demand</i> or <i>Greater Planar Ally</i> once per day\':\'\'}" ' +
+      '"Can cast <i>Suggestion</i> on aquatic, water, and swimming creatures %{charismaModifier} times per day%{levels.Sorcerer>=15?\' and <i>Demand</i> or <i>Greater Planar Ally</i> once per day\':\'\'}",' +
+      '"R100\' Can communicate telepathically with aquatic, water, and swimming creatures" ' +
     'Spells="Suggestion","15:Demand","15:Greater Planar Ally" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Sorcerer',
@@ -4093,23 +4101,23 @@ PFAPG.FEATURES = {
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Sorcerer',
   'Deep One':
-    'Section=combat,features,feature,magic,save,save ' +
+    'Section=combat,magic,save,save,skill,skill ' +
     'Note=' +
       '"Has DR 10/piercing",' +
-      '"Has 60\' Blindsense",' +
-      '"Has 120\' Blindsight and the Evasion feature when underwater",' +
       '"Has continuous <i>Freedom Of Movement</i> effects",' +
-      '"Has resistance 20 to cold",' +
-      '"Has immunity to water pressure damage" ' +
+      '"Has immunity to deep water pressure/Has resistance 20 to cold",' +
+      '"Has the Evasion feature when underwater",' +
+      '"Has 60\' Blindsense",' +
+      '"Has 120\' Blindsight when underwater" ' +
     'Spells="Freedom Of Movement" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Sorcerer',
   'Dehydrating Touch':
     'Section=combat ' +
-    'Note="Touch inflicts 1d6+%{levels.Sorcerer//2} HP nonlethal, or lethal to oozes, plants, aquatic, and water creatures, and sickened for 1 rd %{charismaModifier+3} times per day"',
+    'Note="Touch inflicts sickened for 1 rd and 1d6+%{levels.Sorcerer//2} HP nonlethal (lethal to oozes, plants, aquatic, and water creatures) %{charismaModifier+3} times per day"',
   'Raise The Deep':
     'Section=magic ' +
-    'Note="Can raise water as per <i>Control Water</i>%{levels.Sorcerer>=20?\' with double normal dimensions\':\'\'} for %{levels.Sorcerer} rd even when no water is present once per day" ' +
+    'Note="Can raise water as per <i>Control Water</i>%{levels.Sorcerer>=20?\' with double the normal dimensions\':\'\'} even when no water is present for %{levels.Sorcerer} rd once per day" ' +
     'Spells="Control Water" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Sorcerer',
@@ -4124,8 +4132,8 @@ PFAPG.FEATURES = {
   'Bloodline Boreal':
     'Section=magic,skill ' +
     'Note=' +
-      // TODO does this work?
-      '"+1 Spell DC (Cold)",' +
+      // N.B. incorporation of DC bonuses only works for school
+      '"+1 Spell DC on cold spells",' +
       '"Survival is a class skill" ' +
     'Spells=' +
       '"3:Enlarge Person","5:Rage","7:Elemental Aura",' +
@@ -4134,17 +4142,19 @@ PFAPG.FEATURES = {
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Sorcerer',
   'Child Of Ancient Winters':
-    'Section=feature,save ' +
+    'Section=combat,feature,save,save ' +
     'Note=' +
+      '"Immune to Sneak Attack and critical hits",' +
       '"Has the cold subtype",' +
-      '"Has immunity to fatigue, exhaustion, Sneak Attack, and critical hits/Has vulnerability to fire"',
+      '"Has immunity to fatigue and exhaustion",' +
+      '"Has vulnerability to fire"',
   'Cold Steel':
     'Section=magic ' +
-    'Note="Touched weapon or collection of 50 pieces of ammunition gains the <i>frost</i> property for %{levels.Sorcerer//2>?1} rd%{levels.Sorcerer>=9?\' or the <i>icy burst</i> property for \'+(levels.Sorcerer//4)+\' rd\':\'\'} %{charismaModifier+3} times per day"',
+    'Note="Gives a touched weapon or collection of 50 pieces of ammunition the <i>frost</i> property for %{levels.Sorcerer//2>?1} rd%{levels.Sorcerer>=9?\' or the <i>icy burst</i> property for \'+(levels.Sorcerer//4)+\' rd\':\'\'} %{charismaModifier+3} times per day"',
   'Icewalker':
     'Section=ability,magic,save ' +
     'Note=' +
-      '"Can move across ice and snow at full speed without leaving tracks",' +
+      '"Can move across ice and snow at full Speed without leaving tracks",' +
       '"Can use <i>Spider Climb</i> effects at will on icy surfaces",' +
       '"Has resistance %V to cold" ' +
     'Spells="Spider Climb" ' +
@@ -4154,7 +4164,7 @@ PFAPG.FEATURES = {
     'Section=combat,magic,skill ' +
     'Note=' +
       '"Ignores concealment from snowy, icy, or foggy weather",' +
-      '"Can use cold <i>Fire Shield</i> effects that inflict a 20% miss chance on attackers and give +%{levels.Sorcerer//2} Stealth in snowy or icy areas for %{levels.Sorcerer} rd %{levels.Sorcerer>16(levels.Sorcerer-11)//3+\' times\':\'once\'} per day",' +
+      '"Can use cold <i>Fire Shield</i> effects that inflict a 20% miss chance on attackers and give +%{levels.Sorcerer//2} Stealth in snowy or icy areas for %{levels.Sorcerer} rd %{levels.Sorcerer>16?(levels.Sorcerer-11)//3+\' times\':\'once\'} per day",' +
       '"Suffers no Perception penalty from snowy, icy, or foggy weather" ' +
     'Spells="Fire Shield" ' +
     'SpellAbility=Charisma ' +
@@ -4173,16 +4183,16 @@ PFAPG.FEATURES = {
     'SpellLevel="levels.Sorcerer"',
   'Crystal Shard':
     'Section=magic ' +
-    'Note="Touched metal or stone weapon or collection of 50 pieces of ammunition gains +2 attack and +2d6 HP damage vs. earth, ooze, stone, and metal creatures for 1 min %{levels.Sorcerer>=20?\'3 times\':levels.Sorcerer>=17?\'2 times\':\'once\'} per day"',
+    'Note="Gives a touched metal or stone weapon or collection of 50 pieces of ammunition +2 attack and +2d6 HP damage vs. earth, ooze, stone, and metal creatures for 1 min %{levels.Sorcerer>=20?\'3 times\':levels.Sorcerer>=17?\'2 times\':\'once\'} per day"',
   'Earth Glide':
     // TODO: inline %V? Oracle min, Sorcerer min, Wizard rd
     'Section=ability ' +
     'Note="Can move through earth and stone at %{$\'features.Deep Earth\'?\'half\':\'full\'} Speed, leaving no trace, for %V per day"',
   'Rockseer':
-    'Section=feature,magic,skill ' +
+    'Section=magic,skill,skill ' +
     'Note=' +
-      '"Has the Stonecunning feature%{levels.Sorcerer>=9?\\" and 30\' Tremorsense\\":\'\'}",' +
-      '"Can see 20\' through 1\' of stone 1\\" of metal, or 3\' of wood and dirt for %{levels.Sorcerer} rd per day",' +
+      '"Can see 20\' through 1\' of stone, 1\\" of metal, or 3\' of wood and dirt for %{levels.Sorcerer} rd per day",' +
+      '"Has the Stonecunning %1",' +
       '"+2 Perception for unusual stonework"',
   'Strength Of Stone':
     'Section=ability,combat,combat,save ' +
@@ -4193,8 +4203,8 @@ PFAPG.FEATURES = {
       '"Has immunity to petrification"',
   'Tremor':
     'Section=combat ' +
-    'Note="R30\' Shaking ground inflicts +%{levels.Sorcerer+charismaModifier} CMB Trip %{charismaModifier+3} times per day"',
-  // Dreamspun
+    'Note="R30\' Shaking ground inflicts a +%{levels.Sorcerer+charismaModifier} CMB Trip %{charismaModifier+3} times per day"',
+  // Bloodline Dreamspun
   'Bloodline Dreamspun':
     'Section=magic,skill ' +
     'Note=' +
@@ -4222,7 +4232,7 @@ PFAPG.FEATURES = {
   'Lullaby':
     'Section=magic ' +
     'Note=' +
-      '"Can use <i>Lullaby</i> effects that inflict -4 saves vs. sleep effects for 1 min %{charismaModifier+3} times per day" ' +
+      '"Can use <i>Lullaby</i> effects that inflict -4 Will vs. sleep for 1 min %{charismaModifier+3} times per day" ' +
     'Spells="Lullaby" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Sorcerer',
@@ -4256,11 +4266,10 @@ PFAPG.FEATURES = {
     'Note="R30\' Hurled protoplasm inflicts entanglement and 1 HP acid per rd for 1d3 rd %{charismaModifier+3} times per day"',
   'Reality Wrinkle':
     'Section=combat ' +
-    'Note="10\' radius inflicts a 20% miss chance on outside attacks for %{levels.Sorcerer} rd per day"',
+    'Note="10\' radius inflicts a 20% miss chance on attacks from outside for %{levels.Sorcerer} rd per day"',
   'Spatial Tear':
     'Section=magic ' +
-    'Note=' +
-      '"Can use combined <i>Dimension Door</i> and <i>Black Tentacles</i> effects %{levels.Sorcerer>=20?\'2 times\':\'once\'} per day" ' +
+    'Note="Can use <i>Dimension Door</i> effects and invoke <i>Black Tentacles</i> on the starting location %{levels.Sorcerer>=20?\'2 times\':\'once\'} per day" ' +
     'Spells="Black Tentacles","Dimension Door" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Sorcerer',
@@ -4268,7 +4277,7 @@ PFAPG.FEATURES = {
   'Bloodline Serpentine':
     'Section=magic,skill ' +
     'Note=' +
-      '"Can use mind-affecting and language-dependent spells to affect animals, magical beasts, and monstrous humanoids as if they were humanoids",' +
+      '"Can affect animals, magical beasts, and monstrous humanoids with mind-affecting and language-dependent spells as if they were humanoids",' +
       '"Diplomacy is a class skill" ' +
     'Spells=' +
       '"3:Hypnotism","5:Delay Poison","7:Summon Monster III",' +
@@ -4295,7 +4304,7 @@ PFAPG.FEATURES = {
     'SpellLevel=levels.Sorcerer',
   "Serpent's Fang":
     'Section=combat ' +
-    'Note="Can attack with %{levels.Sorcerer>=5?\'magical\':\'\'} fangs that inflict 1d%{features.Small?3:4}%{strengthModifier>0?\'+\'+strengthModifier:strengthModifier<0?strengthModifier:\'\'} HP plus poison that inflicts 1%{levels.Sorcerer>=11?\'d4\':levels.Sorcerer>=5?\'d2\':\'\'} point%{levels.Sorcerer>=5?\'s\':\'\'} of Constitution damage per rd for 6 rd (save Fortitude DC %{10+levels.Sorcerer//2+constitutionModifier} negates; additional saves each rd end%{levels.Sorcerer>=7?\' after 2 successes\':\'\'}) for %{charismaModifier+3} rd per day"',
+    'Note="Can attack with %{levels.Sorcerer>=5?\'magical\':\'\'} fangs that inflict 1d%{features.Small?3:4}%{strengthModifier>0?\'+\'+strengthModifier:strengthModifier<0?strengthModifier:\'\'} HP, plus poison that inflicts 1%{levels.Sorcerer>=11?\'d4\':levels.Sorcerer>=5?\'d2\':\'\'} point%{levels.Sorcerer>=5?\'s\':\'\'} of Constitution damage per rd for 6 rd (save Fortitude DC %{10+levels.Sorcerer//2+constitutionModifier} negates; additional saves each rd end%{levels.Sorcerer>=7?\' after 2 successes\':\'\'}), for %{charismaModifier+3} rd per day"',
   'Serpentfriend':
     'Section=feature,magic ' +
     'Note=' +
@@ -4329,8 +4338,10 @@ PFAPG.FEATURES = {
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Sorcerer',
   'Nighteye':
-    'Section=feature ' +
-    'Note="+%{levels.Sorcerer>=9?60:30}\' Darkvision"',
+    'Section=feature,feature ' +
+    'Note=' +
+      '"Has the Darkvision feature",' +
+      '"+%{levels.Sorcerer>=9?60:30}\' Darkvision"',
   'Shadow Master (Sorcerer)':
     'Section=feature,magic ' +
     'Note=' +
@@ -4347,18 +4358,18 @@ PFAPG.FEATURES = {
   'Shadowstrike':
     'Section=combat ' +
     'Note="Touch inflicts 1d4 HP+%{levels.Sorcerer//2} nonlethal and dazzled for 1 min (Darkvision or Low-Light Vision HP only) %{charismaModifier+3} times per day"',
-
+  // Bloodline Starsoul
   'Aurora Borealis':
     'Section=magic ' +
     'Note=' +
-      '"May use modified <i>Wall Of Fire</i> effects that inflict cold damage and fascinate %{levels.Sorcerer*2} HD of creatures w/in 10\' (DC %{10+levels.Sorcerer//2+charismaModifier} Will negates) for %{levels.Sorcerer} rd/dy" ' +
+      '"Can use modified <i>Wall Of Fire</i> effects that inflict cold damage upon contact and fascinate %{levels.Sorcerer*2} HD of creatures within 10\' of a chosen side (save Will DC %{10+levels.Sorcerer//2+charismaModifier} negates) for %{levels.Sorcerer} rd per day" ' +
     'Spells="Wall Of Fire" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Sorcerer',
   'Bloodline Starsoul':
     'Section=magic,skill ' +
     'Note=' +
-      '"Evocation spells inflict dazzled for 1 rd/spell level",' +
+      '"Evocation spells inflict dazzled for 1 rd per spell level on those who fail their saves",' +
       '"Knowledge (Nature) is a class skill" ' +
     'Spells=' +
       '"3:Unseen Servant","5:Glitterdust","7:Blink",' +
@@ -4366,9 +4377,31 @@ PFAPG.FEATURES = {
       '"15:Reverse Gravity","17:Greater Prying Eyes","19:Meteor Swarm" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Sorcerer',
+  'Breaching The Gulf':
+    'Section=magic,magic ' +
+    'Note=' +
+      '"+3 caster level on Teleportation spells",' +
+      '"R30\' Can teleport the target into the void, inflicting 6d6 HP cold per rd and suffocation (save Will DC %{10+levels.Sorcerer//2+charismaModifier} negates; additional saves each rd end) once per day"',
+  'Minute Meteors':
+    'Section=magic ' +
+    'Note="R30\' 5\' diameter, 30\' high cylinder inflicts 1d4%{levels.Sorcerer>1?\'+\'+levels.Sorcerer//2:\'\'} HP fire (save Reflex DC %{10+levels.Sorcerer//2+charismaModifier} negates) %{charismaModifier+3} times per day"',
+  'Starborn':
+    'Section=combat,feature,save ' +
+    'Note=' +
+      '"Regains 1 hit point per rd at night when outdoors",' +
+      '"Suffers no vision penalty from natural or magical darkness",' +
+      '"Has immunity to cold and blindness"',
+  'Voidwalker':
+    'Section=feature,save,save ' +
+    'Note=' +
+      '"Has the Low-Light Vision feature",' +
+      '"Has resistance 5 to cold and fire",' +
+      '"Does not need to breathe"',
+  // Bloodline Stormborn
   'Bloodline Stormborn':
     'Section=magic,skill ' +
     'Note=' +
+      // TODO: automate?
       '"+1 save DC on electricity and sonic spells",' +
       '"Knowledge (Nature) is a class skill" ' +
     'Spells=' +
@@ -4377,10 +4410,32 @@ PFAPG.FEATURES = {
       '"15:Control Weather","17:Whirlwind","19:Storm Of Vengeance" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Sorcerer',
+  'Ride The Lightning':
+    'Section=magic ' +
+    'Note="Can use full-round actions to move %{speed*10}\' without provoking AOO each rd for %{levels.Sorcerer} rd once per day; inflicts Thunderbolt effects on creatures and objects along the path"',
+  'Storm Lord':
+    'Section=combat,save,skill ' +
+    'Note=' +
+      '"Can absorb damage from a foe\'s electricity or sonic attack to regain 1/3 as many hit points once per day",' +
+      '"Has immunity to deafness, stunning, and wind effects",' +
+      '"Has 120\' Blindsight against concealment by fog, mist, or weather"',
+  'Stormchild':
+    'Section=save,save,skill ' +
+    'Note=' +
+      '"Has resistance 5 to electricity and sonic",' +
+      '"Treats wind effects as %{levels.Sorcerer>=9?\'2 steps\':\'1 step\'} less severe",' +
+      '"Has 60\' Blindsense vs. concealment from fog, mist, and weather"',
+  'Thunderbolt':
+    'Section=magic ' +
+    'Note="R120\' 5\' radius, 60\' high cylinder inflicts %{levels.Sorcerer}d6 HP, half electricity and half sonic, and deafened for 1 rd (save Reflex DC %{10+levels.Sorcerer//2+charismaModifier} half HP only) %{levels.Sorcerer>=20?\'3 times\':levels.Sorcerer>=17?\'2 times\':\'once\'} per day"',
+  'Thunderstaff':
+    'Section=magic ' +
+    'Note="Touched weapon gains the <i>shock</i> property for %{levels.Sorcerer//2>?1} rd%{levels.Sorcerer>=9?\' or the <i>shocking burst</i> property for \'+(levels.Sorcerer//4)+\' rd\':\'\'} %{charismaModifier+3} times per day"',
+  // Bloodline Verdant
   'Bloodline Verdant':
     'Section=magic,skill ' +
     'Note=' +
-      '"Casting personal spell gives +1/spell level to Armor Class for 1d4 rd",' +
+      '"Casting a personal spell gives a natural armor bonus to Armor Class equal to the spell level for 1d4 rd",' +
       '"Knowledge (Nature) is a class skill" ' +
     'Spells=' +
       '"3:Entangle","5:Barkskin","7:Speak With Plants",' +
@@ -4388,70 +4443,30 @@ PFAPG.FEATURES = {
       '"15:Plant Shape III","17:Animate Plants","19:Shambler" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Sorcerer',
-  'Breaching The Gulf':
-    'Section=magic ' +
-    'Note="+3 caster level on teleportation spells/R30\' May teleport target to void, inflicting 6d6 HP cold/rd and suffocation (DC %{10+levels.Sorcerer//2+charismaModifier} Will negates or ends) 1/dy"',
   'Massmorph':
     'Section=magic ' +
     'Note=' +
-      '"May use <i>Plant Growth</i> and <i>Diminish Plants</i> at will, <i>Tree Shape</i>%{levels.Sorcerer>=15 ? \' or <i>Plant Shape I\' + (levels.Sorcerer>=20 ? \'I\' : \'\') : \'\'}</i> 1/dy" ' +
+      '"Can use <i>Plant Growth</i> and <i>Diminish Plants</i> effects at will and <i>Tree Shape</i>%{levels.Sorcerer>=15?\' or <i>Plant Shape I\'+(levels.Sorcerer>=20?\'I\':\'\'):\'\'}</i> once per day" ' +
     'Spells=' +
       '"Diminish Plants","Plant Growth","Tree Shape","15:Plant Shape I",' +
       '"20:Plant Shape II" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=levels.Sorcerer',
-  'Minute Meteors':'Section=magic Note="R30\' 5\' diameter inflicts 1d4+%{levels.Sorcerer//2} HP fire (DC %{10+levels.Sorcerer//2+charismaModifier} Reflex negates) %{charismaModifier+3}/dy"',
   'Photosynthesis':
-    'Section=feature,save ' +
-    'Note=' +
-      '"Has no need to eat/2 hr sleep gives benefits of 8 hr",' +
-      '"+%{levels.Sorcerer>=9 ? 4 : 2} vs. poison and sleep"',
-  'Ride The Lightning':
-    'Section=magic ' +
-    'Note="Full-round action moves self %{speed*10}\' w/out provoking AOO, inflicts Thunderbolt effect for %{levels.Sorcerer} rd 1/dy"',
+    'Section=save ' +
+    'Note="+%{levels.Sorcerer>=9?4:2} vs. poison and sleep/Has no need to eat/2 hr of sleep gives the benefits of 8 hr"',
   'Rooting':
     'Section=magic ' +
-    'Note="May suffer Speed reduction to 5\' to gain +4 Armor Class, +10 CMD vs. bull rush, overrun, reposition, and trip, 30\' Tremorsense, and regain 1 hit points/rd for %{levels.Sorcerer} min/dy"',
+    'Note="Can use a move action and reduce Speed to 5\' to regain 1 hit point per rd and gain a +4 natural armor bonus to Armor Class, +10 CMD vs. Bull Rush, Overrun, Reposition, and Trip, and 30\' Tremorsense, for %{levels.Sorcerer} min per day"',
   'Shepherd Of The Trees':
-    'Section=combat,feature,save ' +
+    'Section=combat,save,skill ' +
     'Note=' +
-      '"+4 Armor Class",' +
-      '"Has 30\' Tremorsense",' +
-      '"Immune to paralysis, poison, polymorph, sleep, and stunning"',
-  'Starborn':
-    'Section=combat,feature,save ' +
-    'Note=' +
-      '"Self regains 1 hit points/rd at night when outdoors",' +
-      '"Suffers no sight penalty from natural or magical darkness",' +
-      '"Immune to cold and blindness"',
-  'Storm Lord':
-    'Section=combat,feature,save ' +
-    'Note=' +
-      '"May regain 1/3 hit points from electricity or sonic attack damage 1/dy",' +
-      '"Has 120\' Blindsight against concealment by fog, mist, or weather",' +
-      '"Immune to deafness, stunning, and wind effects"',
-  'Stormchild':
-    'Section=feature,save ' +
-    'Note=' +
-      '"Has 60\' Blindsense vs. concealment from fog, mist, and weather",' +
-      '"Resistance 5 to electricity/Resistance 5 to sonic/Treats wind effects as %{levels.Sorcerer>=9 ? \'2 steps\' : \'1 step\'} less"',
+      '"+4 natural armor bonus to Armor Class",' +
+      '"Has immunity to paralysis, poison, polymorph, sleep, and stunning",' +
+      '"Has 30\' Tremorsense"',
   'Tanglevine':
     'Section=combat ' +
-    'Note="May make R15\' +%{levels.Sorcerer+charismaModifier} CMB disarm, steal, or trip maneuver %{charismaModifier+3}/dy"',
-  'Thunderbolt':
-    'Section=magic ' +
-    'Note="R120\' 5\' radius inflicts %{levels.Sorcerer}d6 HP (half electricity, half sonic) and deafened 1 rd (DC %{10+levels.Sorcerer//2+charismaModifier} Reflex half HP only) %{levels.Sorcerer>=20 ? 3 : levels.Sorcerer>=17 ? 2 : 1}/dy"',
-  'Thunderstaff':
-    'Section=magic ' +
-    'Note="Touched weapon inflicts +1d6 HP electricity for %{levels.Sorcerer//2>?1} rd%{levels.Sorcerer>=9 ? \' or gains <i>shocking burst</i> property for \' + (levels.Sorcerer//4) + \' rd\' : \'\'} %{charismaModifier+3}/dy"',
-  'Tremorsense':
-    'Section=feature Note="R30\' Senses creatures via ground vibrations"',
-  'Voidwalker':
-    'Section=feature,feature,save ' +
-    'Note=' +
-      '"Has Low-Light Vision feature",' +
-      '"Does not need to breathe",' +
-      '"Resistance 5 to cold/Resistance 5 to fire"',
+    'Note="Can use a standard action to make a R15\' +%{levels.Sorcerer+charismaModifier} CMB Disarm, Steal, or Trip maneuver %{charismaModifier+3} times per day"',
 
   // Wizard
   'Acid Cloud':
@@ -8549,7 +8564,7 @@ PFAPG.CLASSES = {
       '"deityDomains =~ \'Wind\' ? 1:Wind Subdomain"',
   'Druid':
     'Features=' +
-      '"druidFeatures.Aquatic Druid ? 2:Aquatic Adaptation",' +
+      '"druidFeatures.Aquatic Druid ? 2:Aquatic Adaptation (Druid)",' +
       '"druidFeatures.Aquatic Druid ? 3:Natural Swimmer",' +
       '"druidFeatures.Aquatic Druid ? 4:Resist Ocean\'s Fury",' +
       '"druidFeatures.Aquatic Druid ? 9:Seaborn",' +
@@ -10696,8 +10711,9 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
       ],
       'Wild Empathy':['Vermin Empathy'],
       'Woodland Stride':[
-        'Aquatic Adaptation', 'Arctic Native', 'Tunnelrunner', 'Desert Native',
-        'Mountaineer', 'Plains Traveler', 'Marshwight', 'Lorekeeper'
+        'Aquatic Adaptation (Druid)', 'Arctic Native', 'Tunnelrunner',
+        'Desert Native', 'Mountaineer', 'Plains Traveler', 'Marshwight',
+        'Lorekeeper'
       ]
     };
 
@@ -11571,18 +11587,17 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
       ('combatNotes.aquaticAdaptation(Sorcerer)', classLevel, '?', 'source>=9');
     rules.defineRule
       ('damageReduction.Piercing', 'combatNotes.deepOne', '+=', '10');
-    rules.defineRule('featureNotes.aquaticAdaptation(Sorcerer)',
+    rules.defineRule('skillNotes.aquaticAdaptation(Sorcerer)',
       classLevel, '?', 'source>=9'
     );
-    rules.defineRule('features.Blindsense', 'featureNotes.deepOne', '=', '1');
-    rules.defineRule('features.Blindsight', 'featureNotes.deepOne', '=', '1');
-    rules.defineRule('features.Evasion', 'featureNotes.deepOne', '=', '1');
+    rules.defineRule('features.Blindsense', 'skillNotes.deepOne', '=', '1');
+    rules.defineRule('features.Blindsight', 'skillNotes.deepOne', '=', '1');
+    rules.defineRule('features.Evasion', 'skillNotes.deepOne', '=', '1');
     rules.defineRule
       ('saveNotes.aquaticAdaptation(Sorcerer)', classLevel, '?', 'source>=9');
+    rules.defineRule('skillNotes.blindsense', 'skillNotes.deepOne', '^=', '60');
     rules.defineRule
-      ('skillNotes.blindsense', 'featureNotes.deepOne', '^=', '60');
-    rules.defineRule
-      ('skillNotes.blindsight', 'featureNotes.deepOne', '^=', '120');
+      ('skillNotes.blindsight', 'skillNotes.deepOne', '^=', '120');
     // Bloodline Boreal
     rules.defineRule('magicNotes.icewalker', classLevel, '?', 'source>=9');
     rules.defineRule
@@ -11592,15 +11607,24 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
       ('abilityNotes.earthGlide', classLevel, '=', 'source + " min"');
     rules.defineRule
       ('damageReduction.Adamantine', 'combatNotes.strengthOfStone', '+=', '10');
-    rules.defineRule
-      ('features.Stonecunning', 'featureNotes.rockseer', '=', '1');
+    rules.defineRule('skillNotes.rockseer.1',
+      'features.Rockseer', '?', null,
+      classLevel, '=', 'source>=9 ? "and Tremorsense features" : "feature"'
+    );
+    rules.defineRule('features.Stonecunning', 'skillNotes.rockseer', '=', '1');
+    rules.defineRule('features.Tremorsense',
+      'skillNotes.rockseer.1', '=', 'source.includes("Tremorsense") ? 1 : null'
+    );
     rules.defineRule('magicNotes.rockseer', classLevel, '?', 'source>=15');
     rules.defineRule
-      ('skillNotes.rockseer', 'race', '?', 'source.match(/Dwarf/)');
+      ('skillNotes.rockseer-1', 'race', '?', 'source.match(/Dwarf/)');
     // Bloodline Dreamspun
     rules.defineRule('combatNotes.combatPrecognition',
       classLevel, '=', 'Math.floor((source + 1) / 4)'
     );
+    // Bloodline Protean
+    rules.defineRule
+      ('saveNotes.proteanResistances', classLevel, '=', 'source>=9 ? 10 : 5');
     // Bloodline Serpentine
     rules.defineRule
       ('combatNotes.snakeskin', classLevel, '=', 'Math.floor((source-5) / 4)');
@@ -11614,21 +11638,22 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     );
     rules.defineRule
       ('skillNotes.snakeskin', classLevel, '=', 'Math.floor((source - 1) / 4)');
-
     // Bloodline Starsoul
     rules.defineRule('featureNotes.voidwalker-1', classLevel, '?', 'source>=9');
     rules.defineRule
       ('features.Low-Light Vision', 'featureNotes.voidwalker', '=', '1');
-
     // Bloodline Stormborn
-    rules.defineRule('featureNotes.stormchild', classLevel, '?', 'source>=9');
+    rules.defineRule('skillNotes.stormchild', classLevel, '?', 'source>=9');
     rules.defineRule('features.Blindsense', 'features.Stormchild', '=', '1');
     rules.defineRule('features.Blindsight', 'features.Storm Lord', '=', '1');
-
+    rules.defineRule
+      ('skillNotes.blindsense', 'skillNotes.stormchild', '^=', '60');
+    rules.defineRule
+      ('skillNotes.blindsight', 'skillNotes.stormLord', '^=', '120');
     // Bloodline Verdant
     rules.defineRule('features.Tremorsense',
       'features.Rooting', '=', '1',
-      'featureNotes.shepherdOfTheTrees', '=', '1'
+      'skillNotes.shepherdOfTheTrees', '=', '1'
     );
 
   } else if(name == 'Wizard') {
