@@ -1067,7 +1067,7 @@ PFAPG.FEATURES = {
   'Order Of The Cockatrice':
     'Section=combat,feature,skill ' +
     'Note=' +
-      '"Inflicts +%{levels.Cavalier//4+1} HP to a Challenge target when no others threaten it/Has a +%{charismaModifier} DC vs. attempts to demoralize via Intimidate",' +
+      '"Inflicts +%{levels.Cavalier//4+1} HP on a Challenge target when no others threaten it/Has a +%{charismaModifier} DC vs. attempts to demoralize via Intimidate",' +
       '"Must put own interests above others\'",' +
       '"Appraise and Perform are class skills"',
   'Steal Glory':
@@ -1558,7 +1558,7 @@ PFAPG.FEATURES = {
     'Section=feature Note="Has the Animal Companion feature with a mount"',
   'Erosion Touch':
     'Section=combat ' +
-    'Note="Touch inflicts %{mysteryLevel}d6 HP to objects and constructs %{mysteryLevel>3?mysteryLevel//3+1+\' times\':\'once\'} per day"',
+    'Note="Touch inflicts %{mysteryLevel}d6 HP on objects and constructs %{mysteryLevel>3?mysteryLevel//3+1+\' times\':\'once\'} per day"',
   'Final Revelation (Nature Mystery)':
     'Section=feature ' +
     'Note="Cocooning for 8 hr changes creature type, removes poisons and diseases, and restores full hit points and abilities once per day"',
@@ -2597,7 +2597,7 @@ PFAPG.FEATURES = {
   // Decay Subdomain
   'Aura Of Decay':
     'Section=combat ' +
-    'Note="30\' radius inflicts -1 Strength and 1d6 HP, or 2d6 HP to plant creatures, each rd for %{levels.Cleric} rd per day"',
+    'Note="30\' radius inflicts -1 Strength and 1d6 HP, or 2d6 HP on plant creatures, each rd for %{levels.Cleric} rd per day"',
   // Deception Subdomain
   'Deception Subdomain':Pathfinder.FEATURES['Trickery Domain'],
   'Sudden Shift':
@@ -2794,7 +2794,7 @@ PFAPG.FEATURES = {
   // Souls Subdomain
   'Touch The Spirit World':
     'Section=combat ' +
-    'Note="Touched weapon inflicts half damage, or full damage for magic weapons, to incorporeal creatures for %{levels.Cleric} rd %{wisdomModifier+3} times per day"',
+    'Note="Touched weapon inflicts half damage, or full damage for magic weapons, on incorporeal creatures for %{levels.Cleric} rd %{wisdomModifier+3} times per day"',
   // Storms Subdomain
   'Gale Aura':
     'Section=magic ' +
@@ -4114,7 +4114,7 @@ PFAPG.FEATURES = {
     'SpellLevel=levels.Sorcerer',
   'Dehydrating Touch':
     'Section=combat ' +
-    'Note="Touch inflicts sickened for 1 rd and 1d6+%{levels.Sorcerer//2} HP nonlethal (lethal to oozes, plants, aquatic, and water creatures) %{charismaModifier+3} times per day"',
+    'Note="Touch inflicts sickened for 1 rd and 1d6+%{levels.Sorcerer//2} HP nonlethal (lethal on oozes, plants, aquatic, and water creatures) %{charismaModifier+3} times per day"',
   'Raise The Deep':
     'Section=magic ' +
     'Note="Can raise water as per <i>Control Water</i>%{levels.Sorcerer>=20?\' with double the normal dimensions\':\'\'} even when no water is present for %{levels.Sorcerer} rd once per day" ' +
@@ -4484,23 +4484,23 @@ PFAPG.FEATURES = {
     'Note="Creates a 10\' radius, %{10*levels.Wizard}\' high cylinder around self that negates ranged attacks, knocks flying creatures to the ground (save Fly DC %{10+levels.Wizard} negates), and bars passage to ground creatures (save Strength DC %{10+levels.Wizard} negates) for %{levels.Wizard} rd per day"',
   'Lightning Flash':
     'Section=combat ' +
-    'Note="Inflicts 1d6+%{levels.Wizard//2} HP electricity and dazzled for 1d4 rd to creatures within 5\' (save Reflex DC %{10+levels.Wizard//2+intelligenceModifier} half HP only) %{intelligenceModifier+3} times per day"',
+    'Note="Inflicts 1d6+%{levels.Wizard//2} HP electricity and dazzled for 1d4 rd on creatures within 5\' (save Reflex DC %{10+levels.Wizard//2+intelligenceModifier} half HP only) %{intelligenceModifier+3} times per day"',
   // Earth School
   'Acid Cloud':
-    'Section=magic ' +
+    'Section=combat ' +
     'Note="R30\' Creates a 5\' radius cloud that inflicts 1d6+%{levels.Wizard//2} HP acid and sickened for 1 rd on creatures that end their turns within (save Fortitude DC %{10+levels.Wizard//2+intelligenceModifier} half HP only) %{intelligenceModifier+3} times per day"',
   // Earth Glide as Sorcerer
   'Earth Supremacy':
     'Section=combat,magic ' +
     'Note=' +
-      '"+%{2+levels.Wizard//5} CMD vs. Bull Rush, Drag, Overrun, Reposition, and Trip when touching the ground/+1 attacks and damage when self and the target are both touching the ground",' +
+      '"+1 attacks and damage when self and the target are both touching the ground/+%{2+levels.Wizard//5} CMD vs. Bull Rush, Drag, Overrun, Reposition, and Trip when touching the ground",' +
       '"Earth and stone do not block spell effects"',
   // Fire School
   'Dancing Flame':
     'Section=magic ' +
-    'Note="Can move a nonmagical fire 30\', remove squares from the area of effect of a self instantaneous fire spell, or move an effect of a longer self fire spell %{levels.Wizard//2} times per day"',
+    'Note="Can move a nonmagical fire 30\', remove squares from the area of effect of a self instantaneous fire spell, or move an effect of a longer self fire spell, %{levels.Wizard//2} times per day"',
   'Fire Jet':
-    'Section=magic ' +
+    'Section=combat ' +
     'Note="20\' line inflicts 1d6+%{levels.Wizard//2} HP fire and 1d6 HP fire in the next rd (save Reflex DC %{10+levels.Wizard//2+intelligenceModifier} half initial HP only; a successful DC 15 Reflex save on the second rd (+2 if rolling on the ground) negates the secondary damage) %{intelligenceModifier+3} times per day"',
   'Fire Supremacy':
     'Section=combat,save ' +
@@ -4509,8 +4509,8 @@ PFAPG.FEATURES = {
       '"Has %{levels.Wizard>=20?\'immunity\':levels.Wizard>=10?\'resistance 10\':\'resistance 5\'} to fire"',
   // Water School
   'Cold Blast':
-    'Section=magic ' +
-    'Note="Inflicts 16d+%{levels.Wizard//2} HP cold and staggered for 1 rd to creatures within 5\' (save Reflex DC %{10+levels.Wizard//2+intelligenceModifier} half HP only) %{intelligenceModifier+3} times per day"',
+    'Section=combat ' +
+    'Note="Inflicts 16d+%{levels.Wizard//2} HP cold and staggered for 1 rd on creatures within 5\' (save Reflex DC %{10+levels.Wizard//2+intelligenceModifier} half HP only) %{intelligenceModifier+3} times per day"',
   'Water Supremacy':
     'Section=ability,save,skill,skill ' +
     'Note=' +
@@ -4524,14 +4524,14 @@ PFAPG.FEATURES = {
   // Admixture School
   'Elemental Manipulation':
     'Section=magic ' +
-    'Note="R30\' Can change the energy type of acid, cold, electricity, and fire spells and supernatural effects from casters up to level %{levels.Wizard} and creatures up to %{levels.Wizard} HD to one of the other choices for %{levels.Wizard} rd per day"',
+    'Note="R30\' Changes the damage type of spells and supernatural effects of casters up to level %{levels.Wizard} and creatures with up to %{levels.Wizard} HD from acid, cold, electricity, and fire to one of the other choices for %{levels.Wizard} rd per day"',
   'Versatile Evocation':
     'Section=magic ' +
-    'Note="Can change the type of damage done by a self acid, cold, electricity, or fire spell to one of the other choices %{intelligenceModifier+3} times per day"',
+    'Note="Can change the damage type done by a self spell from acid, cold, electricity, or fire to one of the other choices %{intelligenceModifier+3} times per day"',
   // Banishment
   'Aura Of Banishment':
-    'Section=magic ' +
-    'Note="Creates a 30\' aura that staggers summoned creatures for 1 rd, then returns them to their home planes (save Will negates; additional saves each rd delay the banishment for 1 rd) %{levels.Wizard} rd per day"',
+    'Section=combat ' +
+    'Note="Creates a 30\' aura that staggers summoned creatures for 1 rd, then returns them to their home planes (save Will negates; additional saves each rd delay the banishment for 1 rd) for %{levels.Wizard} rd per day"',
   'Unstable Bonds':
     'Section=combat ' +
     'Note="Touch inflicts shaken and staggered on a summoned creature for %{levels.Wizard//2} rd %{intelligenceModifier+3} times per day"',
@@ -4554,7 +4554,7 @@ PFAPG.FEATURES = {
       '"Can use an immediate action and a higher-level spell to counterspell %{levels.Wizard>9?(levels.Wizard-2)//4+\' times\':\'once\'} per day"',
   'Disruption':
     'Section=combat ' +
-    'Note="Touch inflicts a requirement to succeed on a concentration check (DC 15 + 2 x the spell level) to cast a spell or use a spell-like ability for %{levels.Wizard//2>?1} rd %{intelligenceModifier+3} times per day"',
+    'Note="Touch inflicts a requirement to succeed on a concentration check (DC 15 + 2x the spell level) to cast a spell or use a spell-like ability for %{levels.Wizard//2>?1} rd %{intelligenceModifier+3} times per day"',
   // Creation School
   'Create Gear':
     'Section=magic ' +
@@ -4598,7 +4598,7 @@ PFAPG.FEATURES = {
   'Beguiling Touch':
     'Section=magic ' +
     'Note=' +
-      '"Touch inflicts <i>Charm Monster</i> effects for %{levels.Wizard//2} rd (save Will DC %{10+levels.Wizard//2+intelligenceModifier} negates; cannot be used on hostile creatures or those in combat) %{intelligenceModifier+3} times per day" ' +
+      '"Touch inflicts <i>Charm Monster</i> effects for %{levels.Wizard//2} rd (save Will DC %{10+levels.Wizard//2+intelligenceModifier} negates; does not work on hostile creatures or those in combat) %{intelligenceModifier+3} times per day" ' +
     'Spells="Charm Monster" ' +
     'SpellAbility=Intelligence ' +
     'SpellLevel=levels.Wizard',
@@ -4625,10 +4625,10 @@ PFAPG.FEATURES = {
     'Note="R30\' Ranged touch attack inflicts entanglement and concealment for %{1+levels.Wizard//5} rd (bright light halves the duration, and Darkvision negates the concealment) %{intelligenceModifier+3} times per day"',
   'Shadow Step':
     'Section=magic ' +
-    'Note="Can teleport %{levels.Wizard*30}\' per day in 5\' increments, reappearing 5\' off target and inflicting a 20% miss chance on foes for 1 rd; including others uses equal portion of the daily distance"',
+    'Note="Can teleport %{levels.Wizard*30}\' per day in 5\' increments, reappearing 5\' off target and inflicting a 20% miss chance on foes for 1 rd; including others uses an equal portion of the daily distance for each"',
   // Shapechange School
   'Battleshaping':
-    'Section=magic ' +
+    'Section=combat ' +
     'Note="Can use a swift action to grow %{levels.Wizard>=11?\'2 choices\':\'a choice\'} of +%{levels.Wizard//4} natural weapons that allow claw, bite, or gore attacks for 1 rd %{intelligenceModifier+3} times per day"',
   // Teleportation School
   'Shift':
@@ -6289,7 +6289,7 @@ PFAPG.SPELLS = {
     'School=Evocation ' + // One of [Acid,Cold,Electricity,Fire]
     'Level=Alchemist4,S4,W4 ' +
     'Description=' +
-      '"On the rd after casting, inflicts %{lvl<?10}d8 HP of a chosen energy type to creatures within 15\' and half as much to those within 30\' (save Reflex half); also inflicts half damage to self with no save"',
+      '"On the rd after casting, inflicts %{lvl<?10}d8 HP of a chosen energy type on creatures within 15\' and half as much on those within 30\' (save Reflex half); also inflicts half damage on self with no save"',
   'Devolution':
     'School=Transmutation ' +
     'Level=S3,W3,Summoner3 ' +
@@ -6421,7 +6421,7 @@ PFAPG.SPELLS = {
     'School="Transmutation [Fire]" ' +
     'Level=Ash9,O9,S9,W9 ' + // Oracle Flame
     'Description=' +
-      '"Gives self immunity to fire, blindness, critical hits, ability damage, deafness, disease, drowning, poison, stunning, and physiology spells, half damage from acid or electricity, +6 Dexterity, a 40\' fly Speed with perfect maneuverability, brightness that dazzles viewers, +1 fire spell DC, unarmed attacks that inflict +3d6 HP fire, the ability to regain instead of lose hit points from fire damage (1 point regained per 3 points damage), vulnerability that inflicts 50% additional damage from cold, and effects when immersed in water that inflict 2d6 HP each rd to self while giving concealment, for %{lvl} min"',
+      '"Gives self immunity to fire, blindness, critical hits, ability damage, deafness, disease, drowning, poison, stunning, and physiology spells, half damage from acid or electricity, +6 Dexterity, a 40\' fly Speed with perfect maneuverability, brightness that dazzles viewers, +1 fire spell DC, unarmed attacks that inflict +3d6 HP fire, the ability to regain instead of lose hit points from fire damage (1 point regained per 3 points damage), vulnerability that inflicts 50% additional damage from cold, and effects when immersed in water that inflict 2d6 HP each rd on self while giving concealment, for %{lvl} min"',
   'Fire Breath':
     'School="Evocation [Fire]" ' +
     'Level=Alchemist2,S2,W2 ' +
@@ -6456,7 +6456,7 @@ PFAPG.SPELLS = {
     'School="Transmutation [Fire]" ' +
     'Level=S4,W4 ' +
     'Description=' +
-      '"R%{400+lvl*40}\' Causes the target fire source to erupt, inflicting 5d6 HP fire and caught on fire to creatures within 60\' (save Reflex half HP only) and blinded for 1d4+1 rd to creatures within 120\' (save Will negates); inflicts %{lvl} HP to a targeted fire creature or extinguishes a 20\'x20\' area of a targeted nonmagical fire"',
+      '"R%{400+lvl*40}\' Causes the target fire source to erupt, inflicting 5d6 HP fire and caught on fire to creatures within 60\' (save Reflex half HP only) and blinded for 1d4+1 rd to creatures within 120\' (save Will negates); inflicts %{lvl} HP on a targeted fire creature or extinguishes a 20\'x20\' area of a targeted nonmagical fire"',
   'Flames Of The Faithful':
     'School="Transmutation [Fire]" ' +
     'Level=Inquisitor2 ' +
@@ -7242,7 +7242,7 @@ PFAPG.SPELLS = {
     'School="Transmutation [Earth,Water]" ' +
     'Level=D9,Exploration9,O9,S9,W9 ' + // Oracle Nature
     'Description=' +
-      '"Allows self and %{lvl} designated creatures to ride a 20\'x%{lvl*10}\' section of natural terrain that forms a 30\' wave for %{lvl} rd or a 5\' swell for %{lvl} hr, moves %{speed*8}\' per rd, and inflicts 6d6 HP (wave) or 1d6 HP (swell) bludgeoning to non-natural objects in its path; constructs and undead suffer double damage"',
+      '"Allows self and %{lvl} designated creatures to ride a 20\'x%{lvl*10}\' section of natural terrain that forms a 30\' wave for %{lvl} rd or a 5\' swell for %{lvl} hr, moves %{speed*8}\' per rd, and inflicts 6d6 HP (wave) or 1d6 HP (swell) bludgeoning on non-natural objects in its path; constructs and undead suffer double damage"',
   'Wrath':
     'School="Enchantment (Compulsion) [Mind-Affecting]" ' +
     'Level=Inquisitor1 ' +
