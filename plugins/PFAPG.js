@@ -4469,156 +4469,179 @@ PFAPG.FEATURES = {
     'Note="Can use a standard action to make a R15\' +%{levels.Sorcerer+charismaModifier} CMB Disarm, Steal, or Trip maneuver %{charismaModifier+3} times per day"',
 
   // Wizard
-  'Acid Cloud':
-    'Section=magic ' +
-    'Note="R30\' 5\' radius inflicts 1d6+%{levels.Wizard//2} HP acid and sickened for 1 rd (DC %{10+levels.Wizard//2+intelligenceModifier} Fortitude half HP only; exit negates) %{intelligenceModifier+3}/dy"',
+  // Air School
   'Air Supremacy':
     'Section=magic,skill,skill ' +
     'Note=' +
-      '"May cast self <i>Feather Fall</i>%{levels.Wizard>=5 ? \', <i>Levitate</i>\' : \'\'}%{levels.Wizard>=10 ? \', <i>Fly</i>\' : \'\'} at will",' +
+      '"Can cast self <i>Feather Fall</i>%{levels.Wizard>=10?\', <i>Fly</i>, \':\'\'}%{levels.Wizard>=5?\' and <i>Levitate</i>\':\'\'} at will",' +
       '"+%V Fly",' +
-      '"Automatic nat 20 on Fly" ' +
+      '"Automatically scores a natural 20 on Fly checks" ' +
     'Spells="Feather Fall","5:Levitate","10:Fly" ' +
-    'SpellAbility=Intelligence ' +
-    'SpellLevel=levels.Wizard',
-  'Augment':
-    'Section=magic ' +
-    'Note="Touch gives +%{levels.Wizard>=10 ? 4 : 2} ability or +%{1+levels.Wizard//5} Armor Class for %{levels.Wizard//2>?1} rd %{intelligenceModifier+3}/dy"',
-  'Aura Of Banishment':
-    'Section=magic ' +
-    'Note="30\' radius staggers summoned creatures (save Will negates), then returns them to their home plane (save Will delays 1 rd) %{levels.Wizard} rd/dy"',
-  'Battleshaping':
-    'Section=magic ' +
-    'Note="May use%{levels.Wizard>=11 ? \' 2\' : \'\'} magical claw, bite, or gore w/+%{levels.Wizard//4} attack and damage for 1 rd %{intelligenceModifier+3}/dy"',
-  'Bedeviling Aura':
-    'Section=combat ' +
-    'Note="30\' radius inflicts half speed, cannot take AOO, and flanked on foes for %{levels.Wizard} rd/dy"',
-  'Beguiling Touch':
-    'Section=magic ' +
-    'Note=' +
-      '"Touch inflicts <i>Charm Monster</i> effects (%{levels.Wizard+1} HD, combat, hostility, or DC %{10+levels.Wizard//2+intelligenceModifier} Will negates) for %{levels.Wizard//2} rd %{intelligenceModifier+3}/dy" ' +
-    'Spells="Charm Monster" ' +
-    'SpellAbility=Intelligence ' +
-    'SpellLevel=levels.Wizard',
-  'Binding Darkness':
-    'Section=magic ' +
-    'Note="R30\' Ranged touch attack inflicts entanglement and concealment for %{1+levels.Wizard//5} rd (bright light halves duration) %{intelligenceModifier+3}/dy"',
-  'Bolster':
-    'Section=magic ' +
-    'Note="Touched undead gains +%{1+levels.Wizard//5} attack and saves, +2 turn resistance, and +1 temporary hit point/HD for %{levels.Wizard//2>?1} rd %{intelligenceModifier+3}/dy"',
-  'Cold Blast':
-    'Section=magic ' +
-    'Note="5\' radius inflicts 16d+%{levels.Wizard//2} HP cold and staggered for 1 rd (DC %{10+levels.Wizard//2+intelligenceModifier} Reflex half HP only) %{intelligenceModifier+3}/dy"',
-  'Counterspell Mastery':
-    'Section=feature,magic ' +
-    'Note=' +
-      '"Has Improved Counterspell feature",' +
-      '"May use higher-level spell to counter as an immediate action %{(levels.Wizard-2)//4}/dy"',
-  'Create Gear':
-    'Section=magic ' +
-    'Note="May create and retain for 1 min a %{levels.Wizard} lb simple item %{intelligenceModifier+3}/dy"',
-  "Creator's Will":
-    'Section=magic ' +
-    'Note=' +
-      '"May cast <i>%{levels.Wizard>=12 ? \'Major\' : \'Minor\'} Creation</i> %{levels.Wizard//2}/dy" ' +
-    'Spells="Minor Creation","8:Major Creation" ' +
     'SpellAbility=Intelligence ' +
     'SpellLevel=levels.Wizard',
   'Cyclone':
     'Section=combat ' +
-    'Note="10\' radius negates ranged attacks, knocks flying creatures to the ground (DC %{10+levels.Wizard} Fly negates), and bars passage to ground creatures (DC %{10+levels.Wizard} Strength negates) for %{levels.Wizard} rd/dy"',
-  'Dancing Flame':
-    'Section=magic ' +
-    'Note="May move a nonmagical fire 30\', remove squares from self instantaneous fire spell area, or move an effect of a longer self fire spell %{levels.Wizard//2}/dy"',
-  'Disruption':
+    'Note="Creates a 10\' radius, %{10*levels.Wizard}\' high cylinder around self that negates ranged attacks, knocks flying creatures to the ground (save Fly DC %{10+levels.Wizard} negates), and bars passage to ground creatures (save Strength DC %{10+levels.Wizard} negates) for %{levels.Wizard} rd per day"',
+  'Lightning Flash':
     'Section=combat ' +
-    'Note="Touch inflicts DC 15 + 2 x spell level concentration to use spell for %{levels.Wizard//2>?1} rd %{intelligenceModifier+3}/dy"',
+    'Note="Inflicts 1d6+%{levels.Wizard//2} HP electricity and dazzled for 1d4 rd to creatures within 5\' (save Reflex DC %{10+levels.Wizard//2+intelligenceModifier} half HP only) %{intelligenceModifier+3} times per day"',
+  // Earth School
+  'Acid Cloud':
+    'Section=magic ' +
+    'Note="R30\' Creates a 5\' radius cloud that inflicts 1d6+%{levels.Wizard//2} HP acid and sickened for 1 rd on creatures that end their turns within (save Fortitude DC %{10+levels.Wizard//2+intelligenceModifier} half HP only) %{intelligenceModifier+3} times per day"',
   // Earth Glide as Sorcerer
   'Earth Supremacy':
     'Section=combat,magic ' +
     'Note=' +
-      '"+%{2+levels.Wizard//5} CMD vs. bull rush, drag, overrun, reposition, and trip when touching the ground/+1 attack and damage when self and foe are both touching the ground",' +
+      '"+%{2+levels.Wizard//5} CMD vs. Bull Rush, Drag, Overrun, Reposition, and Trip when touching the ground/+1 attacks and damage when self and the target are both touching the ground",' +
       '"Earth and stone do not block spell effects"',
-  'Elemental Manipulation':
+  // Fire School
+  'Dancing Flame':
     'Section=magic ' +
-    'Note="30\' radius modifies energy type of spells and supernatural effects from casters up to level %{levels.Wizard} and creatures up to %{levels.Wizard} HD %{levels.Wizard} rd/dy"',
+    'Note="Can move a nonmagical fire 30\', remove squares from the area of effect of a self instantaneous fire spell, or move an effect of a longer self fire spell %{levels.Wizard//2} times per day"',
   'Fire Jet':
     'Section=magic ' +
-    'Note="20\' line inflicts 1d6+%{levels.Wizard//2} HP fire and 1d6 HP fire in next rd (DC %{10+levels.Wizard//2+intelligenceModifier} Reflex half first rd only) %{intelligenceModifier+3}/dy"',
+    'Note="20\' line inflicts 1d6+%{levels.Wizard//2} HP fire and 1d6 HP fire in the next rd (save Reflex DC %{10+levels.Wizard//2+intelligenceModifier} half initial HP only; a successful DC 15 Reflex save on the second rd (+2 if rolling on the ground) negates the secondary damage) %{intelligenceModifier+3} times per day"',
   'Fire Supremacy':
     'Section=combat,save ' +
     'Note=' +
-      '"May use an adjacent fire to inflict %{levels.Wizard//2>?1} HP fire on a successful melee attacker",' +
-      '"%{levels.Wizard==20 ? \'Immune\' : levels.Wizard>=10 ? \'Resistance 10\' : \'Resistance 5\'} to fire"',
+      '"Can use a swift action with an adjacent fire to inflict %{levels.Wizard//2>?1} HP fire on successful non-reach melee attackers for 1 rd",' +
+      '"Has %{levels.Wizard>=20?\'immunity\':levels.Wizard>=10?\'resistance 10\':\'resistance 5\'} to fire"',
+  // Water School
+  'Cold Blast':
+    'Section=magic ' +
+    'Note="Inflicts 16d+%{levels.Wizard//2} HP cold and staggered for 1 rd to creatures within 5\' (save Reflex DC %{10+levels.Wizard//2+intelligenceModifier} half HP only) %{intelligenceModifier+3} times per day"',
+  'Water Supremacy':
+    'Section=ability,save,skill,skill ' +
+    'Note=' +
+      '"Has a %{speed}\' swim Speed",' +
+      '"Can hold breath for %{constitution*4} rd",' +
+      '"+%V Swim",' +
+      '"Automatically scores a natural 20 on Swim checks"',
+  'Wave':
+    'Section=magic ' +
+    'Note="Creates a %{5*levels.Wizard}\'x20\' wave that moves away 30\' per rd, douses normal fires, and knocks prone or carries away creatures (caster level vs. CMD; save Strength DC %{10+levels.Wizard//2+intelligenceModifier} each rd ends) for %{levels.Wizard//2} rd per day"',
+  // Admixture School
+  'Elemental Manipulation':
+    'Section=magic ' +
+    'Note="R30\' Can change the energy type of acid, cold, electricity, and fire spells and supernatural effects from casters up to level %{levels.Wizard} and creatures up to %{levels.Wizard} HD to one of the other choices for %{levels.Wizard} rd per day"',
+  'Versatile Evocation':
+    'Section=magic ' +
+    'Note="Can change the type of damage done by a self acid, cold, electricity, or fire spell to one of the other choices %{intelligenceModifier+3} times per day"',
+  // Banishment
+  'Aura Of Banishment':
+    'Section=magic ' +
+    'Note="Creates a 30\' aura that staggers summoned creatures for 1 rd, then returns them to their home planes (save Will negates; additional saves each rd delay the banishment for 1 rd) %{levels.Wizard} rd per day"',
+  'Unstable Bonds':
+    'Section=combat ' +
+    'Note="Touch inflicts shaken and staggered on a summoned creature for %{levels.Wizard//2} rd %{intelligenceModifier+3} times per day"',
+  // Controller School
   'Force Of Will':
     'Section=magic ' +
-    'Note="R60\' May transmit thoughts to%{levels.Wizard>=11 ? \' and from\' : \'\'} charmed and dominated creatures%{levels.Wizard>=20 ? \'/Target of self enchantment spell affected for 1 rd after a successful save\' : \'\'}"',
-  'Foretell':
-    'Section=combat ' +
-    'Note="30\' radius gives allies +2 or foes -2 on ability checks, attack, caster level checks, saves, and skill checks for %{levels.Wizard} rd/dy"',
-  'Healing Grace':
-    'Section=magic ' +
-    'Note="Self targeted and area effect spells heal %{levels.Wizard>=20 ? 3 : levels.Wizard >= 11 ? 2 : 1} hit point per spell level, distributed among targets"',
+    'Note="R60\' Can %{levels.Wizard>=11?\'exchange thoughts with\':\'send thoughts to\'} charmed and dominated creatures%{levels.Wizard>=20 ? \'/Self enchantment spells affect the target for 1 rd even after a successful save\':\'\'}"',
   'Irresistible Demand':
     'Section=magic ' +
     'Note=' +
-      '"May use <i>Dominate Monster</i> effects on creatures up to %{levels.Wizard} HD (DC %{10+levels.Wizard//2+intelligenceModifier} Will negates) %{levels.Wizard} rd/dy" ' +
+      '"Can use <i>Dominate Monster</i> effects on creatures up to %{levels.Wizard} HD (save Will DC %{10+levels.Wizard//2+intelligenceModifier} negates) for %{levels.Wizard} rd per day" ' +
     'Spells="Dominate Monster" ' +
     'SpellAbility=Intelligence ' +
     'SpellLevel=levels.Wizard',
-  'Lightning Flash':
+  // Counterspell School
+  'Counterspell Mastery':
+    'Section=magic,magic ' +
+    'Note=' +
+      '"Has the Improved Counterspell feature",' +
+      '"Can use an immediate action and a higher-level spell to counterspell %{levels.Wizard>9?(levels.Wizard-2)//4+\' times\':\'once\'} per day"',
+  'Disruption':
     'Section=combat ' +
-    'Note="5\' radius inflicts 1d6+%{levels.Wizard//2} HP electricity and dazzled for 1d4 rd (DC %{10+levels.Wizard//2+intelligenceModifier} Reflex half HP only) %{intelligenceModifier+3}/dy"',
-  'Lingering Evocations':
+    'Note="Touch inflicts a requirement to succeed on a concentration check (DC 15 + 2 x the spell level) to cast a spell or use a spell-like ability for %{levels.Wizard//2>?1} rd %{intelligenceModifier+3} times per day"',
+  // Creation School
+  'Create Gear':
     'Section=magic ' +
-    'Note="Evocation spells last +%{levels.Wizard//2>?1} rd%{levels.Wizard>=20 ? \'/Dispel checks vs. self evocation spells take worse of 2 rolls\' : \'\'}"',
+    'Note="Can create a %{levels.Wizard} lb simple item that lasts for 1 min %{intelligenceModifier+3} times per day"',
+  "Creator's Will":
+    'Section=magic ' +
+    'Note=' +
+      '"Can cast <i>%{levels.Wizard>=12 ? \'Major\' : \'Minor\'} Creation</i> %{levels.Wizard//2} times per day" ' +
+    'Spells="Minor Creation","8:Major Creation" ' +
+    'SpellAbility=Intelligence ' +
+    'SpellLevel=levels.Wizard',
+  // Enhancement School
+  'Augment':
+    'Section=magic ' +
+    'Note="Touch gives +%{levels.Wizard>=10?4:2} to a chosen ability or a +%{1+levels.Wizard//5} stacking natural armor bonus to Armor Class for %{levels.Wizard//2>?1} rd %{intelligenceModifier+3} times per day"',
   'Perfection Of Self':
     'Section=ability ' +
-    'Note="May gain +%{levels.Wizard//2<?10} on choice of ability for 1 rd %{levels.Wizard}/dy"',
+    'Note="Can use a swift action to gain +%{levels.Wizard//2<?10} on choice of ability for 1 rd %{levels.Wizard} times per day"',
+  // Foresight School
+  'Foretell':
+    'Section=combat ' +
+    'Note="30\' radius gives allies +2 or foes -2 on ability checks, attacks, caster level checks, saves, and skill checks for %{levels.Wizard} rd per day"',
   'Prescience':
     'Section=combat ' +
-    'Note="May substitute a pre-rolled d20 value for any d20 roll for 1 rd %{intelligenceModifier+3}/dy"',
-  'Send Senses':
+    'Note="Can substitute a pre-rolled d20 value for any d20 roll within 1 rd %{intelligenceModifier+3} times per day"',
+  // Generation School
+  'Lingering Evocations':
     'Section=magic ' +
-    'Note="R%{100+levels.Wizard*10}\' May see or hear remotely for %{levels.Wizard//2>?1} rd %{intelligenceModifier+3}/dy"',
-  'Shadow Step':
+    'Note="Non-instantaneous evocation spells last an additional %{levels.Wizard//2>?1} rd%{levels.Wizard>=20 ? \'/Dispel checks vs. self evocation spells use the worse of 2 rolls\':\'\'}"',
+  'Wind Servant':
     'Section=magic ' +
-    'Note="May teleport %{levels.Wizard*30}\'/dy (5\' increments), reappearing 5\' off target and gaining foe 20% miss chance for 1 rd; including others uses equal portion of daily distance"',
-  'Shape Emotions':
+    'Note="Blows a %{levels.Wizard} lb object 30\' %{intelligenceModifier+3} times per day"',
+  // Life School
+  'Healing Grace':
     'Section=magic ' +
-    'Note="30\' radius gives allies +4 saves vs. mind-affecting effects and reduction of fear by 1 step or inflicts -2 vs. mind-affecting effects on foes for %{levels.Wizard} rd/dy"',
+    'Note="Self targeted and area effect spells heal %{levels.Wizard>=20?3:levels.Wizard>=11?2:1} hit point%{levels.Wizard>=11?\'s\':\'\'} per spell level, distributed among the targets"',
   'Share Essence':
     'Section=magic ' +
-    'Note="Touch gives 1d6+%{levels.Wizard//2} temporary hit points for 1 hr and self suffers equal HP nonlethal %{intelligenceModifier+3}/dy"',
+    'Note="Touch gives 1d6+%{levels.Wizard//2} temporary hit points for 1 hr and inflicts equal HP nonlethal on self %{intelligenceModifier+3} times per day"',
+  // Manipulator School
+  'Beguiling Touch':
+    'Section=magic ' +
+    'Note=' +
+      '"Touch inflicts <i>Charm Monster</i> effects for %{levels.Wizard//2} rd (save Will DC %{10+levels.Wizard//2+intelligenceModifier} negates; cannot be used on hostile creatures or those in combat) %{intelligenceModifier+3} times per day" ' +
+    'Spells="Charm Monster" ' +
+    'SpellAbility=Intelligence ' +
+    'SpellLevel=levels.Wizard',
+  'Shape Emotions':
+    'Section=magic ' +
+    'Note="30\' radius gives allies +4 saves vs. mind-affecting effects and reduction of fear by 1 step or inflicts -2 vs. mind-affecting effects on foes for %{levels.Wizard} rd per day"',
+  // Phantasm School
+  'Bedeviling Aura':
+    'Section=combat ' +
+    'Note="Inflicts half Speed, loss of AOO, and flanked on foes within 30\' for %{levels.Wizard} rd per day"',
+  'Terror':
+    'Section=combat ' +
+    'Note="Touch causes a target with up to %{levels.Wizard} HD to provoke an AOO from self or an ally %{intelligenceModifier+3} times per day"',
+  // Scryer School
+  'Send Senses':
+    'Section=magic ' +
+    'Note="Can use <i>Clairaudience/Clairvoyance</i> effects on a visible location within %{levels.Wizard*10+100}\' for %{levels.Wizard//2>?1} rd %{intelligenceModifier+3} times per day" ' +
+    'Spells="Clairaudience/Clairvoyance" ' +
+    'SpellAbility=Intelligence ' +
+    'SpellLevel=levels.Wizard',
+  // Shadow School
+  'Binding Darkness':
+    'Section=magic ' +
+    'Note="R30\' Ranged touch attack inflicts entanglement and concealment for %{1+levels.Wizard//5} rd (bright light halves the duration, and Darkvision negates the concealment) %{intelligenceModifier+3} times per day"',
+  'Shadow Step':
+    'Section=magic ' +
+    'Note="Can teleport %{levels.Wizard*30}\' per day in 5\' increments, reappearing 5\' off target and inflicting a 20% miss chance on foes for 1 rd; including others uses equal portion of the daily distance"',
+  // Shapechange School
+  'Battleshaping':
+    'Section=magic ' +
+    'Note="Can use a swift action to grow %{levels.Wizard>=11?\'2 choices\':\'a choice\'} of +%{levels.Wizard//4} natural weapons that allow claw, bite, or gore attacks for 1 rd %{intelligenceModifier+3} times per day"',
+  // Teleportation School
   'Shift':
     'Section=magic ' +
     'Note=' +
-      '"May use <i>Dimension Door</i> effects to move %{levels.Wizard//2*5>?5}\' %{intelligenceModifier+3}/dy" ' +
+      '"Can use <i>Dimension Door</i> effects to teleport %{levels.Wizard//2*5>?5}\' %{intelligenceModifier+3} times per day" ' +
     'Spells="Dimension Door" ' +
     'SpellAbility=Intelligence ' +
     'SpellLevel=levels.Wizard',
-  'Terror':
-    'Section=combat ' +
-    'Note="Touch causes target to provoke AOO (%{levels.Wizard+1} HD negates) %{intelligenceModifier+3}/dy"',
-  'Unstable Bonds':
-    'Section=combat ' +
-    'Note="Touch inflicts shaken and staggered on a summoned creature for %{levels.Wizard//2} rd %{intelligenceModifier+3}/dy"',
-  'Versatile Evocation':
+  // Undead School
+  'Bolster':
     'Section=magic ' +
-    'Note="May change type of damage done by a self energy spell %{intelligenceModifier+3}/dy"',
-  'Water Supremacy':
-    'Section=ability,feature,skill,skill ' +
-    'Note=' +
-      '"%{speed}\' Swim",' +
-      '"May hold breath for %{constitution*4} rd",' +
-      '"+%V Swim",' +
-      '"Automatic nat 20 on Swim"',
-  'Wave':
-    'Section=magic ' +
-    'Note="%{5*levels.Wizard}\'x20\' wave moves away 30\'/rd, douses normal fires, and knocks prone or carries away (caster level vs. CMD; DC %{10+levels.Wizard//2+intelligenceModifier} Strength to end) %{levels.Wizard//2} rd/dy"',
-  'Wind Servant':
-    'Section=magic ' +
-    'Note="May blow %{levels.Wizard} lb object 30\', hitting a target w/a ranged touch attack %{intelligenceModifier+3}/dy"',
+    'Note="Touched undead gains +%{1+levels.Wizard//5} attacks and saves, +2 turn resistance, and 1 temporary hit point per HD for %{levels.Wizard//2>?1} rd %{intelligenceModifier+3} times per day"',
 
   // Battle Herald
   // Banner as Cavalier
@@ -11795,6 +11818,13 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
       'wizardFeatures.Augment', '=', '0',
       'wizardFeatures.Battleshaping', '=', '0'
     );
+    // Air School
+    // Earth School
+    // Fire School
+    rules.defineRule('resistance.Fire',
+      classLevel, '=', 'null', // recomputation trigger
+      'saveNotes.fireSupremacy', '^=', 'dict["levels.Wizard"]>=20 ? Infinity : dict["levels.Wizard"]>=10 ? 10 : 5'
+    );
 
   } else if(name == 'Battle Herald') {
 
@@ -12330,10 +12360,6 @@ PFAPG.schoolRulesExtra = function(rules, name) {
     );
     rules.defineRule
       ('skillNotes.airSupremacy-1', schoolLevel, '?', 'source>=20');
-  } else if(name == 'Counterspell') {
-    rules.defineRule('features.Improved Counterspell',
-      'featureNotes.counterspellMastery', '=', '1'
-    );
   } else if(name == 'Earth') {
     rules.defineRule
       ('abilityNotes.earthGlide', schoolLevel, '=', 'source + " rd"');
