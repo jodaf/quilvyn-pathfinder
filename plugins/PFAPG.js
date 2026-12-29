@@ -3275,7 +3275,7 @@ PFAPG.FEATURES = {
     'Note="+%{(levels.Fighter-1)//4} attacks and damage with natural weapons and on grapple CMB and CMD"',
   'Natural Weapon Mastery':
     'Section=combat ' +
-    'Note="Crit threats with a chosen natural weapon are automatically confirmed and gain +1 damage multiplier"',
+    'Note="Critical threats with a chosen natural weapon are automatically confirmed and gain +1 damage multiplier"',
   'Savage Charge':
     'Section=combat ' +
     'Note="Can suffer -%{levels.Fighter//(combatNotes.greaterSavageCharge?4:2)} Armor Class when charging to gain +%{levels.Fighter//2} on Bull Rush and Overrun attempts and to make a +%{levels.Fighter//2} attack with a natural weapon at the end of the charge"',
@@ -3358,7 +3358,7 @@ PFAPG.FEATURES = {
     'Note="Gains a +%{(levels.Fighter+1)//4} insight bonus to Armor Class when attacked with a favored weapon"',
   'Reliable Strike':
     'Section=combat ' +
-    'Note="Can reroll an attack, critical confirmation, miss chance, or damage with a favored weapon %{levels.Fighter>9?levels.Fighter//5+\' times\':\'once\'} per day"',
+    'Note="Can reroll an attack, critical hit confirmation, miss chance, or damage with a favored weapon %{levels.Fighter>9?levels.Fighter//5+\' times\':\'once\'} per day"',
   'Unstoppable Strike':
     'Section=combat ' +
     'Note="Can use a standard action to make a touch attack with a favored weapon that ignores DR or hardness"',
@@ -3529,7 +3529,7 @@ PFAPG.FEATURES = {
   // Evasion as above
   'Perfect Strike':
     'Section=combat ' +
-    'Note="Can use the best of %{$\'features.Weapon Adept\'&&levels.Monk>9?3:2} rolls, using the other as needed for a critical confirmation roll, when attacking with a %{$\'features.Zen Archer\'?\'bow\':\'kama, nunchaku, quarterstaff, sai, or siangham\'} %{(levels.Monk||0)+(level-(levels.Monk||0))//4>1?(levels.Monk||0)+(level-(levels.Monk||0))//4+\' times\':\'once\'} per day"',
+    'Note="Can use the best of %{$\'features.Weapon Adept\'&&levels.Monk>9?3:2} rolls, using the other as needed for a critical hit confirmation roll, when attacking with a %{$\'features.Zen Archer\'?\'bow\':\'kama, nunchaku, quarterstaff, sai, or siangham\'} %{(levels.Monk||0)+(level-(levels.Monk||0))//4>1?(levels.Monk||0)+(level-(levels.Monk||0))//4+\' times\':\'once\'} per day"',
   'Pure Power':'Section=ability Note="+2 Strength/+2 Dexterity/+2 Wisdom"',
   'Uncanny Initiative':
     'Section=combat Note="Can choose Initiative value instead of rolling"',
@@ -4644,126 +4644,126 @@ PFAPG.FEATURES = {
     'Note="Touched undead gains +%{1+levels.Wizard//5} attacks and saves, +2 turn resistance, and 1 temporary hit point per HD for %{levels.Wizard//2>?1} rd %{intelligenceModifier+3} times per day"',
 
   // Battle Herald
-  // Banner as Cavalier
-  'Battle Magic':
-    'Section=magic ' +
-    'Note="R60\' Inspiring Command gives target +%{inspiringCommandBonus} caster level and concentration checks"',
+  // Banner as above
   'Complex Commands':
-    'Section=magic ' +
-    'Note="May have 2 inspiring commands%{levels.Bard ? \', or 1 inspiring command and 1 bardic performance,\' : \'\'} active simultaneously"',
-  // Demanding Challenge as Cavalier
+    'Section=combat ' +
+    'Note="Can have 2 Inspiring Commands%{levels.Bard?\', or 1 Inspiring Command and 1 Bardic Performance,\':\'\'} active simultaneously"',
+  // Demanding Challenge as above
   'Easy March':
-    'Section=magic ' +
-    'Note="R60\' Allies can hustle or force march w/out ill effects %{inspiringCommandBonus} hr/dy"',
+    'Section=ability ' +
+    'Note="R60\' Allies can hustle or force march without ill effects for %{inspiringCommandBonus} hr per day"',
   'Improved Leadership':
     'Section=feature Note="+%{inspiringCommandBonus} Leadership score"',
-  // Inspire Greatness as Bard
-  'Inspire Hardiness':
-    'Section=magic ' +
-    'Note="R60\' Inspiring Command gives allies DR %{inspiringCommandBonus}/-"',
-  'Inspire Last Stand':
-    'Section=magic ' +
-    'Note="R30\' Allies below 0 hit points remain conscious, stable, staggered, and able to act, and gain Inspire Courage effects if conscious"',
-  'Inspired Tactics':
-    'Section=magic ' +
-    'Note="R60\' Inspiring Command gives allies +%{inspiringCommandBonus} CMB, CMD, Armor Class vs. combat maneuver AOO, and crit confirm"',
+  'Inspire Greatness':Pathfinder.FEATURES['Inspire Greatness'],
   'Inspiring Command':
-    'Section=feature,magic ' +
+    'Section=combat,feature,skill ' +
     'Note=' +
-      '"%V selections/Has Inspire Courage feature",' +
-      '"Inspiring Command effect for %V rd/dy%{levels.Bard ? \'/May use Bardic Performance for Inspiring Command effects\' : \'\'}"',
-  'Keep Your Heads':
-    'Section=magic ' +
-    'Note="R60\' Inspiring Command gives allies +%{inspiringCommandBonus} Will save and concentration checks"',
-  'None Shall Fall':
-    'Section=magic ' +
-    'Note="R60\' Inspiring Command gives %{inspiringCommandBonus} allies additional +%{inspiringCommandBonus} save vs. poison and 1d6 hit points healing"',
+      '"Can use a %{$\'levels.Battle Herald\'>4?\'swift\':\'move\'} action to begin an Inspiring Command and use Inspiring Command effects for %{2+charismaModifier+$\'levels.Battle Herald\'*2} rd per day",' +
+      '"%V selections/Has the Inspire Courage feature",' +
+      '"Can use Bardic Performance for Inspiring Command effects"',
   'Persistent Commands':
-    'Section=magic ' +
-    'Note="May allow inspiring commands to continue for %{charismaModifier} rd while incapacitated"',
-  'Pincer Maneuver':
-    'Section=magic ' +
-    'Note="R60\' Inspiring Command gives allies +%{inspiringCommandBonus} Armor Class vs. movement AOO and +%{inspiringCommandBonus} attack and damage when flanking"',
-  'Rally':
-    'Section=magic ' +
-    'Note="R60\' Inspiring Command gives allies additional +%{inspiringCommandBonus} save vs. fear"',
-  'Reveille':
-    'Section=magic ' +
-    'Note="R60\' Inspiring Command awakens allies and gives additional +%{inspiringCommandBonus} save vs. exhaustion, fatigue, and sleep"',
-  'Scatter':
-    'Section=magic ' +
-    'Note="R60\' Inspiring Command gives %{inspiringCommandBonus} allies 20% concealment vs. ranged attacks when moving more than 5\'"',
-  'Shake It Off':
-    'Section=magic ' +
-    'Note="R60\' Inspiring Command gives target additional +%{inspiringCommandBonus} save vs. ongoing condition"',
-  'Sound The Charge':
-    'Section=magic ' +
-    'Note="R60\' Inspiring Command gives allies +%{inspiringCommandBonus} attack and damage and +%{inspiringCommandBonus*5}\' charge speed"',
-  'Sound The Retreat':
-    'Section=magic ' +
-    'Note="R60\' Inspiring Command gives allies 50% concealment with dbl move or withdraw action"',
-  'Stand Firm (Battle Herald)':
-    'Section=magic ' +
-    'Note="Inspiring Command gives allies +%{inspiringCommandBonus} CMD and Fortitude saves"',
-  'Teamwork':
-    'Section=magic ' +
-    'Note="R60\' Inspiring Command gives allies +%{inspiringCommandBonus} to aid another rolls and effects"',
-  'Teamwork Feat (Battle Herald)':'Section=feature Note="+1 Teamwork feat"',
-  'Tuck And Roll':
-    'Section=magic ' +
-    'Note="Inspiring Command gives allies +%{inspiringCommandBonus} Acrobatics and Reflex saves"',
+    'Section=combat ' +
+    'Note="Can allow Inspiring Commands to continue for up to %{charismaModifier} rd while incapacitated"',
+  'Teamwork Feat (Battle Herald)':'Section=feature Note="+1 Teamwork Feat"',
   'Voice Of Authority':
-    'Section=feature,skill,skill ' +
+    'Section=combat,combat,skill ' +
     'Note=' +
       '"+%V Tactician level",' +
-      '"+2 Diplomacy/+2 Intimidate",' +
-      '"Allies gain +%{$\'levels.Battle Herald\'} Perception and Sense Motive to hear commands and to interpret messages given using Bluff"',
+      '"Gives allies +%{$\'levels.Battle Herald\'} Perception and Sense Motive to hear commands and to interpret messages given using Bluff",' +
+      '"+2 Diplomacy/+2 Intimidate"',
+  // Inspiring Commands
+  'Battle Magic':
+    'Section=combat ' +
+    'Note="R60\' Can use Inspiring Command to give an ally +%{inspiringCommandBonus} caster level and concentration checks"',
+  'Inspire Hardiness':
+    'Section=combat ' +
+    'Note="R60\' Can use Inspiring Command to give allies DR %{inspiringCommandBonus}/-"',
+  'Inspire Last Stand':
+    'Section=combat ' +
+    'Note="R30\' Can use Inspiring Command to allow allies with negative hit points to remain conscious, stable, staggered, and able to act and to give them Inspire Courage effects"',
+  'Inspired Tactics':
+    'Section=combat ' +
+    'Note="R60\' Can use Inspiring Command to give allies a +%{inspiringCommandBonus} dodge bonus to Armor Class vs. combat maneuver AOO and +%{inspiringCommandBonus} CMB, CMD, and critical hit confirmation rolls"',
+  'Keep Your Heads':
+    'Section=combat ' +
+    'Note="R60\' Can use Inspiring Command to give allies +%{inspiringCommandBonus} Will saves and concentration checks"',
+  'None Shall Fall':
+    'Section=combat ' +
+    'Note="R60\' Can use Inspiring Command to restore 1d6 hit points to %{inspiringCommandBonus} allies and give them an additional +%{inspiringCommandBonus} save vs. poison"',
+  'Pincer Maneuver':
+    'Section=combat ' +
+    'Note="R60\' Can use Inspiring Command to give allies +%{inspiringCommandBonus} attacks and damage when flanking and a +%{inspiringCommandBonus} dodge bonus to Armor Class vs. movement AOO"',
+  'Rally':
+    'Section=combat ' +
+    'Note="R60\' Can use Inspiring Command to give allies an additional +%{inspiringCommandBonus} save vs. fear"',
+  'Reveille':
+    'Section=combat ' +
+    'Note="R60\' Can use Inspiring Command to awaken allies and give them additional +%{inspiringCommandBonus} saves vs. exhaustion, fatigue, and sleep effects"',
+  'Scatter':
+    'Section=combat ' +
+    'Note="R60\' Can use Inspiring Command to give %{inspiringCommandBonus} allies 20% concealment vs. ranged attacks for 1 rd after moving more than 5\'"',
+  'Shake It Off':
+    'Section=combat ' +
+    'Note="R60\' Can use Inspiring Command to give an ally an additional +%{inspiringCommandBonus} save vs. an ongoing condition"',
+  'Sound The Charge':
+    'Section=combat ' +
+    'Note="R60\' Can use Inspiring Command to give allies +%{inspiringCommandBonus} attacks and damage and +%{inspiringCommandBonus*5}\' Speed when charging"',
+  'Sound The Retreat':
+    'Section=combat ' +
+    'Note="R60\' Can use Inspiring Command to give allies 50% concealment for 1 rd after a double move or withdraw action"',
+  'Stand Firm (Battle Herald)':
+    'Section=combat ' +
+    'Note="Can use Inspiring Command to give allies +%{inspiringCommandBonus} CMD and Fortitude saves"',
+  'Teamwork':
+    'Section=combat ' +
+    'Note="R60\' Can use Inspiring Command to give allies +%{inspiringCommandBonus} to aid another rolls and effects"',
+  'Tuck And Roll':
+    'Section=combat ' +
+    'Note="Can use Inspiring Command to give allies +%{inspiringCommandBonus} Acrobatics and Reflex saves"',
 
   // Holy Vindicator
   'Bloodfire':
     'Section=combat ' +
-    'Note="Channel Smite while using Stigmata inflicts +1d6 HP, sickened, and 1d6 HP/rd bleed (DC %{10 + channelLevel//2} Will ends)"',
+    'Note="Using Channel Smite during Stigmata inflicts +1d6 HP, sickened, and 1d6 HP bleed per rd (save Will DC %{10 + channelLevel//2} HP only; additional saves each rd end)"',
   'Bloodrain':
-    'Section=magic ' +
-    'Note="Channel Energy while using Stigmata inflicts +1d6 HP, sickened, and 1d6 HP bleed/rd (DC %{10 + channelLevel//2} Will ends)"',
-  'Caster Level Bonus':Pathfinder.FEATURES['Caster Level Bonus'],
+    'Section=combat ' +
+    'Note="Using Channel Energy during Stigmata inflicts +1d6 HP, sickened, and 1d6 HP bleed per rd (save Will DC %{10 + channelLevel//2} HP only; additional saves each rd end)"',
+  'Channel Energy':Pathfinder.FEATURES['Channel Energy'],
   'Channel Smite':Pathfinder.FEATURES['Channel Smite'],
+  'Divine Caster Level Bonus':Pathfinder.FEATURES['Divine Caster Level Bonus'],
   'Divine Judgment':
-    'Section=magic ' +
-    'Note=' +
-      '"May use level 2 spell slot to inflict <i>Death Knell</i> in response to reducing foe to negative hit points" ' +
+    'Section=combat ' +
+    'Note="Can use an immediate action and expend a level 2 spell slot in response to reducing foe to negative hit points to inflict <i>Death Knell</i> effects; using a weapon with a x3 or x4 critical multiplier increases the save DC by +2 or +4" ' +
     'Spells="Death Knell" ' +
     'SpellAbility=Wisdom ' +
     'SpellLevel="levels.Holy Vindicator"',
   'Divine Retribution':
-    'Section=magic ' +
-    'Note=' +
-      '"May use level 3 spell slot to inflict <i>Bestow Curse</i> on foe in response to crit to self or foe" ' +
+    'Section=combat ' +
+    'Note="Can use an immediate action and expend a level 3 spell slot in response to scoring or suffering a critical hit to inflict <i>Bestow Curse</i> on the foe; using a weapon with a x3 or x4 critical multiplier increases the save DC by +2 or +4" ' +
     'Spells="Bestow Curse" ' +
     'SpellAbility=Wisdom ' +
     'SpellLevel=casterLevel',
   'Divine Wrath':
-    'Section=magic ' +
-    'Note=' +
-      '"May use level 1 spell slot to inflict <i>Doom</i> on foe in response to crit to self or foe" ' +
+    'Section=combat ' +
+    'Note="Can use an immediate action and expend a level 1 spell slot in response to scoring or suffering a critical hit to inflict <i>Doom</i> on the foe; using a weapon with a x3 or x4 critical multiplier increases the save DC by +2 or +4" ' +
     'Spells="Doom" ' +
     'SpellAbility=Wisdom ' +
     'SpellLevel=casterLevel',
   'Faith Healing':
-    'Section=magic Note="Self <i>Cure</i> spells have %{$\'levels.Holy Vindicator\'>=8 ? \'maximum\' : \'x1.5\'} effects"',
-  'Stigmata':
     'Section=magic ' +
-    'Note=' +
-      '"May suffer %{$\'levels.Holy Vindicator\'//2} HP/rd bleed damage to gain +%{$\'levels.Holy Vindicator\'//2} choice of attack, damage, Armor Class, caster level checks, or saves and use <i>Bleed</i> and <i>Stabilize</i> at will" ' +
+    'Note="Casting <i>Cure</i> spells on self restores %{$\'levels.Holy Vindicator\'>7?\'the maximum possible\':\'50% additional\'} hit points"',
+  'Stigmata':
+    'Section=combat ' +
+    'Note="Can use a %{$\'levels.Holy Vindicator\'>9?\'swift\':$\'levels.Holy Vindicator\'>5?\'move\':\'standard\'} action and suffer %{$\'levels.Holy Vindicator\'//2} HP bleed per rd to become immune to other blood drain or bleed effects, use <i>Bleed</i> and <i>Stabilize</i> at will, and gain a +%{$\'levels.Holy Vindicator\'//2} sacred or profane bonus to a choice of attacks, damage, Armor Class, caster level checks, or saves" ' +
     'Spells="Bleed","Stabilize" ' +
     'SpellAbility=Wisdom ' +
     'SpellLevel=casterLevel',
   'Versatile Channel':
-    'Section=magic ' +
-    'Note="May use Channel Energy to affect 30\' cone or 120\' line"',
+    'Section=combat ' +
+    'Note="Can restrict Channel Energy effects to a 30\' cone or a 120\' line"',
   "Vindicator's Shield":
     'Section=combat ' +
-    'Note="May use Channel Energy to gain +%{combatNotes.channelEnergy.1} Armor Class from shield for 1 dy or until struck"',
+    'Note="Can use Channel Energy with a shield to gain a +%{combatNotes.channelEnergy.1} sacred or profane bonus to Armor Class for 24 hr or until struck"',
 
   // Horizon Walker
   'Master Of All Lands':
@@ -9201,10 +9201,10 @@ PFAPG.PRESTIGE_CLASSES = {
     'Features=' +
       '"1:Armor Proficiency (Light; Medium; Heavy; Shield)",' +
       '"1:Weapon Proficiency (Simple Weapons; Martial Weapons)",' +
-      '"1:Channel Energy","1:Vindicator\'s Shield",2:Stigmata,' +
-      '"2:Caster Level Bonus","3:Faith Healing","4:Divine Wrath",5:Bloodfire,' +
-      '"5:Channel Smite","6:Versatile Channel","7:Divine Judgment",' +
-      '9:Bloodrain,"10:Divine Retribution"',
+      '"1:Channel Energy","1:Vindicator\'s Shield","2:Stigmata",' +
+      '"2:Divine Caster Level Bonus","3:Faith Healing","4:Divine Wrath",' +
+      '"5:Bloodfire","5:Channel Smite","6:Versatile Channel",' +
+      '"7:Divine Judgment","9:Bloodrain","10:Divine Retribution"',
   'Horizon Walker':
     'Require=' +
       '"skills.Knowledge (Geography) >= 6",' +
@@ -11830,36 +11830,27 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
 
     rules.defineRule('bannerLevel', classLevel, '+=', null);
     rules.defineRule('inspireCourageLevel', classLevel, '+=', null);
-    rules.defineRule('featCount.Teamwork',
-      'featureNotes.teamworkFeat(BattleHerald)', '+=', '1'
-    );
     rules.defineRule('featureNotes.inspiringCommand',
       classLevel, '=', 'Math.floor((source + 1) / 2)'
     );
-    rules.defineRule('featureNotes.voiceOfAuthority', classLevel, '=', null);
-    rules.defineRule
-      ('features.Inspire Courage', 'featureNotes.inspiringCommand', '=', '1');
+    rules.defineRule('combatNotes.voiceOfAuthority', classLevel, '=', null);
     rules.defineRule('inspiringCommandBonus',
-      classLevel, '+=', 'Math.floor((source + 2) / 3)'
-    );
-    rules.defineRule('magicNotes.inspireGreatness',
-      classLevel, '+=', 'Math.floor((source - 1) / 3)'
-    );
-    rules.defineRule('magicNotes.inspiringCommand',
-      'charismaModifier', '=', '4 + source',
-      classLevel, '+', '(source - 1) * 2'
+      classLevel, '+=', 'source<4 ? 1 : source<7 ? 2 : 3'
     );
     rules.defineRule('selectableFeatureCount.Battle Herald (Inspiring Command)',
       'featureNotes.inspiringCommand', '=', null
     );
-    rules.defineRule('skillNotes.voiceOfAuthority', classLevel, '=', null);
+    rules.defineRule('skillNotes.battleHerald', 'levels.Bard', '?', null);
+    rules.defineRule('skillNotes.inspireGreatness',
+      classLevel, '+=', 'Math.floor((source - 1) / 3)'
+    );
     rules.defineRule
-      ('tacticianLevel', 'featureNotes.voiceOfAuthority', '+', null);
+      ('tacticianLevel', 'combatNotes.voiceOfAuthority', '+', null);
 
   } else if(name == 'Holy Vindicator') {
 
     rules.defineRule('channelLevel', classLevel, '+=', null);
-    rules.defineRule('magicNotes.casterLevelBonus',
+    rules.defineRule('magicNotes.divineCasterLevelBonus',
       classLevel, '+=', 'source - Math.floor((source + 3) / 4)'
     );
 
