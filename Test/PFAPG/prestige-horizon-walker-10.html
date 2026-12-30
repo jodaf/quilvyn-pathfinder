@@ -95,42 +95,42 @@ var attributes = {
       <td><b>Experience</b>: 46/48 (PSOP)</td>
       <td><b>Level</b>: 16</td>
       <td><b>Size</b>: Medium</td>
-      <td><b>Speed/Run</b>: 30/120</td>
+      <td><b>Speed/Run</b>: 40/160</td>
       <td><b>Light/Med/Max Load:</b> 50/100/150</td>
     </tr></table>
 </td>
   </tr><tr style="text-align:center">
     <td><b>Ability Notes</b>:     <table id="AbilityNotes" style="width:100%">
     <tr style="text-align:center">
-      <td><i>Armor Speed Adjustment: -10</i></td>
-    </tr><tr style="text-align:center">
       <td><i>Terrain Dominance (Plains): +10 Speed</i></td>
+    </tr><tr style="text-align:center">
+      <td><i>Terrain Mastery (Plains): Suffers no Speed reduction from medium armor or a medium load</i></td>
     </tr><tr style="text-align:center">
       <td>Human Ability Adjustment: +2 any</td>
     </tr><tr style="text-align:center">
-      <td>Terrain Dominance (Water): +20' Swim</td>
+      <td>Terrain Dominance (Plane Of Water): Can move freely underwater</td>
     </tr><tr style="text-align:center">
-      <td>Terrain Mastery (Aligned Plane (Chaotic Evil)): May cause detection spells to report self alignment as Chaotic Evil</td>
+      <td>Terrain Dominance (Water): +20' swim Speed</td>
     </tr><tr style="text-align:center">
-      <td>Terrain Mastery (Aligned Plane (Chaotic Good)): May cause detection spells to report self alignment as Chaotic Good</td>
+      <td>Terrain Mastery (Aligned Plane (Chaotic Evil)): Can use an immediate action to cause detection spells to report self alignment as Chaotic Evil</td>
     </tr><tr style="text-align:center">
-      <td>Terrain Mastery (Aligned Plane (Chaotic Neutral)): May cause detection spells to report self alignment as Chaotic Neutral</td>
+      <td>Terrain Mastery (Aligned Plane (Chaotic Good)): Can use an immediate action to cause detection spells to report self alignment as Chaotic Good</td>
     </tr><tr style="text-align:center">
-      <td>Terrain Mastery (Aligned Plane (Lawful Evil)): May cause detection spells to report self alignment as Lawful Evil</td>
+      <td>Terrain Mastery (Aligned Plane (Chaotic Neutral)): Can use an immediate action to cause detection spells to report self alignment as Chaotic Neutral</td>
     </tr><tr style="text-align:center">
-      <td>Terrain Mastery (Aligned Plane (Lawful Good)): May cause detection spells to report self alignment as Lawful Good</td>
+      <td>Terrain Mastery (Aligned Plane (Lawful Evil)): Can use an immediate action to cause detection spells to report self alignment as Lawful Evil</td>
     </tr><tr style="text-align:center">
-      <td>Terrain Mastery (Aligned Plane (Lawful Neutral)): May cause detection spells to report self alignment as Lawful Neutral</td>
+      <td>Terrain Mastery (Aligned Plane (Lawful Good)): Can use an immediate action to cause detection spells to report self alignment as Lawful Good</td>
     </tr><tr style="text-align:center">
-      <td>Terrain Mastery (Aligned Plane (Neutral Evil)): May cause detection spells to report self alignment as Neutral Evil</td>
+      <td>Terrain Mastery (Aligned Plane (Lawful Neutral)): Can use an immediate action to cause detection spells to report self alignment as Lawful Neutral</td>
     </tr><tr style="text-align:center">
-      <td>Terrain Mastery (Aligned Plane (Neutral Good)): May cause detection spells to report self alignment as Neutral Good</td>
+      <td>Terrain Mastery (Aligned Plane (Neutral Evil)): Can use an immediate action to cause detection spells to report self alignment as Neutral Evil</td>
     </tr><tr style="text-align:center">
-      <td>Terrain Mastery (Aligned Plane (Neutral)): May cause detection spells to report self alignment as Neutral</td>
+      <td>Terrain Mastery (Aligned Plane (Neutral Good)): Can use an immediate action to cause detection spells to report self alignment as Neutral Good</td>
     </tr><tr style="text-align:center">
-      <td>Terrain Mastery (Astral Plane): +30 Fly speed on planes w/no or subjective gravity</td>
+      <td>Terrain Mastery (Aligned Plane (Neutral)): Can use an immediate action to cause detection spells to report self alignment as Neutral</td>
     </tr><tr style="text-align:center">
-      <td>Terrain Mastery (Plains): Suffers no speed reduction from medium armor or load</td>
+      <td>Terrain Mastery (Astral Plane): +30 fly Speed on planes with no gravity or subjective gravity</td>
     </tr></table>
 </td>
   </tr></table>
@@ -164,21 +164,13 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Terrain Dominance: 3 selections</i></td>
       </tr><tr style="text-align:center">
-        <td><i>Terrain Mastery (Underground): Has Blind-Fight feature</i></td>
-      </tr><tr style="text-align:center">
         <td><i>Terrain Mastery: 4 selections</i></td>
       </tr><tr style="text-align:center">
-        <td>Master Of All Lands: +2 Favored Terrain bonus in all terrains</td>
-      </tr><tr style="text-align:center">
-        <td>Terrain Dominance (Plane Of Earth): Has 30' Tremorsense</td>
-      </tr><tr style="text-align:center">
-        <td>Terrain Dominance (Plane Of Water): May always move freely underwater</td>
-      </tr><tr style="text-align:center">
-        <td>Terrain Dominance (Swamp): Has 30' Tremorsense</td>
+        <td>Darkvision: R60' Has black and white vision in complete darkness</td>
       </tr><tr style="text-align:center">
         <td>Terrain Dominance (Underground): +60' Darkvision</td>
       </tr><tr style="text-align:center">
-        <td>Terrain Mastery (Plane Of Water): May breathe water</td>
+        <td>Terrain Mastery (Plane Of Water): Can breathe water</td>
       </tr></table>
 </td>
     </tr></table>
@@ -259,17 +251,23 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>Blind-Fight: Requires no Acrobatics check to move full Speed when blinded</td>
       </tr><tr style="text-align:center">
-        <td>Favored Enemy: Has 3 +2 bonuses on Bluff, Listen, Sense Motive, Spot, and Survival distributed among 2 chosen creature types</td>
+        <td>Favored Enemy: Has 3 +2 bonuses on Bluff, Knowledge, Perception, Sense Motive, and Survival distributed among 2 chosen creature types</td>
       </tr><tr style="text-align:center">
         <td>Favored Terrain: Has 15 +2 bonuses on Knowledge (Geography), Perception, Stealth, and Survival distributed among 8 terrain types and and leaves no trail in those terrains</td>
       </tr><tr style="text-align:center">
         <td>Heart Of The Fields: +8 on choice of Craft or Profession</td>
       </tr><tr style="text-align:center">
+        <td>Master Of All Lands: +2 Favored Terrain bonus in all terrains</td>
+      </tr><tr style="text-align:center">
         <td>Mounted Bond: +2 Handle Animal and Wild Empathy with companion</td>
       </tr><tr style="text-align:center">
-        <td>Terrain Dominance: Applies Favored Terrain bonus when dealing w/creatures native to 3 chosen favored terrains</td>
+        <td>Terrain Dominance (Plane Of Earth): Has 30' Tremorsense</td>
       </tr><tr style="text-align:center">
-        <td>Terrain Mastery: R30' May give allies +2 Climb, Perception, Stealth, and Survival for 2 rd when in 4 chosen favored terrains</td>
+        <td>Terrain Dominance (Swamp): Has 30' Tremorsense</td>
+      </tr><tr style="text-align:center">
+        <td>Terrain Dominance: Adds Favored Terrain bonuses to Bluff, Knowledge, Perception, Sense Motive, and Survival when dealing with creatures native to 3 choices of favored terrains</td>
+      </tr><tr style="text-align:center">
+        <td>Terrain Mastery: R30' Can use a move action to give allies +2 Climb, Perception, Stealth, and Survival for 2 rd when in 4 choices of favored terrains</td>
       </tr><tr style="text-align:center">
         <td>Track: +3 Survival to follow creatures' trails</td>
       </tr><tr style="text-align:center">
@@ -322,9 +320,11 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Strength Damage Adjustment: +1</i></td>
       </tr><tr style="text-align:center">
-        <td><i>Terrain Dominance (Mountain): DR 2/adamantine</i></td>
+        <td><i>Terrain Dominance (Mountain): Has DR 2/adamantine</i></td>
       </tr><tr style="text-align:center">
-        <td><i>Terrain Mastery (Plane Of Earth): DR 1/adamantine</i></td>
+        <td><i>Terrain Mastery (Plane Of Earth): Has DR 1/adamantine</i></td>
+      </tr><tr style="text-align:center">
+        <td><i>Terrain Mastery (Underground): Has the Blind-Fight feature</i></td>
       </tr><tr style="text-align:center">
         <td><i>Two-handed Weapon With Buckler Penalty: -1 attack</i></td>
       </tr><tr style="text-align:center">
@@ -342,43 +342,45 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>Improved Unarmed Strike: Unarmed strikes provoke no AOO and can inflict lethal damage</td>
       </tr><tr style="text-align:center">
-        <td>Terrain Dominance (Aligned Plane (Chaotic Evil)): Weapons count as opposite alignment component for overcoming DR</td>
+        <td>Master Of All Lands: +2 Favored Terrain bonus in all terrains</td>
       </tr><tr style="text-align:center">
-        <td>Terrain Dominance (Aligned Plane (Chaotic Good)): Weapons count as opposite alignment component for overcoming DR</td>
+        <td>Terrain Dominance (Aligned Plane (Chaotic Evil)): Weapons count as having an opposite alignment component or a special material for overcoming DR</td>
       </tr><tr style="text-align:center">
-        <td>Terrain Dominance (Aligned Plane (Chaotic Neutral)): Weapons count as opposite alignment component for overcoming DR</td>
+        <td>Terrain Dominance (Aligned Plane (Chaotic Good)): Weapons count as having an opposite alignment component or a special material for overcoming DR</td>
       </tr><tr style="text-align:center">
-        <td>Terrain Dominance (Aligned Plane (Lawful Evil)): Weapons count as opposite alignment component for overcoming DR</td>
+        <td>Terrain Dominance (Aligned Plane (Chaotic Neutral)): Weapons count as having an opposite alignment component or a special material for overcoming DR</td>
       </tr><tr style="text-align:center">
-        <td>Terrain Dominance (Aligned Plane (Lawful Good)): Weapons count as opposite alignment component for overcoming DR</td>
+        <td>Terrain Dominance (Aligned Plane (Lawful Evil)): Weapons count as having an opposite alignment component or a special material for overcoming DR</td>
       </tr><tr style="text-align:center">
-        <td>Terrain Dominance (Aligned Plane (Lawful Neutral)): Weapons count as opposite alignment component for overcoming DR</td>
+        <td>Terrain Dominance (Aligned Plane (Lawful Good)): Weapons count as having an opposite alignment component or a special material for overcoming DR</td>
       </tr><tr style="text-align:center">
-        <td>Terrain Dominance (Aligned Plane (Neutral Evil)): Weapons count as opposite alignment component for overcoming DR</td>
+        <td>Terrain Dominance (Aligned Plane (Lawful Neutral)): Weapons count as having an opposite alignment component or a special material for overcoming DR</td>
       </tr><tr style="text-align:center">
-        <td>Terrain Dominance (Aligned Plane (Neutral Good)): Weapons count as opposite alignment component for overcoming DR</td>
+        <td>Terrain Dominance (Aligned Plane (Neutral Evil)): Weapons count as having an opposite alignment component or a special material for overcoming DR</td>
       </tr><tr style="text-align:center">
-        <td>Terrain Dominance (Aligned Plane (Neutral)): Weapons count as opposite alignment component for overcoming DR</td>
+        <td>Terrain Dominance (Aligned Plane (Neutral Good)): Weapons count as having an opposite alignment component or a special material for overcoming DR</td>
       </tr><tr style="text-align:center">
-        <td>Terrain Dominance (Astral Plane): +1 attack and damage vs. outsiders</td>
+        <td>Terrain Dominance (Aligned Plane (Neutral)): Weapons count as having an opposite alignment component or a special material for overcoming DR</td>
       </tr><tr style="text-align:center">
-        <td>Terrain Dominance (Cold): +1 attack and damage vs. cold creatures</td>
+        <td>Terrain Dominance (Astral Plane): +1 attacks and damage vs. outsiders</td>
       </tr><tr style="text-align:center">
-        <td>Terrain Dominance (Plane Of Fire): +1 attack and damage vs. fire creatures</td>
+        <td>Terrain Dominance (Cold): +1 attacks and damage vs. cold creatures</td>
       </tr><tr style="text-align:center">
-        <td>Terrain Dominance: Applies Favored Terrain bonus when dealing w/creatures native to 3 chosen favored terrains</td>
+        <td>Terrain Dominance (Plane Of Fire): +1 attacks and damage vs. fire creatures</td>
       </tr><tr style="text-align:center">
-        <td>Terrain Mastery (Ethereal Plane): Suffers no miss chance from foe fog or mist concealment and only 20% miss chance from total concealment</td>
+        <td>Terrain Dominance: Adds Favored Terrain bonuses to attacks and damage when dealing with creatures native to 3 choices of favored terrains</td>
+      </tr><tr style="text-align:center">
+        <td>Terrain Mastery (Ethereal Plane): Suffers no miss chance from foe fog or mist concealment and only a 20% miss chance from total concealment</td>
       </tr><tr style="text-align:center">
         <td>Terrain Mastery (Jungle): +4 CMD vs. grapple</td>
       </tr><tr style="text-align:center">
         <td>Terrain Mastery (Mountain): Retains Dexterity bonus to Armor Class when climbing</td>
       </tr><tr style="text-align:center">
-        <td>Terrain Mastery (Plane Of Air): +1 attack and damage vs. flying creatures</td>
+        <td>Terrain Mastery (Plane Of Air): +1 attacks and damage vs. flying creatures</td>
       </tr><tr style="text-align:center">
-        <td>Terrain Mastery (Plane Of Water): +1 attack and damage vs. swimming creatures</td>
+        <td>Terrain Mastery (Plane Of Water): +1 attacks and damage vs. swimming creatures</td>
       </tr><tr style="text-align:center">
-        <td>Terrain Mastery (Water): +1 attack and damage vs. swimming creatures</td>
+        <td>Terrain Mastery (Water): +1 attacks and damage vs. swimming creatures</td>
       </tr><tr style="text-align:center">
         <td>Two-handed Weapon With Buckler Penalty: Negates shield bonus to Armor Class</td>
       </tr></table>
@@ -387,6 +389,7 @@ var attributes = {
       <td>      <table id="SavesAndResistance" style="width:100%">
       <tr style="text-align:center">
         <td><b>Save</b>: Fortitude: +11; Reflex: +8; Will: +7</td>
+        <td><b>Resistance</b>: Cold: 20; Fatigue: immune; Fire: 20</td>
       </tr></table>
 </td>
     </tr><tr style="text-align:center">
@@ -394,25 +397,25 @@ var attributes = {
       <tr style="text-align:center">
         <td><i>Constitution Fortitude Adjustment: +1</i></td>
       </tr><tr style="text-align:center">
+        <td><i>Terrain Dominance (Cold): Has resistance 20 to cold</i></td>
+      </tr><tr style="text-align:center">
+        <td><i>Terrain Dominance (Desert): Has resistance 10 to fire/Has immunity to fatigue</i></td>
+      </tr><tr style="text-align:center">
+        <td><i>Terrain Dominance (Plane Of Fire): Has resistance 20 to fire</i></td>
+      </tr><tr style="text-align:center">
+        <td><i>Terrain Mastery (Cold): Has resistance 10 to cold</i></td>
+      </tr><tr style="text-align:center">
+        <td><i>Terrain Mastery (Plane Of Fire): Has resistance 10 to fire</i></td>
+      </tr><tr style="text-align:center">
         <td><i>Wisdom Will Adjustment: +2</i></td>
       </tr><tr style="text-align:center">
         <td>Endurance: +4 vs. damage from extended physical action, starvation, thirst, and suffocation/Can sleep in light or medium armor without becoming fatigued</td>
       </tr><tr style="text-align:center">
         <td>Heart Of The Fields: May ignore fatigued or exhausted effect 1/dy</td>
       </tr><tr style="text-align:center">
-        <td>Master Of All Lands: Automatically succeeds on natural temperature and weather saves; R60' allies receive +2 (+4 in mastered terrain)</td>
+        <td>Master Of All Lands: Automatically succeeds on natural temperature and weather saves, and allies within 60' receive a +2 bonus on these saves, or +4 in a mastered terrain</td>
       </tr><tr style="text-align:center">
-        <td>Terrain Dominance (Cold): Resistance 20 to cold</td>
-      </tr><tr style="text-align:center">
-        <td>Terrain Dominance (Desert): Resistance 10 to fire/Immune to fatigue</td>
-      </tr><tr style="text-align:center">
-        <td>Terrain Dominance (Plane Of Fire): Resistance 20 to fire</td>
-      </tr><tr style="text-align:center">
-        <td>Terrain Mastery (Cold): Resistance 10 to cold</td>
-      </tr><tr style="text-align:center">
-        <td>Terrain Mastery (Desert): Immune to exhaustion; becomes fatigued instead</td>
-      </tr><tr style="text-align:center">
-        <td>Terrain Mastery (Plane Of Fire): Resistance 10 to fire</td>
+        <td>Terrain Mastery (Desert): Exhaustion effects instead inflict fatigued</td>
       </tr></table>
 </td>
     </tr></table>
@@ -461,17 +464,17 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td>Still Spell: Can cast a spell using a spell slot 1 level higher than normal to cast it without somatic components</td>
     </tr><tr style="text-align:center">
-      <td>Terrain Dominance (Astral Plane): May use <i>Dimension Door</i> effects 5/dy</td>
+      <td>Terrain Dominance (Astral Plane): Can use <i>Dimension Door</i> effects 5 times per day</td>
     </tr><tr style="text-align:center">
-      <td>Terrain Dominance (Ethereal Plane): May use <i>Ethereal Jaunt</i> effects 1/dy</td>
+      <td>Terrain Dominance (Ethereal Plane): Can use <i>Ethereal Jaunt</i> effects once per day</td>
     </tr><tr style="text-align:center">
-      <td>Terrain Dominance (Forest): May use <i>Hallucinatory Terrain</i> effects to create forest images 5/dy</td>
+      <td>Terrain Dominance (Forest): Can use <i>Hallucinatory Terrain</i> effects to create forest images 5 times per day</td>
     </tr><tr style="text-align:center">
-      <td>Terrain Dominance (Jungle): May use <i>Charm Monster</i> effects on jungle creatures 5/dy</td>
+      <td>Terrain Dominance (Jungle): Can use <i>Charm Monster</i> effects on jungle creatures 5 times per day</td>
     </tr><tr style="text-align:center">
-      <td>Terrain Dominance (Plane Of Air): May use <i>Fly</i> effects 5/dy</td>
+      <td>Terrain Dominance (Plane Of Air): Can use <i>Fly</i> effects 5 times per day</td>
     </tr><tr style="text-align:center">
-      <td>Terrain Dominance (Urban): May use <i>Charm Person</i> effects 5/dy</td>
+      <td>Terrain Dominance (Urban): Can use <i>Charm Person</i> effects 5 times per day</td>
     </tr></table>
 </td>
   </tr></table>

@@ -74,6 +74,8 @@ var attributes = {
     <tr style="text-align:center">
       <td><i>Armor Speed Adjustment: -10</i></td>
     </tr><tr style="text-align:center">
+      <td>Easy March: R60' Allies can hustle or force march without ill effects for 3 hr per day</td>
+    </tr><tr style="text-align:center">
       <td>Human Ability Adjustment: +2 any</td>
     </tr></table>
 </td>
@@ -105,19 +107,17 @@ var attributes = {
       <tr style="text-align:center">
         <td><i>Bonus Feat (Human): +1 General Feat</i></td>
       </tr><tr style="text-align:center">
-        <td><i>Inspiring Command: 5 selections/Has Inspire Courage feature</i></td>
+        <td><i>Inspiring Command: 5 selections/Has the Inspire Courage feature</i></td>
       </tr><tr style="text-align:center">
         <td><i>Order: 1 selection</i></td>
       </tr><tr style="text-align:center">
         <td><i>Tactician: +1 Teamwork feat</i></td>
       </tr><tr style="text-align:center">
-        <td><i>Teamwork Feat (Battle Herald): +1 Teamwork feat</i></td>
+        <td><i>Teamwork Feat (Battle Herald): +1 Teamwork Feat</i></td>
       </tr><tr style="text-align:center">
         <td><i>Versatile Performance: 1 selections</i></td>
       </tr><tr style="text-align:center">
-        <td><i>Voice Of Authority: +10 Tactician level</i></td>
-      </tr><tr style="text-align:center">
-        <td>Improved Leadership: +4 Leadership score</td>
+        <td>Improved Leadership: +3 Leadership score</td>
       </tr><tr style="text-align:center">
         <td>Leadership: Can attract companions and devoted followers</td>
       </tr><tr style="text-align:center">
@@ -186,6 +186,8 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>Inspire Greatness: R30' Can use Bardic Performance to give an ally 2d10 temporary hit points, +2 attacks, and +1 Fortitude saves</td>
       </tr><tr style="text-align:center">
+        <td>Inspiring Command: Can use Bardic Performance for Inspiring Command effects</td>
+      </tr><tr style="text-align:center">
         <td>Link: +4 Handle Animal and Wild Empathy with companion, and can command companion as a free action</td>
       </tr><tr style="text-align:center">
         <td>Mockery: Can use Bardic Performance to inflict -2 on the target's Charisma and Charisma-based skill checks</td>
@@ -193,8 +195,6 @@ var attributes = {
         <td>Order Of The Sword: +1 Sense Motive to oppose a Bluff</td>
       </tr><tr style="text-align:center">
         <td>Versatile Skill (Oratory): Can use Perform (Oratory) in place of Diplomacy and Sense Motive</td>
-      </tr><tr style="text-align:center">
-        <td>Voice Of Authority: Allies gain +10 Perception and Sense Motive to hear commands and to interpret messages given using Bluff</td>
       </tr></table>
 </td>
     </tr></table>
@@ -244,27 +244,69 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Two-handed Weapon With Buckler Penalty: -1 attack</i></td>
       </tr><tr style="text-align:center">
+        <td><i>Voice Of Authority: +10 Tactician level</i></td>
+      </tr><tr style="text-align:center">
         <td>Banner: R60' Allies gain +3 saves vs. fear and +2 charge attacks when banner is visible</td>
+      </tr><tr style="text-align:center">
+        <td>Battle Magic: R60' Can use Inspiring Command to give an ally +3 caster level and concentration checks</td>
       </tr><tr style="text-align:center">
         <td>Cavalier's Charge: +4 mounted charge attack/Suffers no Armor Class penalty from making a mounted charge</td>
       </tr><tr style="text-align:center">
         <td>Challenge: Can target a chosen foe once per day, inflicting +3 HP with melee attacks while suffering -2 Armor Class against other foes, until the chosen foe is unconscious or dead or combat ends</td>
       </tr><tr style="text-align:center">
+        <td>Complex Commands: Can have 2 Inspiring Commands, or 1 Inspiring Command and 1 Bardic Performance, active simultaneously</td>
+      </tr><tr style="text-align:center">
         <td>Coordinated Defense: +2 CMD, or +4 vs. larger foe, when an adjacent ally also has this feat</td>
       </tr><tr style="text-align:center">
         <td>Demanding Challenge: Challenged targets within threat range suffer -2 Armor Class vs. attacks by others</td>
+      </tr><tr style="text-align:center">
+        <td>Inspire Hardiness: R60' Can use Inspiring Command to give allies DR 3/-</td>
+      </tr><tr style="text-align:center">
+        <td>Inspire Last Stand: R30' Can use Inspiring Command to allow allies with negative hit points to remain conscious, stable, staggered, and able to act and to give them Inspire Courage effects</td>
+      </tr><tr style="text-align:center">
+        <td>Inspired Tactics: R60' Can use Inspiring Command to give allies a +3 dodge bonus to Armor Class vs. combat maneuver AOO and +3 CMB, CMD, and critical hit confirmation rolls</td>
+      </tr><tr style="text-align:center">
+        <td>Inspiring Command: Can use a swift action to begin an Inspiring Command and use Inspiring Command effects for 25 rd per day</td>
+      </tr><tr style="text-align:center">
+        <td>Keep Your Heads: R60' Can use Inspiring Command to give allies +3 Will saves and concentration checks</td>
+      </tr><tr style="text-align:center">
+        <td>None Shall Fall: R60' Can use Inspiring Command to restore 1d6 hit points to 3 allies and give them an additional +3 save vs. poison</td>
       </tr><tr style="text-align:center">
         <td>Order Of The Sword: +1 mounted attacks vs. a Challenge target</td>
       </tr><tr style="text-align:center">
         <td>Paired Opportunists: +4 AOO when an adjacent ally also has this feat, and can make an AOO after the ally when both threaten the same foe</td>
       </tr><tr style="text-align:center">
+        <td>Persistent Commands: Can allow Inspiring Commands to continue for up to 3 rd while incapacitated</td>
+      </tr><tr style="text-align:center">
+        <td>Pincer Maneuver: R60' Can use Inspiring Command to give allies +3 attacks and damage when flanking and a +3 dodge bonus to Armor Class vs. movement AOO</td>
+      </tr><tr style="text-align:center">
+        <td>Rally: R60' Can use Inspiring Command to give allies an additional +3 save vs. fear</td>
+      </tr><tr style="text-align:center">
+        <td>Reveille: R60' Can use Inspiring Command to awaken allies and give them additional +3 saves vs. exhaustion, fatigue, and sleep effects</td>
+      </tr><tr style="text-align:center">
         <td>Satire: Can use Bardic Performance to inflict on foes within hearing -1 on attacks, damage, and saves vs. fear and charm</td>
+      </tr><tr style="text-align:center">
+        <td>Scatter: R60' Can use Inspiring Command to give 3 allies 20% concealment vs. ranged attacks for 1 rd after moving more than 5'</td>
+      </tr><tr style="text-align:center">
+        <td>Shake It Off: R60' Can use Inspiring Command to give an ally an additional +3 save vs. an ongoing condition</td>
+      </tr><tr style="text-align:center">
+        <td>Sound The Charge: R60' Can use Inspiring Command to give allies +3 attacks and damage and +15' Speed when charging</td>
+      </tr><tr style="text-align:center">
+        <td>Sound The Retreat: R60' Can use Inspiring Command to give allies 50% concealment for 1 rd after a double move or withdraw action</td>
+      </tr><tr style="text-align:center">
+        <td>Stand Firm (Battle Herald): Can use Inspiring Command to give allies +3 CMD and Fortitude saves</td>
       </tr><tr style="text-align:center">
         <td>Tactician: R30' Can use a standard action to share a Teamwork feat with allies for 9 rd 3 times per day</td>
       </tr><tr style="text-align:center">
+        <td>Teamwork: R60' Can use Inspiring Command to give allies +3 to aid another rolls and effects</td>
+      </tr><tr style="text-align:center">
         <td>Throw Anything: Suffers no penalty for using improvised ranged weapons, and gains +1 attacks with thrown splash weapons</td>
       </tr><tr style="text-align:center">
+        <td>Tuck And Roll: Can use Inspiring Command to give allies +3 Acrobatics and Reflex saves</td>
+      </tr><tr style="text-align:center">
         <td>Two-handed Weapon With Buckler Penalty: Negates shield bonus to Armor Class</td>
+      </tr><tr style="text-align:center">
+        <td>Voice Of Authority: Gives allies +10 Perception and Sense Motive to hear commands and to interpret messages given using Bluff</td>
       </tr></table>
 </td>
     </tr><tr style="text-align:center">
@@ -316,55 +358,13 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td>Arcane Spell Failure: 25%</td>
     </tr><tr style="text-align:center">
-      <td>Battle Magic: R60' Inspiring Command gives target +4 caster level and concentration checks</td>
-    </tr><tr style="text-align:center">
-      <td>Complex Commands: May have 2 inspiring commands, or 1 inspiring command and 1 bardic performance, active simultaneously</td>
-    </tr><tr style="text-align:center">
-      <td>Easy March: R60' Allies can hustle or force march w/out ill effects 4 hr/dy</td>
-    </tr><tr style="text-align:center">
       <td>Elemental Focus (Cold): +1 save DC on spells that inflict cold damage</td>
     </tr><tr style="text-align:center">
-      <td>Inspire Greatness: +3</td>
-    </tr><tr style="text-align:center">
-      <td>Inspire Hardiness: R60' Inspiring Command gives allies DR 4/-</td>
-    </tr><tr style="text-align:center">
-      <td>Inspire Last Stand: R30' Allies below 0 hit points remain conscious, stable, staggered, and able to act, and gain Inspire Courage effects if conscious</td>
-    </tr><tr style="text-align:center">
-      <td>Inspired Tactics: R60' Inspiring Command gives allies +4 CMB, CMD, Armor Class vs. combat maneuver AOO, and crit confirm</td>
-    </tr><tr style="text-align:center">
-      <td>Inspiring Command: Inspiring Command effect for 25 rd/dy/May use Bardic Performance for Inspiring Command effects</td>
-    </tr><tr style="text-align:center">
-      <td>Keep Your Heads: R60' Inspiring Command gives allies +4 Will save and concentration checks</td>
-    </tr><tr style="text-align:center">
       <td>Merciful Spell: Can cast spells to inflict nonlethal damage</td>
-    </tr><tr style="text-align:center">
-      <td>None Shall Fall: R60' Inspiring Command gives 4 allies additional +4 save vs. poison and 1d6 hit points healing</td>
-    </tr><tr style="text-align:center">
-      <td>Persistent Commands: May allow inspiring commands to continue for 3 rd while incapacitated</td>
-    </tr><tr style="text-align:center">
-      <td>Pincer Maneuver: R60' Inspiring Command gives allies +4 Armor Class vs. movement AOO and +4 attack and damage when flanking</td>
-    </tr><tr style="text-align:center">
-      <td>Rally: R60' Inspiring Command gives allies additional +4 save vs. fear</td>
-    </tr><tr style="text-align:center">
-      <td>Reveille: R60' Inspiring Command awakens allies and gives additional +4 save vs. exhaustion, fatigue, and sleep</td>
-    </tr><tr style="text-align:center">
-      <td>Scatter: R60' Inspiring Command gives 4 allies 20% concealment vs. ranged attacks when moving more than 5'</td>
-    </tr><tr style="text-align:center">
-      <td>Shake It Off: R60' Inspiring Command gives target additional +4 save vs. ongoing condition</td>
     </tr><tr style="text-align:center">
       <td>Shielded Caster: +4 concentration when an adjacent ally also has this feat and no shield, +5 if the ally has a buckler or light shield, or +6 if the ally has a heavy or tower shield; a foe who has Disruptive or a similar feature reduces the bonus by half</td>
     </tr><tr style="text-align:center">
       <td>Sickening Spell: Can cast a damaging spell using a spell slot 2 levels higher than normal to have it also inflict sickened for a number of rd equal to the spell level (<b>save</b> negates—the spell save if it allows one and Fortitude otherwise)</td>
-    </tr><tr style="text-align:center">
-      <td>Sound The Charge: R60' Inspiring Command gives allies +4 attack and damage and +20' charge speed</td>
-    </tr><tr style="text-align:center">
-      <td>Sound The Retreat: R60' Inspiring Command gives allies 50% concealment with dbl move or withdraw action</td>
-    </tr><tr style="text-align:center">
-      <td>Stand Firm (Battle Herald): Inspiring Command gives allies +4 CMD and Fortitude saves</td>
-    </tr><tr style="text-align:center">
-      <td>Teamwork: R60' Inspiring Command gives allies +4 to aid another rolls and effects</td>
-    </tr><tr style="text-align:center">
-      <td>Tuck And Roll: Inspiring Command gives allies +4 Acrobatics and Reflex saves</td>
     </tr></table>
 </td>
   </tr></table>

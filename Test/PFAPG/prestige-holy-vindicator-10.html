@@ -83,7 +83,7 @@ var attributes = {
       <td>      <table id="FeatLists" style="width:100%">
       <tr style="text-align:center">
         <td><b>Feats</b>: Alignment Channel (Chaos); Elemental Focus (Fire); Enlarge Spell; Improved Critical (Unarmed); Lingering Spell; Spell Focus (Divination); Spell Focus (Transmutation)</td>
-        <td><b>Holy Vindicator Features</b>: Armor Proficiency (Light; Medium; Heavy; Shield); Bloodfire; Bloodrain; Caster Level Bonus; Channel Energy; Channel Smite; Divine Judgment; Divine Retribution; Divine Wrath; Faith Healing; Stigmata; Versatile Channel; Vindicator's Shield; Weapon Proficiency (Simple Weapons; Martial Weapons)</td>
+        <td><b>Holy Vindicator Features</b>: Armor Proficiency (Light; Medium; Heavy; Shield); Bloodfire; Bloodrain; Channel Energy; Channel Smite; Divine Caster Level Bonus; Divine Judgment; Divine Retribution; Divine Wrath; Faith Healing; Stigmata; Versatile Channel; Vindicator's Shield; Weapon Proficiency (Simple Weapons; Martial Weapons)</td>
         <td><b>Human Features</b>: Eye For Talent; Human Ability Adjustment; Skilled</td>
         <td><b>Cleric Features</b>: Aligned Spells; Armor Proficiency (Light; Medium; Shield); Aura; Bleeding Touch; Channel Energy; Evil Domain; Murder Subdomain; Orisons; Spontaneous Casting (Cleric); Touch Of Evil; Weapon Proficiency (Scythe); Weapon Proficiency (Simple Weapons)</td>
       </tr></table>
@@ -176,15 +176,27 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>Bleeding Touch: Touch attack inflicts 1d6 HP bleed damage for 1 rd (magical healing or a DC 15 Heal ends) 5 times per day</td>
       </tr><tr style="text-align:center">
-        <td>Bloodfire: Channel Smite while using Stigmata inflicts +1d6 HP, sickened, and 1d6 HP/rd bleed (DC 16 Will ends)</td>
+        <td>Bloodfire: Using Channel Smite during Stigmata inflicts +1d6 HP, sickened, and 1d6 HP bleed per rd (<b>save Will</b> DC 16 HP only; additional saves each rd end)</td>
+      </tr><tr style="text-align:center">
+        <td>Bloodrain: Using Channel Energy during Stigmata inflicts +1d6 HP, sickened, and 1d6 HP bleed per rd (<b>save Will</b> DC 16 HP only; additional saves each rd end)</td>
       </tr><tr style="text-align:center">
         <td>Channel Energy: Can restore 7d6 hit points or inflict the same amount (<b>save Will</b> DC 19 half) to all creatures within 30' 6 times per day</td>
       </tr><tr style="text-align:center">
         <td>Channel Smite: Can use a swift action before a melee attack to add Channel Energy to its damage</td>
       </tr><tr style="text-align:center">
+        <td>Divine Judgment: Can use an immediate action and expend a level 2 spell slot in response to reducing foe to negative hit points to inflict <i>Death Knell</i> effects; using a weapon with a x3 or x4 critical multiplier increases the save DC by +2 or +4</td>
+      </tr><tr style="text-align:center">
+        <td>Divine Retribution: Can use an immediate action and expend a level 3 spell slot in response to scoring or suffering a critical hit to inflict <i>Bestow Curse</i> on the foe; using a weapon with a x3 or x4 critical multiplier increases the save DC by +2 or +4</td>
+      </tr><tr style="text-align:center">
+        <td>Divine Wrath: Can use an immediate action and expend a level 1 spell slot in response to scoring or suffering a critical hit to inflict <i>Doom</i> on the foe; using a weapon with a x3 or x4 critical multiplier increases the save DC by +2 or +4</td>
+      </tr><tr style="text-align:center">
+        <td>Stigmata: Can use a swift action and suffer 5 HP bleed per rd to become immune to other blood drain or bleed effects, use <i>Bleed</i> and <i>Stabilize</i> at will, and gain a +5 sacred or profane bonus to a choice of attacks, damage, Armor Class, caster level checks, or saves</td>
+      </tr><tr style="text-align:center">
         <td>Touch Of Evil: Touch inflicts sickened and susceptibility to good-targeted spells for 1 rd 5 times per day</td>
       </tr><tr style="text-align:center">
-        <td>Vindicator's Shield: May use Channel Energy to gain +7 Armor Class from shield for 1 dy or until struck</td>
+        <td>Versatile Channel: Can restrict Channel Energy effects to a 30' cone or a 120' line</td>
+      </tr><tr style="text-align:center">
+        <td>Vindicator's Shield: Can use Channel Energy with a shield to gain a +7 sacred or profane bonus to Armor Class for 24 hr or until struck</td>
       </tr></table>
 </td>
     </tr><tr style="text-align:center">
@@ -237,7 +249,7 @@ var attributes = {
   </tr><tr style="text-align:center">
     <td><b>Magic Notes</b>:     <table id="MagicNotes" style="width:100%">
     <tr style="text-align:center">
-      <td><i>Caster Level Bonus: +7 base class level for spells known and spells per day</i></td>
+      <td><i>Divine Caster Level Bonus: +7 divine base class level for spells known and spells per day</i></td>
     </tr><tr style="text-align:center">
       <td><i>Spell Focus (Divination): +1 Spell DC (Divination)</i></td>
     </tr><tr style="text-align:center">
@@ -247,29 +259,17 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td>Aligned Spells: Cannot cast spells with an alignment opposed to own or deity's alignment</td>
     </tr><tr style="text-align:center">
-      <td>Bloodrain: Channel Energy while using Stigmata inflicts +1d6 HP, sickened, and 1d6 HP bleed/rd (DC 16 Will ends)</td>
-    </tr><tr style="text-align:center">
-      <td>Divine Judgment: May use level 2 spell slot to inflict <i>Death Knell</i> in response to reducing foe to negative hit points</td>
-    </tr><tr style="text-align:center">
-      <td>Divine Retribution: May use level 3 spell slot to inflict <i>Bestow Curse</i> on foe in response to crit to self or foe</td>
-    </tr><tr style="text-align:center">
-      <td>Divine Wrath: May use level 1 spell slot to inflict <i>Doom</i> on foe in response to crit to self or foe</td>
-    </tr><tr style="text-align:center">
       <td>Elemental Focus (Fire): +1 save DC on spells that inflict fire damage</td>
     </tr><tr style="text-align:center">
       <td>Enlarge Spell: Can cast a spell using a spell slot 1 level higher than normal to double its range</td>
     </tr><tr style="text-align:center">
-      <td>Faith Healing: Self <i>Cure</i> spells have maximum effects</td>
+      <td>Faith Healing: Casting <i>Cure</i> spells on self restores the maximum possible hit points</td>
     </tr><tr style="text-align:center">
       <td>Lingering Spell: Can cast an instantaneous spell using a spell slot 1 level higher than normal to have its effects last until the start of the next turn</td>
     </tr><tr style="text-align:center">
       <td>Orisons: Knows 0-level spells</td>
     </tr><tr style="text-align:center">
       <td>Spontaneous Casting (Cleric): Can cast <i>Cure</i> or <i>Inflict</i> spells in place of prepared spells</td>
-    </tr><tr style="text-align:center">
-      <td>Stigmata: May suffer 5 HP/rd bleed damage to gain +5 choice of attack, damage, Armor Class, caster level checks, or saves and use <i>Bleed</i> and <i>Stabilize</i> at will</td>
-    </tr><tr style="text-align:center">
-      <td>Versatile Channel: May use Channel Energy to affect 30' cone or 120' line</td>
     </tr></table>
 </td>
   </tr></table>

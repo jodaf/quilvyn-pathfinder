@@ -4766,97 +4766,30 @@ PFAPG.FEATURES = {
     'Note="Can use Channel Energy with a shield to gain a +%{combatNotes.channelEnergy.1} sacred or profane bonus to Armor Class for 24 hr or until struck"',
 
   // Horizon Walker
+  'Favored Terrain':Pathfinder.FEATURES['Favored Terrain'],
   'Master Of All Lands':
-    'Section=feature,save ' +
+    'Section=combat,save,skill ' +
     'Note=' +
       '"+2 Favored Terrain bonus in all terrains",' +
-      '"Automatically succeeds on natural temperature and weather saves; R60\' allies receive +2 (+4 in mastered terrain)"',
-  'Terrain Dominance':
-    'Section=combat,feature,skill ' +
-    'Note=' +
-      '"Applies Favored Terrain bonus when dealing w/creatures native to %V chosen favored terrains",' +
-      '"%V selections",' +
-      '"Applies Favored Terrain bonus when dealing w/creatures native to %V chosen favored terrains"',
-  'Terrain Dominance (Aligned Plane (%alignment))':
-    'Section=combat ' +
-    'Note="Weapons count as opposite alignment component for overcoming DR"',
-  'Terrain Dominance (Astral Plane)':
-    'Section=combat,magic ' +
-    'Note=' +
-      '"+1 attack and damage vs. outsiders",' +
-      '"May use <i>Dimension Door</i> effects %{3+wisdomModifier}/dy" ' +
-    'Spells="Dimension Door" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=level',
-  'Terrain Dominance (Cold)':
-    'Section=combat,save ' +
-    'Note=' +
-      '"+1 attack and damage vs. cold creatures",' +
-      '"Resistance 20 to cold"',
-  'Terrain Dominance (Desert)':
-    'Section=save ' +
-    'Note="Resistance 10 to fire/Immune to fatigue"',
-  'Terrain Dominance (Ethereal Plane)':
-    'Section=magic ' +
-    'Note="May use <i>Ethereal Jaunt</i> effects 1/dy" ' +
-    'Spells="Ethereal Jaunt" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=level',
-  'Terrain Dominance (Forest)':
-    'Section=magic ' +
-    'Note=' +
-      '"May use <i>Hallucinatory Terrain</i> effects to create forest images %{3+wisdomModifier}/dy" ' +
-    'Spells="Hallucinatory Terrain" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=level',
-  'Terrain Dominance (Jungle)':
-    'Section=magic ' +
-    'Note="May use <i>Charm Monster</i> effects on jungle creatures %{3+wisdomModifier}/dy" ' +
-    'Spells="Charm Monster" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=level',
-  'Terrain Dominance (Mountain)':'Section=combat Note="DR 2/adamantine"',
-  'Terrain Dominance (Plains)':'Section=ability Note="+10 Speed"',
-  'Terrain Dominance (Plane Of Air)':
-    'Section=magic ' +
-    'Note="May use <i>Fly</i> effects %{3+wisdomModifier}/dy" ' +
-    'Spells="Fly" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=level',
-  'Terrain Dominance (Plane Of Earth)':
-    'Section=feature Note="Has 30\' Tremorsense"',
-  'Terrain Dominance (Plane Of Fire)':
-    'Section=combat,save ' +
-    'Note=' +
-      '"+1 attack and damage vs. fire creatures",' +
-      '"Resistance 20 to fire"',
-  'Terrain Dominance (Plane Of Water)':
-    'Section=feature Note="May always move freely underwater"',
-  'Terrain Dominance (Swamp)':'Section=feature Note="Has 30\' Tremorsense"',
-  'Terrain Dominance (Underground)':'Section=feature Note="+60\' Darkvision"',
-  'Terrain Dominance (Urban)':
-    'Section=magic ' +
-    'Note="May use <i>Charm Person</i> effects %{3+wisdomModifier}/dy" ' +
-    'Spells="Charm Monster" ' +
-    'SpellAbility=Charisma ' +
-    'SpellLevel=level',
-  'Terrain Dominance (Water)':'Section=ability Note="+20\' Swim"',
+      '"Automatically succeeds on natural temperature and weather saves, and allies within 60\' receive a +2 bonus on these saves, or +4 in a mastered terrain",' +
+      '"+2 Favored Terrain bonus in all terrains"',
   'Terrain Mastery':
     'Section=feature,skill ' +
     'Note=' +
       '"%V selections",' +
-      '"R30\' May give allies +2 Climb, Perception, Stealth, and Survival for %{wisdomModifier>?1} rd when in %V chosen favored terrains"',
+      '"R30\' Can use a move action to give allies +2 Climb, Perception, Stealth, and Survival for %{wisdomModifier>?1} rd when in %{%V>1?%V+\' choices\':\'a choice\'} of favored terrains"',
   'Terrain Mastery (Aligned Plane (%alignment))':
      'Section=ability ' +
-     'Note="May cause detection spells to report self alignment as %alignment"',
+     'Note="Can use an immediate action to cause detection spells to report self alignment as %alignment"',
   'Terrain Mastery (Astral Plane)':
-    'Section=ability Note="+30 Fly speed on planes w/no or subjective gravity"',
-  'Terrain Mastery (Cold)':'Section=save Note="Resistance 10 to cold"',
+    'Section=ability ' +
+    'Note="+30 fly Speed on planes with no gravity or subjective gravity"',
+  'Terrain Mastery (Cold)':'Section=save Note="Has resistance 10 to cold"',
   'Terrain Mastery (Desert)':
-    'Section=save Note="Immune to exhaustion; becomes fatigued instead"',
+    'Section=save Note="Exhaustion effects instead inflict fatigued"',
   'Terrain Mastery (Ethereal Plane)':
     'Section=combat ' +
-    'Note="Suffers no miss chance from foe fog or mist concealment and only 20% miss chance from total concealment"',
+    'Note="Suffers no miss chance from foe fog or mist concealment and only a 20% miss chance from total concealment"',
   'Terrain Mastery (Forest)':'Section=skill Note="+4 Stealth"',
   'Terrain Mastery (Jungle)':
     'Section=combat,skill ' +
@@ -4870,30 +4803,101 @@ PFAPG.FEATURES = {
       '"+4 Climb"',
   'Terrain Mastery (Plains)':
     'Section=ability ' +
-    'Note="Suffers no speed reduction from medium armor or load"',
+    'Note="Suffers no Speed reduction from medium armor or a medium load"',
   'Terrain Mastery (Plane Of Air)':
     'Section=combat,skill ' +
     'Note=' +
-      '"+1 attack and damage vs. flying creatures",' +
+      '"+1 attacks and damage vs. flying creatures",' +
       '"+4 Fly"',
   'Terrain Mastery (Plane Of Earth)':
-    'Section=combat Note="DR 1/adamantine"',
-  'Terrain Mastery (Plane Of Fire)':'Section=save Note="Resistance 10 to fire"',
+    'Section=combat Note="Has DR 1/adamantine"',
+  'Terrain Mastery (Plane Of Fire)':
+    'Section=save Note="Has resistance 10 to fire"',
   'Terrain Mastery (Plane Of Water)':
     'Section=combat,feature,skill ' +
     'Note=' +
-      '"+1 attack and damage vs. swimming creatures",' +
-      '"May breathe water",' +
+      '"+1 attacks and damage vs. swimming creatures",' +
+      '"Can breathe water",' +
       '"+4 Swim"',
   'Terrain Mastery (Swamp)':'Section=skill Note="+4 Perception"',
   'Terrain Mastery (Underground)':
-    'Section=feature Note="Has Blind-Fight feature"',
+    'Section=combat Note="Has the Blind-Fight feature"',
   'Terrain Mastery (Urban)':'Section=skill Note="+4 Diplomacy"',
   'Terrain Mastery (Water)':
     'Section=combat,skill ' +
     'Note=' +
-      '"+1 attack and damage vs. swimming creatures",' +
+      '"+1 attacks and damage vs. swimming creatures",' +
       '"+4 Swim"',
+  'Terrain Dominance':
+    'Section=combat,feature,skill ' +
+    'Note=' +
+      '"Adds Favored Terrain bonuses to attacks and damage when dealing with creatures native to %{%V>1?%V+\' choices\':\'a choice\'} of favored terrains",' +
+      '"%V selections",' +
+      '"Adds Favored Terrain bonuses to Bluff, Knowledge, Perception, Sense Motive, and Survival when dealing with creatures native to %{%V>1?%V+\' choices\':\'a choice\'} of favored terrains"',
+  'Terrain Dominance (Aligned Plane (%alignment))':
+    'Section=combat ' +
+    'Note="Weapons count as having an opposite alignment component or a special material for overcoming DR"',
+  'Terrain Dominance (Astral Plane)':
+    'Section=combat,magic ' +
+    'Note=' +
+      '"+1 attacks and damage vs. outsiders",' +
+      '"Can use <i>Dimension Door</i> effects %{3+wisdomModifier} times per day" ' +
+    'Spells="Dimension Door" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=level',
+  'Terrain Dominance (Cold)':
+    'Section=combat,save ' +
+    'Note=' +
+      '"+1 attacks and damage vs. cold creatures",' +
+      '"Has resistance 20 to cold"',
+  'Terrain Dominance (Desert)':
+    'Section=save ' +
+    'Note="Has resistance 10 to fire/Has immunity to fatigue"',
+  'Terrain Dominance (Ethereal Plane)':
+    'Section=magic ' +
+    'Note="Can use <i>Ethereal Jaunt</i> effects once per day" ' +
+    'Spells="Ethereal Jaunt" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=level',
+  'Terrain Dominance (Forest)':
+    'Section=magic ' +
+    'Note=' +
+      '"Can use <i>Hallucinatory Terrain</i> effects to create forest images %{3+wisdomModifier} times per day" ' +
+    'Spells="Hallucinatory Terrain" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=level',
+  'Terrain Dominance (Jungle)':
+    'Section=magic ' +
+    'Note="Can use <i>Charm Monster</i> effects on jungle creatures %{3+wisdomModifier} times per day" ' +
+    'Spells="Charm Monster" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=level',
+  'Terrain Dominance (Mountain)':'Section=combat Note="Has DR 2/adamantine"',
+  'Terrain Dominance (Plains)':'Section=ability Note="+10 Speed"',
+  'Terrain Dominance (Plane Of Air)':
+    'Section=magic ' +
+    'Note="Can use <i>Fly</i> effects %{3+wisdomModifier} times per day" ' +
+    'Spells="Fly" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=level',
+  'Terrain Dominance (Plane Of Earth)':
+    'Section=skill Note="Has 30\' Tremorsense"',
+  'Terrain Dominance (Plane Of Fire)':
+    'Section=combat,save ' +
+    'Note=' +
+      '"+1 attacks and damage vs. fire creatures",' +
+      '"Has resistance 20 to fire"',
+  'Terrain Dominance (Plane Of Water)':
+    'Section=ability Note="Can move freely underwater"',
+  'Terrain Dominance (Swamp)':'Section=skill Note="Has 30\' Tremorsense"',
+  'Terrain Dominance (Underground)':'Section=feature Note="+60\' Darkvision"',
+  'Terrain Dominance (Urban)':
+    'Section=magic ' +
+    'Note="Can use <i>Charm Person</i> effects %{3+wisdomModifier} times per day" ' +
+    'Spells="Charm Monster" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=level',
+  'Terrain Dominance (Water)':'Section=ability Note="+20\' swim Speed"',
 
   // Master Chymist
   'Advanced Mutagen':'Section=feature Note="%V selections"',
@@ -11857,11 +11861,7 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
   } else if(name == 'Horizon Walker') {
 
     rules.defineRule('abilityNotes.armorSpeedAdjustment',
-      'abilityNotes.terrainMastery(Plains).1', '^', 'source <= 2 ? 0 : null'
-    );
-    rules.defineRule('abilityNotes.terrainMastery(Plains).1',
-      'features.Terrain Mastery (Plains)', '?', null,
-      'armorWeight', '=', null
+      'abilityNotes.terrainMastery(Plains)', '^', '"LightMedium".includes(dict.armorWeight) ? 0 : null'
     );
     rules.defineRule('combatNotes.favoredTerrain',
       classLevel, '+=', 'source - Math.floor(source / 3)'
@@ -11870,17 +11870,17 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
       'featureNotes.terrainDominance', '=', null
     );
     rules.defineRule('damageReduction.Adamantine',
-      'combatNotes.terrainMastery(PlaneOfEarth)', '=', '1',
-      'combatNotes.terrainDominance(Mountain)', '=', '2'
+      'combatNotes.terrainMastery(PlaneOfEarth)', '^=', '1',
+      'combatNotes.terrainDominance(Mountain)', '^=', '2'
+    )
+    rules.defineRule('features.Darkvision',
+      'features.Terrain Dominance (Underground)', '=', '1'
     );
     rules.defineRule('featureNotes.terrainDominance',
       classLevel, '=', 'Math.floor(source / 3)'
     );
     rules.defineRule('featureNotes.terrainMastery',
       classLevel, '=', 'Math.floor(source / 2) - (source==10 ? 1 : 0)'
-    );
-    rules.defineRule('features.Blind-Fight',
-      'featureNotes.terrainMastery(Underground)', '=', '1'
     );
     rules.defineRule('selectableFeatureCount.Horizon Walker (Terrain Dominance)',
       'featureNotes.terrainDominance', '+', null
