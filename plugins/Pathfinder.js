@@ -1547,7 +1547,9 @@ Pathfinder.FEATURES = {
   // Evasion as above
   'Favored Enemy':
     SRD35.FEATURES['Favored Enemy']
-    .replaceAll('damage', 'attack and damage'),
+    .replaceAll('damage', 'attack and damage')
+    .replace('Listen', 'Knowledge, Perception')
+    .replace(', Spot', ''),
   'Favored Terrain':
     'Section=combat,skill ' +
     'Note=' +
