@@ -9,9 +9,9 @@ var attributes = {
   "_path":"ztest/pfapg/class/alchemist 20", 
   "alignment":"Neutral Evil", "armor":"None", "charisma":11, "constitution":9, "deity":"Gorum", 
   "dexterity":14, "experience":58, "experienceTrack":"PSOP", "faction":"Scarab Sages", 
-  "feats.Acrobatic":1, "feats.Alertness":1, "feats.Athletic":1, 
-  "feats.Craft Magic Arms And Armor":1, "feats.Craft Rod":1, "feats.Craft Staff":1, "feats.Craft Wand":1, 
-  "feats.Deceitful":1, "feats.Deft Hands":1, "feats.Dodge":1, "feats.Fleet":1, "gender":"Male", 
+  "feats.Acrobatic":1, "feats.Alertness":1, "feats.Athletic":1, "feats.Deceitful":1, 
+  "feats.Deft Hands":1, "feats.Dodge":1, "feats.Extra Bombs":1, "feats.Fleet":1, 
+  "feats.Great Fortitude":1, "feats.Iron Will":1, "feats.Lightning Reflexes":1, "gender":"Male", 
   "hitPoints":74, "intelligence":16, "languages.Celestial":1, "languages.Gnoll":1, 
   "languages.Gnome":1, "languages.Sylvan":1, "levels.Alchemist":20, "name":"Class-Alchemist 20", 
   "race":"Human", "selectableFeatures.Alchemist - Acid Bomb":1, 
@@ -105,7 +105,7 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td>      <table id="FeatLists" style="width:100%">
       <tr style="text-align:center">
-        <td><b>Feats</b>: Acrobatic; Alertness; Athletic; Craft Magic Arms And Armor; Craft Rod; Craft Staff; Craft Wand; Deceitful; Deft Hands; Dodge; Fleet</td>
+        <td><b>Feats</b>: Acrobatic; Alertness; Athletic; Deceitful; Deft Hands; Dodge; Extra Bombs; Fleet; Great Fortitude; Iron Will; Lightning Reflexes</td>
         <td><b>Alchemist Features</b>: Acid Bomb; Alchemy; Armor Proficiency (Light); Awakened Intellect; Bomb; Brew Potion; Combine Extracts; Concentrate Poison; Concussive Bomb; Delayed Bomb; Dilution; Discovery; Dispelling Bomb; Elixir Of Life; Enhance Potion; Eternal Potion; Eternal Youth; Explosive Bomb; Extend Potion; Fast Bombs; Fast Healing; Feral Mutagen; Force Bomb; Frost Bomb; Grand Discovery; Grand Mutagen; Greater Mutagen; Inferno Bomb; Infuse Mutagen; Infusion; Instant Alchemy; Madness Bomb; Mutagen; Persistent Mutagen; Philosopher's Stone; Poison Bomb; Poison Resistance; Poison Touch; Poison Use; Precise Bombs; Shock Bomb; Smoke Bomb; Sticky Bomb; Sticky Poison; Stink Bomb; Swift Alchemy; Swift Poisoning; Throw Anything (Alchemist); True Mutagen; Weapon Proficiency (Simple Weapons; Bomb)</td>
         <td><b>Human Features</b>: Bonus Feat (Human); Human Ability Adjustment; Skilled</td>
       </tr></table>
@@ -230,6 +230,8 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Dodge: +1 dodge bonus to Armor Class</i></td>
       </tr><tr style="text-align:center">
+        <td><i>Extra Bombs: Can use Bombs an additional 2 times per day</i></td>
+      </tr><tr style="text-align:center">
         <td><i>Instant Alchemy: Has increased Swift Alchemy effects</i></td>
       </tr><tr style="text-align:center">
         <td><i>Strength Attack Adjustment: +2</i></td>
@@ -244,7 +246,7 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>Acid Bomb: Can create bombs that inflict acid damage instead of fire; a direct hit inflicts an additional 1d6 HP acid in the next rd</td>
       </tr><tr style="text-align:center">
-        <td>Bomb: Can create bombs that inflict 10d6+4 HP fire on a hit, plus 14 HP fire splash (<b>save Reflex</b> DC 24 half), 24 times per day</td>
+        <td>Bomb: Can create bombs that inflict 10d6+4 HP fire on a hit, plus 14 HP fire splash (<b>save Reflex</b> DC 24 half), 26 times per day</td>
       </tr><tr style="text-align:center">
         <td>Concussive Bomb: Can create bombs that inflict 10d4 HP sonic instead of fire; a direct hit also inflicts deafened for 1 min (<b>save Fortitude</b> DC 24 negates)</td>
       </tr><tr style="text-align:center">
@@ -292,7 +294,7 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td>      <table id="SavesAndResistance" style="width:100%">
       <tr style="text-align:center">
-        <td><b>Save</b>: Fortitude: +11; Reflex: +14; Will: +6</td>
+        <td><b>Save</b>: Fortitude: +13; Reflex: +16; Will: +8</td>
       </tr></table>
 </td>
     </tr><tr style="text-align:center">
@@ -301,6 +303,12 @@ var attributes = {
         <td><i>Constitution Fortitude Adjustment: -1</i></td>
       </tr><tr style="text-align:center">
         <td><i>Dexterity Reflex Adjustment: +2</i></td>
+      </tr><tr style="text-align:center">
+        <td><i>Great Fortitude: +2 Fortitude</i></td>
+      </tr><tr style="text-align:center">
+        <td><i>Iron Will: +2 Will</i></td>
+      </tr><tr style="text-align:center">
+        <td><i>Lightning Reflexes: +2 Reflex</i></td>
       </tr><tr style="text-align:center">
         <td>Poison Resistance: Has immunity to poison</td>
       </tr></table>
@@ -342,14 +350,6 @@ var attributes = {
       <td>Brew Potion: Can create potions for known, targeted spells of up to 3rd level</td>
     </tr><tr style="text-align:center">
       <td>Combine Extracts: Can use a formula slot 2 levels higher than normal to combine two formulas into one extract</td>
-    </tr><tr style="text-align:center">
-      <td>Craft Magic Arms And Armor: Can create and mend magic weapons, armor, and shields</td>
-    </tr><tr style="text-align:center">
-      <td>Craft Rod: Can create magic rods</td>
-    </tr><tr style="text-align:center">
-      <td>Craft Staff: Can create magic staves</td>
-    </tr><tr style="text-align:center">
-      <td>Craft Wand: Can create wands for known spells of up to 4th level</td>
     </tr><tr style="text-align:center">
       <td>Dilution: Can split a potion or elixir into 2 doses once per day; the process costs 1/4 of the potion's market value</td>
     </tr><tr style="text-align:center">

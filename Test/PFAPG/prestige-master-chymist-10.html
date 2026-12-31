@@ -9,9 +9,9 @@ var attributes = {
   "_path":"ztest/pfapg/prestige/master chymist 10", 
   "alignment":"Neutral Good", "armor":"Leather", "charisma":8, "constitution":8, "deity":"Calistria", 
   "dexterity":13, "experience":50, "experienceTrack":"PSOP", "faction":"Scarab Sages", 
-  "feats.Cosmopolitan":1, "feats.Deceitful":1, "feats.Focused Spell":1, 
-  "feats.Master Craftsman (Profession (Librarian))":1, "feats.Nimble Moves":1, "feats.Reach Spell":1, "feats.Run":1, 
-  "feats.Skill Focus (Perception)":1, "feats.Spell Focus (Abjuration)":1, "feats.Stealthy":1, "gender":"Female", 
+  "feats.Cosmopolitan":1, "feats.Deceitful":1, "feats.Great Fortitude":1, "feats.Iron Will":1, 
+  "feats.Lightning Reflexes":1, "feats.Master Craftsman (Profession (Librarian))":1, "feats.Nimble Moves":1, 
+  "feats.Run":1, "feats.Skill Focus (Perception)":1, "feats.Stealthy":1, "gender":"Female", 
   "hitPoints":108, "intelligence":14, "languages.Draconic":1, "languages.Giant":1, 
   "languages.Orc":1, "languages.Undercommon":1, "levels.Alchemist":7, 
   "name":"Prestige-Master Chymist 10", "prestige.Master Chymist":10, "race":"Human", 
@@ -30,7 +30,8 @@ var attributes = {
   "skills.Knowledge (Dungeoneering)":8, "skills.Knowledge (Nature)":3, "skills.Perception":17, 
   "skills.Perform (Comedy)":1, "skills.Perform (Keyboard)":1, "skills.Profession (Librarian)":5, 
   "skills.Profession (Scribe)":8, "skills.Sense Motive":1, "skills.Stealth":5, "skills.Survival":1, 
-  "skills.Swim":3, "strength":14, "weapons.Brass Knuckles":1, "weapons.Heavy Crossbow":1, 
+  "skills.Swim":3, "spells.Form Of The Dragon I(Alchemist6 Tran)":1, 
+  "spells.Giant Form I(Alchemist6 Tran)":1, "strength":14, "weapons.Brass Knuckles":1, "weapons.Heavy Crossbow":1, 
   "weapons.Shortspear":1, "wisdom":10
 };
   </script>
@@ -100,8 +101,8 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td>      <table id="FeatLists" style="width:100%">
       <tr style="text-align:center">
-        <td><b>Feats</b>: Cosmopolitan; Deceitful; Focused Spell; Master Craftsman (Profession (Librarian)); Nimble Moves; Reach Spell; Run; Skill Focus (Perception); Spell Focus (Abjuration); Stealthy</td>
-        <td><b>Master Chymist Features</b>: Advanced Mutagen; Bomb-Thrower; Brutality; Burly; Caster Level Bonus; Disguise; Draconic (White) Mutagen; Dual Mind; Evasion (Master Chymist); Extended Mutagen; Feral Mutagen; Furious Mutagen; Grand Mutagen; Greater Mutagen; Growth Mutagen; Mutagenic Form; Mutate; Night Vision (Master Chymist); Nimble; Restoring Change; Scent (Master Chymist)</td>
+        <td><b>Feats</b>: Cosmopolitan; Deceitful; Great Fortitude; Iron Will; Lightning Reflexes; Master Craftsman (Profession (Librarian)); Nimble Moves; Run; Skill Focus (Perception); Stealthy</td>
+        <td><b>Master Chymist Features</b>: Advanced Mutagen; Bomb-Thrower; Brutality; Burly; Disguise; Draconic (White) Mutagen; Dual Mind; Evasion (Master Chymist); Extended Mutagen; Extract Level Bonus; Feral Mutagen; Furious Mutagen; Grand Mutagen; Greater Mutagen; Growth Mutagen; Mutagenic Form; Mutate; Night Vision (Master Chymist); Nimble; Restoring Change; Scent (Master Chymist)</td>
         <td><b>Alchemist Features</b>: Alchemy; Armor Proficiency (Light); Bomb; Brew Potion; Discovery; Dispelling Bomb; Feral Mutagen; Mutagen; Poison Resistance; Poison Use; Precise Bombs; Swift Alchemy; Swift Poisoning; Throw Anything (Alchemist); Weapon Proficiency (Simple Weapons; Bomb)</td>
         <td><b>Human Features</b>: Bonus Feat (Human); Heart Of The Wilderness; Human Ability Adjustment</td>
       </tr></table>
@@ -119,13 +120,11 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>Master Craftsman (Profession (Librarian)): Can use Profession (Librarian) with Craft Magic Arms And Armor and Craft Wondrous Item</td>
       </tr><tr style="text-align:center">
-        <td>Mutagenic Form: Has alternate humanoid form w/its own personality and alignment</td>
+        <td>Mutagenic Form: Has an alternate humanoid form with its own personality and alignment</td>
       </tr><tr style="text-align:center">
-        <td>Mutate: May assume mutagenic form 5/dy or by consuming mutagen; suffering crit or failed Fortitude save forces use (DC 25 Will negates)</td>
+        <td>Mutate: Can willingly assume mutagenic form 5 times per day, and consuming a mutagen also causes a transition; suffering a critical hit or a failed Fortitude save forces use of a daily transition in the next rd if any remain (<b>save Will</b> DC 25 negates)</td>
       </tr><tr style="text-align:center">
-        <td>Night Vision (Master Chymist): Has 60' b/w vision in darkness and x2 normal distance in poor light while in mutagenic form</td>
-      </tr><tr style="text-align:center">
-        <td>Scent (Master Chymist): May detect creatures via smell while in mutagenic form</td>
+        <td>Night Vision (Master Chymist): While in mutagenic form, has 60' black and white vision in complete darkness and can see double the normal distance in poor light</td>
       </tr></table>
 </td>
     </tr></table>
@@ -190,13 +189,15 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>Alchemy: Can use Craft (Alchemy) to identify potions</td>
       </tr><tr style="text-align:center">
-        <td>Burly: +5 Strength-linked skill checks while in mutagenic form</td>
+        <td>Burly: +5 Strength-based skill checks while in mutagenic form</td>
       </tr><tr style="text-align:center">
         <td>Cosmopolitan: Choice of 2 Intelligence, Wisdom, or Charisma skills are class skills</td>
       </tr><tr style="text-align:center">
-        <td>Nimble: +5 Dexterity-linked skill checks while in mutagenic form</td>
+        <td>Nimble: +5 Dexterity-based skill checks while in mutagenic form</td>
       </tr><tr style="text-align:center">
         <td>Run: +4 Acrobatics to make a running jump</td>
+      </tr><tr style="text-align:center">
+        <td>Scent (Master Chymist): Can detect creatures via smell while in mutagenic form</td>
       </tr></table>
 </td>
     </tr></table>
@@ -238,7 +239,7 @@ var attributes = {
       <tr style="text-align:center">
         <td><i>Armor Class Modifiers: Armor: +2; Dexterity: +1</i></td>
       </tr><tr style="text-align:center">
-        <td><i>Bomb-Thrower: Increased Bomb effects</i></td>
+        <td><i>Bomb-Thrower: +10 Alchemist level for bomb damage</i></td>
       </tr><tr style="text-align:center">
         <td><i>Constitution Hit Points Adjustment: -17</i></td>
       </tr><tr style="text-align:center">
@@ -256,13 +257,11 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>Bomb: Can create bombs that inflict 9d6+2 HP fire on a hit, plus 11 HP fire splash (<b>save Reflex</b> DC 15 half), 9 times per day</td>
       </tr><tr style="text-align:center">
-        <td>Brutality: +6 damage w/simple weapons and natural attacks while in mutagenic form</td>
+        <td>Brutality: Inflicts +6 HP with simple weapons and natural attacks while in mutagenic form</td>
       </tr><tr style="text-align:center">
         <td>Burly: +5 CMB and CMD while in mutagenic form</td>
       </tr><tr style="text-align:center">
-        <td>Draconic (White) Mutagen: 30' cone inflicts 8d8 cold (DC 22 Reflex half) 1/transformation</td>
-      </tr><tr style="text-align:center">
-        <td>Furious Mutagen: Feral Mutagen bite and claw damage increases by 1 die step</td>
+        <td>Draconic (White) Mutagen: 30' cone inflicts 8d8 cold (DC 19 Reflex half) once per transformation</td>
       </tr><tr style="text-align:center">
         <td>Heart Of The Wilderness: +5 stabilization checks/Does not die until reduced to -16 hit points</td>
       </tr><tr style="text-align:center">
@@ -272,7 +271,7 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>Precise Bombs: Can specify 2 squares in a bomb splash radius that are unaffected by it</td>
       </tr><tr style="text-align:center">
-        <td>Restoring Change: Changing to/from mutagenic form restores 1d8+17 hit points</td>
+        <td>Restoring Change: Changing to or from mutagenic form restores 1d8+17 hit points</td>
       </tr><tr style="text-align:center">
         <td>Run: Retains Dexterity bonus to Armor Class while running</td>
       </tr><tr style="text-align:center">
@@ -286,7 +285,8 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td>      <table id="SavesAndResistance" style="width:100%">
       <tr style="text-align:center">
-        <td><b>Save</b>: Fortitude: +9; Reflex: +11; Will: +7</td>
+        <td><b>Save</b>: Fortitude: +11; Reflex: +13; Will: +9</td>
+        <td><b>Resistance</b>: Cold: 20</td>
       </tr></table>
 </td>
     </tr><tr style="text-align:center">
@@ -296,15 +296,21 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Dexterity Reflex Adjustment: +1</i></td>
       </tr><tr style="text-align:center">
+        <td><i>Draconic (White) Mutagen: Has resistance 20 to cold</i></td>
+      </tr><tr style="text-align:center">
         <td><i>Dual Mind: +2 Will</i></td>
       </tr><tr style="text-align:center">
-        <td>Disguise: Successful DC 20 Will allows assuming normal appearance for 1 min while in mutagenic form; extending duration requires additional +1 DC/min saves; must wait 10 min between uses</td>
+        <td><i>Great Fortitude: +2 Fortitude</i></td>
       </tr><tr style="text-align:center">
-        <td>Draconic (White) Mutagen: Resistance 20 to cold</td>
+        <td><i>Iron Will: +2 Will</i></td>
       </tr><tr style="text-align:center">
-        <td>Dual Mind: Gains additional save vs. enchantment after 1 rd; success forces form change</td>
+        <td><i>Lightning Reflexes: +2 Reflex</i></td>
       </tr><tr style="text-align:center">
-        <td>Evasion (Master Chymist): Reflex save yields no damage instead of half while in mutagenic form</td>
+        <td>Disguise: Successful DC 20 Will while in mutagenic form allows assuming normal appearance for 1 min; extending the duration requires additional saves each min with a cumulative +1 DC, and, once the effect ends, 10 min must pass before it can be used again</td>
+      </tr><tr style="text-align:center">
+        <td>Dual Mind: Gains an additional save vs. enchantment after 1 rd when at least 1 daily use of Mutate is available; success forces a form change</td>
+      </tr><tr style="text-align:center">
+        <td>Evasion (Master Chymist): Successful Reflex saves yield no damage instead of half while in mutagenic form</td>
       </tr><tr style="text-align:center">
         <td>Poison Resistance: Has resistance 4 to poison</td>
       </tr></table>
@@ -327,9 +333,21 @@ var attributes = {
     </tr></table>
 </td>
   </tr><tr style="text-align:center">
+    <td><b>Spells</b>:<br/>    <table id="Spells" style="width:100%">
+    <tr style="text-align:left">
+      <td>Form Of The Dragon I (Alchemist6 Tran): Transforms self into a Medium dragon for 14 min, gaining +4 Strength, +2 Constitution, a +4 natural armor bonus to Armor Class, a 60' fly Speed with poor maneuverability, 60' Darkvision, a breath weapon that can be used once to inflict 6d8 HP of an energy type specific to the type of dragon (<b>save Reflex</b> DC 18 half) in a 30' cone or 60' line, resistance 20 or 30 to that energy type, movement and vulnerabilities specific to the dragon type, and a bite, claws, and wings that inflict 1d8 HP, 2x1d6 HP, and 2x1d4 HP</td>
+    </tr><tr style="text-align:left">
+      <td>Giant Form I (Alchemist6 Tran): Transforms self into a Large giant for 14 min, gaining +6 Strength, -2 Dexterity, +4 Constitution, a +4 natural bonus to Armor Class, and Low-Light vision; the transformation may also give 60' Darkvision, a rend attack that inflicts 2d6 HP, regeneration 5, rock catching, R60' rock throwing that inflicts 2d6 HP, and elemental resistances and vulnerabilities, as appropriate to the form</td>
+    </tr></table>
+</td>
+  </tr><tr style="text-align:center">
     <td><b>Magic Notes</b>:     <table id="MagicNotes" style="width:100%">
     <tr style="text-align:center">
-      <td><i>Caster Level Bonus: +7 base class level for spells known and spells per day</i></td>
+      <td><i>Extended Mutagen: Mutagens have double the normal duration</i></td>
+    </tr><tr style="text-align:center">
+      <td><i>Extract Level Bonus: +7 Alchemist level for extract effects and extracts per day</i></td>
+    </tr><tr style="text-align:center">
+      <td><i>Furious Mutagen: Feral Mutagen bite and claw damages increase by 1 die step</i></td>
     </tr><tr style="text-align:center">
       <td><i>Grand Mutagen: Has increased Mutagen effects</i></td>
     </tr><tr style="text-align:center">
@@ -337,25 +355,15 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td><i>Intelligence Alchemist Spell Slot Bonus: Spell level Alchemist1, Alchemist2</i></td>
     </tr><tr style="text-align:center">
-      <td><i>Spell Focus (Abjuration): +1 Spell DC (Abjuration)</i></td>
-    </tr><tr style="text-align:center">
       <td>Alchemy: Can use a 1 min process detailed in a formula book to infuse an extract that lasts for 1 day and duplicates spell effects on self when consumed</td>
-    </tr><tr style="text-align:center">
-      <td>Arcane Spell Failure: 10%</td>
     </tr><tr style="text-align:center">
       <td>Brew Potion: Can create potions for known, targeted spells of up to 3rd level</td>
     </tr><tr style="text-align:center">
       <td>Dispelling Bomb: Can create bombs that inflict <i>Dispel Magic</i> effects on a hit instead of fire damage</td>
     </tr><tr style="text-align:center">
-      <td>Extended Mutagen: Dbl mutagen duration</td>
-    </tr><tr style="text-align:center">
       <td>Feral Mutagen: Imbibing a mutagen gives 2 claw attacks that inflict 1d8 HP each, 1 bite attack that inflicts 1d10 HP, and +2 Intimidate</td>
     </tr><tr style="text-align:center">
-      <td>Focused Spell: Can cast a multi-target spell using a spell slot 1 level higher than normal to inflict +2 save DC on a chosen target</td>
-    </tr><tr style="text-align:center">
       <td>Mutagen: Can use a 1 hr process to create a dose of liquid that gives self a +6 natural armor bonus to Armor Class and a choice of: +4 Strength and -2 Intelligence; +4 Dexterity and -2 Wisdom; +4 Constitution and -2 Charisma; +6 to one physical ability score, +4 to a second, and -2 to each associated mental ability score; +8, +6, and +4 distributed among physical ability scores and -2 to each mental ability score, for 340 min</td>
-    </tr><tr style="text-align:center">
-      <td>Reach Spell: Can cast a spell with increased range; requires using a spell slot 1 level higher than normal per range increment increase</td>
     </tr><tr style="text-align:center">
       <td>Swift Alchemy: Can create alchemical items in half the normal time</td>
     </tr></table>
@@ -367,15 +375,7 @@ var attributes = {
   <tr style="text-align:center">
     <td>    <table id="ValidationPart" style="width:100%">
     <tr style="text-align:center">
-      <td><b>Validation Errors</b>:       <table id="ValidationNotes" style="width:100%">
-      <tr style="text-align:center">
-        <td>Master Chymist-Draconic (White) Mutagen Selectable Feature: Requires effective alchemist level (currently 17) >= 16, form of the dragon spell I(Alchemist6 Tran) and master chymist level (currently 10) >= 2</td>
-      </tr><tr style="text-align:center">
-        <td>Master Chymist-Growth Mutagen Selectable Feature: Requires effective alchemist level (currently 17) >= 16, enlarge person spell(Alchemist1 Tran), giant form spell I(Alchemist6 Tran) or polymorph spell(Alchemist5 Tran) and master chymist level (currently 10) >= 2</td>
-      </tr><tr style="text-align:center">
-        <td>Selectable Feature Allocation: 10 available vs. 20 allocated</td>
-      </tr></table>
-</td>
+      <td><b>Validation Errors</b>: Selectable Feature Allocation: 10 available vs. 20 allocated</td>
     </tr></table>
 </td>
   </tr></table>

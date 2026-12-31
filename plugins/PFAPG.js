@@ -953,7 +953,7 @@ PFAPG.FEATURES = {
     'Note="Can use a full-attack action to throw multiple bombs per rd"',
   'Feral Mutagen':
     'Section=magic ' +
-    'Note="Imbibing a mutagen gives 2 claw attacks that inflict 1d%{(size==\'Small\'?4:6)+(combatNotes.furiousMutagen?2:0)} HP each, 1 bite attack that inflicts 1d%{(size==\'Small\'?6:8)+(combatNotes.furiousMutagen?2:0)} HP, and +2 Intimidate"',
+    'Note="Imbibing a mutagen gives 2 claw attacks that inflict 1d%{(size==\'Small\'?4:6)+(magicNotes.furiousMutagen?2:0)} HP each, 1 bite attack that inflicts 1d%{(size==\'Small\'?6:8)+(magicNotes.furiousMutagen?2:0)} HP, and +2 Intimidate"',
   'Force Bomb':
     'Section=combat ' +
     'Note="Can create bombs that inflict %{(effectiveAlchemistLevel+1)//2}d4 HP force instead of fire; a direct hit knocks prone (save Reflex DC %{10+levels.Alchemist//2+intelligenceModifier} negates)"',
@@ -4900,109 +4900,115 @@ PFAPG.FEATURES = {
   'Terrain Dominance (Water)':'Section=ability Note="+20\' swim Speed"',
 
   // Master Chymist
-  'Advanced Mutagen':'Section=feature Note="%V selections"',
-  'Bomb-Thrower':'Section=combat Note="Increased Bomb effects"',
+  'Advanced Mutagen':
+    'Section=feature ' +
+    'Note="%V selection%{featureNotes.advancedMutagen>1?\'s\':\'\'}"',
+  'Bomb-Thrower':'Section=combat Note="+%V Alchemist level for bomb damage"',
   'Brutality':
     'Section=combat ' +
-    'Note="+%{$\'levels.Master Chymist\'//3*2} damage w/simple weapons and natural attacks while in mutagenic form"',
+    'Note="Inflicts +%{$\'levels.Master Chymist\'<7?2:$\'levels.Master Chymist\'<9?4:6} HP with simple weapons and natural attacks while in mutagenic form"',
+  'Extract Level Bonus':
+    'Section=magic ' +
+    'Note="+%V Alchemist level for extract effects and extracts per day"',
+  'Mutagenic Form':
+    'Section=feature ' +
+    'Note="Has an alternate humanoid form with its own personality and alignment"',
+  'Mutate':
+    'Section=feature ' +
+    'Note="Can willingly assume mutagenic form %{$\'levels.Master Chymist\'<5?2:$\'levels.Master Chymist\'<8?3:$\'levels.Chymist\'<10?4:5} times per day, and consuming a mutagen also causes a transition; suffering a critical hit or a failed Fortitude save forces use of a daily transition in the next rd if any remain (save Will DC 25 negates)"',
+  // Advanced Mutagens
   'Burly':
     'Section=ability,combat,skill ' +
     'Note=' +
       '"+%{$\'levels.Master Chymist\'//2} Strength and Constitution checks while in mutagenic form",' +
       '"+%{$\'levels.Master Chymist\'//2} CMB and CMD while in mutagenic form",' +
-      '"+%{$\'levels.Master Chymist\'//2} Strength-linked skill checks while in mutagenic form"',
-  // Caster Level Bonus as above
+      '"+%{$\'levels.Master Chymist\'//2} Strength-based skill checks while in mutagenic form"',
   'Disguise':
     'Section=save ' +
-    'Note="Successful DC 20 Will allows assuming normal appearance for 1 min while in mutagenic form; extending duration requires additional +1 DC/min saves; must wait 10 min between uses"',
+    'Note="Successful DC 20 Will while in mutagenic form allows assuming normal appearance for 1 min; extending the duration requires additional saves each min with a cumulative +1 DC, and, once the effect ends, 10 min must pass before it can be used again"',
   'Draconic (Black) Mutagen':
     'Section=combat,save ' +
     'Note=' +
-      '"60\' line inflicts 8d8 acid (DC %V Reflex half) 1/transformation",' +
-      '"Resistance 20 to acid"',
+      '"60\' line inflicts 8d8 acid (DC %{10+$\'levels.Master Chymist\'+charismaModifier} Reflex half) once per transformation",' +
+      '"Has resistance 20 to acid"',
   'Draconic (Blue) Mutagen':
     'Section=combat,save ' +
     'Note=' +
-      '"60\' line inflicts 8d8 electricity (DC %V Reflex half) 1/transformation",' +
-      '"Resistance 20 to electricity"',
+      '"60\' line inflicts 8d8 electricity (DC %{10+$\'levels.Master Chymist\'+charismaModifier} Reflex half) once per transformation",' +
+      '"Has resistance 20 to electricity"',
   'Draconic (Brass) Mutagen':
     'Section=combat,save ' +
     'Note=' +
-      '"60\' line inflicts 8d8 fire (DC %V Reflex half) 1/transformation",' +
-      '"Resistance 20 to fire"',
+      '"60\' line inflicts 8d8 fire (DC %{10+$\'levels.Master Chymist\'+charismaModifier} Reflex half) once per transformation",' +
+      '"Has resistance 20 to fire"',
   'Draconic (Bronze) Mutagen':
     'Section=combat,save ' +
     'Note=' +
-      '"60\' line inflicts 8d8 electricity (DC %V Reflex half) 1/transformation",' +
-      '"Resistance 20 to electricity"',
+      '"60\' line inflicts 8d8 electricity (DC %{10+$\'levels.Master Chymist\'+charismaModifier} Reflex half) once per transformation",' +
+      '"Has resistance 20 to electricity"',
   'Draconic (Copper) Mutagen':
     'Section=combat,save ' +
     'Note=' +
-      '"60\' line inflicts 8d8 acid (DC %V Reflex half) 1/transformation",' +
-      '"Resistance 20 to acid"',
+      '"60\' line inflicts 8d8 acid (DC %{10+$\'levels.Master Chymist\'+charismaModifier} Reflex half) once per transformation",' +
+      '"Has resistance 20 to acid"',
   'Draconic (Gold) Mutagen':
     'Section=combat,save ' +
     'Note=' +
-      '"30\' cone inflicts 8d8 fire (DC %V Reflex half) 1/transformation",' +
-      '"Resistance 20 to fire"',
+      '"30\' cone inflicts 8d8 fire (DC %{10+$\'levels.Master Chymist\'+charismaModifier} Reflex half) once per transformation",' +
+      '"Has resistance 20 to fire"',
   'Draconic (Green) Mutagen':
     'Section=combat,save ' +
     'Note=' +
-      '"30\' cone inflicts 8d8 acid (DC %V Reflex half) 1/transformation",' +
-      '"Resistance 20 to acid"',
+      '"30\' cone inflicts 8d8 acid (DC %{10+$\'levels.Master Chymist\'+charismaModifier} Reflex half) once per transformation",' +
+      '"Has resistance 20 to acid"',
   'Draconic (Red) Mutagen':
     'Section=combat,save ' +
     'Note=' +
-      '"30\' cone inflicts 8d8 fire (DC %V Reflex half) 1/transformation",' +
-      '"Resistance 20 to fire"',
+      '"30\' cone inflicts 8d8 fire (DC %{10+$\'levels.Master Chymist\'+charismaModifier} Reflex half) once per transformation",' +
+      '"Has resistance 20 to fire"',
   'Draconic (Silver) Mutagen':
     'Section=combat,save ' +
     'Note=' +
-      '"30\' cone inflicts 8d8 cold (DC %V Reflex half) 1/transformation",' +
-      '"Resistance 20 to cold"',
+      '"30\' cone inflicts 8d8 cold (DC %{10+$\'levels.Master Chymist\'+charismaModifier} Reflex half) once per transformation",' +
+      '"Has resistance 20 to cold"',
   'Draconic (White) Mutagen':
     'Section=combat,save ' +
     'Note=' +
-      '"30\' cone inflicts 8d8 cold (DC %V Reflex half) 1/transformation",' +
-      '"Resistance 20 to cold"',
+      '"30\' cone inflicts 8d8 cold (DC %{10+$\'levels.Master Chymist\'+charismaModifier} Reflex half) once per transformation",' +
+      '"Has resistance 20 to cold"',
   'Dual Mind':
     'Section=save,save ' +
     'Note=' +
       '"+2 Will",' +
-      '"Gains additional save vs. enchantment after 1 rd; success forces form change"',
+      '"Gains an additional save vs. enchantment after 1 rd when at least 1 daily use of Mutate is available; success forces a form change"',
   'Evasion (Master Chymist)':
     'Section=save ' +
-    'Note="Reflex save yields no damage instead of half while in mutagenic form"',
-  'Extended Mutagen':'Section=magic Note="Dbl mutagen duration"',
-  // Feral Mutagen as Alchemist
+    'Note="Successful Reflex saves yield no damage instead of half while in mutagenic form"',
+  'Extended Mutagen':
+    'Section=magic Note="Mutagens have double the normal duration"',
+  // Feral Mutagen as above
   'Furious Mutagen':
-    'Section=combat ' +
-    'Note="Feral Mutagen bite and claw damage increases by 1 die step"',
+    'Section=magic ' +
+    'Note="Feral Mutagen bite and claw damages increase by 1 die step"',
   // Grand Mutagen as Alchemist
   // Greater Mutagen as Alchemist
   'Growth Mutagen':
     'Section=feature Note="Mutagenic form increases size category by 1 step"',
-  'Mutagenic Form':
-    'Section=feature ' +
-    'Note="Has alternate humanoid form w/its own personality and alignment"',
-  'Mutate':
-    'Section=feature ' +
-    'Note="May assume mutagenic form %V/dy or by consuming mutagen; suffering crit or failed Fortitude save forces use (DC 25 Will negates)"',
   'Night Vision (Master Chymist)':
     'Section=feature ' +
-    'Note="Has 60\' b/w vision in darkness and x2 normal distance in poor light while in mutagenic form"',
+    'Note="While in mutagenic form, has 60\' black and white vision in complete darkness and can see double the normal distance in poor light"',
   'Nimble':
     'Section=ability,combat,skill ' +
     'Note=' +
       '"+%{$\'levels.Master Chymist\'//2} Dexterity checks while in mutagenic form",' +
       '"+%{$\'levels.Master Chymist\'//2} Armor Class and CMD while in mutagenic form",' +
-      '"+%{$\'levels.Master Chymist\'//2} Dexterity-linked skill checks while in mutagenic form"',
+      '"+%{$\'levels.Master Chymist\'//2} Dexterity-based skill checks while in mutagenic form"',
   'Restoring Change':
     'Section=combat ' +
-    'Note="Changing to/from mutagenic form restores 1d8+%{level} hit points"',
+    'Note="Changing to or from mutagenic form restores 1d8+%{level} hit points"',
   'Scent (Master Chymist)':
-    'Section=feature ' +
-    'Note="May detect creatures via smell while in mutagenic form"',
+    'Section=skill ' +
+    'Note="Can detect creatures via smell while in mutagenic form"',
 
   // Master Spy
   'Art Of Deception':
@@ -7899,7 +7905,7 @@ PFAPG.CLASSES = {
     'Features=' +
       '"1:Armor Proficiency (Light)",' +
       '"1:Weapon Proficiency (Simple Weapons; Bomb)",' +
-      '1:Alchemy,1:Bomb,"1:Brew Potion",1:Mutagen,' +
+      '"1:Alchemy","1:Bomb","1:Brew Potion","1:Mutagen",' +
       '"1:Throw Anything (Alchemist)",2:Discovery,"2:Poison Resistance",' +
       '"2:Poison Use","3:Swift Alchemy","6:Swift Poisoning",' +
       '"14:Persistent Mutagen","18:Instant Alchemy","20:Grand Discovery" ' +
@@ -7914,7 +7920,7 @@ PFAPG.CLASSES = {
       '"1:Force Bomb:Discovery","8:Frost Bomb:Discovery",' +
       '"16:Grand Mutagen:Discovery","1:Greater Mutagen:Discovery",' +
       '"1:Infuse Mutagen:Discovery","16:Inferno Bomb:Discovery",' +
-      '1:Infusion:Discovery,"12:Madness Bomb:Discovery",' +
+      '"1:Infusion:Discovery","12:Madness Bomb:Discovery",' +
       '"12:Poison Bomb:Discovery","1:Precise Bombs:Discovery",' +
       '"1:Shock Bomb:Discovery","1:Smoke Bomb:Discovery",' +
       '"10:Sticky Bomb:Discovery","1:Sticky Poison:Discovery",' +
@@ -7925,7 +7931,6 @@ PFAPG.CLASSES = {
       '"20:Philosopher\'s Stone:Grand Discovery",' +
       '"20:Poison Touch:Grand Discovery",' +
       '"20:True Mutagen:Grand Discovery" ' +
-    'CasterLevelArcane=levels.Alchemist ' +
     'SpellAbility=Intelligence ' +
     'SpellSlots=' +
       'Alchemist1:1=1;2=2;3=3;5=4;9=5,' +
@@ -7943,10 +7948,11 @@ PFAPG.CLASSES = {
     'Features=' +
       '"1:Armor Proficiency (Light; Medium; Heavy; Shield)",' +
       '"1:Weapon Proficiency (Simple Weapons; Martial Weapons)",' +
-      '1:Challenge,1:Mount,1:Order,1:Tactician,"3:Cavalier\'s Charge",' +
-      '"4:Expert Trainer",5:Banner,"6:Bonus Feat (Cavalier)",' +
-      '"9:Greater Tactician","11:Mighty Charge","12:Demanding Challenge",' +
-      '"14:Greater Banner","17:Master Tactician","20:Supreme Charge",' +
+      '"1:Challenge","1:Mount","1:Order","1:Tactician",' +
+      '"3:Cavalier\'s Charge","4:Expert Trainer",5:Banner,' +
+      '"6:Bonus Feat (Cavalier)","9:Greater Tactician","11:Mighty Charge",' +
+      '"12:Demanding Challenge","14:Greater Banner","17:Master Tactician",' +
+      '"20:Supreme Charge",' +
       '"cavalierFeatures.Order Of The Cockatrice ? 2:Braggart",' +
       '"cavalierFeatures.Order Of The Cockatrice ? 8:Steal Glory",' +
       '"cavalierFeatures.Order Of The Cockatrice ? 15:Moment Of Triumph",' +
@@ -9306,8 +9312,8 @@ PFAPG.PRESTIGE_CLASSES = {
       'Acrobatics,Climb,"Escape Artist",Intimidate,' +
       '"Knowledge (Dungeoneering)","Sense Motive",Stealth,Swim ' +
     'Features=' +
-      '1:Bomb-Thrower,"1:Mutagenic Form",1:Mutate,"2:Advanced Mutagen",' +
-      '"2:Caster Level Bonus",3:Brutality ' +
+      '"1:Bomb-Thrower","1:Mutagenic Form","1:Mutate","2:Advanced Mutagen",' +
+      '"2:Extract Level Bonus","3:Brutality" ' +
     'Selectables=' +
       '"2:Burly:Advanced Mutagen",' +
       '"2:Disguise:Advanced Mutagen",' +
@@ -11899,34 +11905,28 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
 
   } else if(name == 'Master Chymist') {
 
-    rules.defineRule('bloodlineDraconicLevel', classLevel, '+=', null);
-    ['Black', 'Blue', 'Brass', 'Bronze', 'Copper', 'Gold', 'Green', 'Red',
-     'Silver', 'White'].forEach(c => {
-      rules.defineRule('combatNotes.draconic(' + c + ')Mutagen',
-        classLevel, '=', '10 + source',
-        'intelligenceModifier', '+', null
-      );
-    });
-    rules.defineRule('effectiveAlchemistLevel',
-      'combatNotes.bomb-Thrower', '+', 'null', // italics no-op
-      classLevel, '+', null
-    );
+    rules.defineRule
+      ('casterLevels.Alchemist', 'magicNotes.extractLevelBonus', '+', null);
+    rules.defineRule('combatNotes.bomb-Thrower', classLevel, '=', null);
+    rules.defineRule
+      ('effectiveAlchemistLevel', 'combatNotes.bomb-Thrower', '+', null);
     rules.defineRule('featureNotes.advancedMutagen',
       classLevel, '=', 'Math.floor(source / 2)'
     );
-    rules.defineRule('featureNotes.mutate',
-      classLevel, '=', 'source>=10 ? 5 : source>= 8 ? 4 : source>=5 ? 3 : 2'
-    );
-    rules.defineRule('knowsGrowthExtract',
-      'spells.Enlarge Person(Alchemist1 Tran)', '=', '1',
-      'spells.Giant Form I(Alchemist6 Tran)', '=', '1',
-      'spells.Polymorph(Alchemist5 Tran)', '=', '1'
-    );
-    rules.defineRule('magicNotes.casterLevelBonus',
+    rules.defineRule('magicNotes.extractLevelBonus',
       classLevel, '+=', 'source - 1 - Math.floor(source / 4)'
+    );
+    rules.defineRule('magicNotes.feralMutagen',
+      'magicNotes.furiousMutagen', '+', 'null' // italics
+    );
+    rules.defineRule('magicNotes.mutagen',
+      'magicNotes.extendedMutagen', '+', 'null' // italics
     );
     rules.defineRule('selectableFeatureCount.Master Chymist (Advanced Mutagen)',
       'featureNotes.advancedMutagen', '=', null
+    );
+    rules.defineRule('spellSlotLevel.Alchemist',
+      'magicNotes.extractLevelBonus', '+', null
     );
 
   } else if(name == 'Master Spy') {
@@ -12635,7 +12635,7 @@ PFAPG.ruleNotes = function() {
     '<ul>\n' +
     '  <li>\n' +
     '    Quilvyn does not note that save DCs for spells cast via the' +
-    '    Major/Minor Spell Expertise feats are charisma-based.\n' +
+    '    Major and Minor Spell Expertise feats are charisma-based.\n' +
     '  </li><li>\n' +
     '    Quilvyn assumes that the Mental Acuity revelation of a Lore Oracle' +
     '    is taken at the minimum possible level (7).\n' +
