@@ -24,7 +24,7 @@ var attributes = {
   "skills.Knowledge (Geography)":5, "skills.Knowledge (Nature)":5, "skills.Perception":4, 
   "skills.Perform (Wind)":17, "skills.Profession (Tanner)":2, "skills.Ride":2, "skills.Sense Motive":17, 
   "skills.Stealth":3, "skills.Survival":5, "skills.Use Magic Device":1, "strength":10, 
-  "weapons.Heavy Spiked Shield":1, "weapons.Light Mace":1, "wisdom":14
+  "weapons.Heavy Spiked Shield":1, "weapons.Improvised":1, "weapons.Light Mace":1, "wisdom":14
 };
   </script>
 </head>
@@ -72,6 +72,8 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td>Human Ability Adjustment: +2 any</td>
     </tr><tr style="text-align:center">
+      <td>Wild Stride: Self and companion can move normally through natural hazards while in a favored terrain</td>
+    </tr><tr style="text-align:center">
       <td>Woodland Stride: Can move normally through natural undergrowth without damage or impairment</td>
     </tr></table>
 </td>
@@ -92,7 +94,7 @@ var attributes = {
       <td>      <table id="FeatLists" style="width:100%">
       <tr style="text-align:center">
         <td><b>Feats</b>: Extend Spell; Sickening Critical; Skill Focus (Craft (Bows)); Skill Focus (Craft (Weapons)); Skill Focus (Escape Artist); Skill Focus (Heal); Skill Focus (Use Magic Device); Spell Focus (Conjuration); Swap Places</td>
-        <td><b>Nature Warden Features</b>: Animal Speech; Caster Level Bonus; Companion Bond (Nature Warden); Companion Soul; Companion Walk; Favored Terrain; Guarded Lands; Ironpaw; Mystic Harmony; Natural Empathy; Plant Speech; Silverclaw; Survivalist (Nature Warden); Wild Stride; Woodforging</td>
+        <td><b>Nature Warden Features</b>: Animal Speech; Companion Bond (Nature Warden); Companion Soul; Companion Walk; Divine Caster Level Bonus; Favored Terrain; Guarded Lands; Ironpaw; Mystic Harmony; Natural Empathy; Plant Speech; Silverclaw; Survivalist (Nature Warden); Wild Stride; Woodforging</td>
         <td><b>Human Features</b>: Eye For Talent; Heart Of The Streets; Human Ability Adjustment</td>
         <td><b>Ranger Features</b>: Animal Companion; Armor Proficiency (Light; Medium; Shield); Combat Style (Mounted Combat); Combat Style; Endurance; Favored Terrain; Guide; Mounted Shield; Ranger's Focus; Terrain Bond; Track; Weapon Proficiency (Simple Weapons; Martial Weapons); Wild Empathy; Woodland Stride</td>
       </tr></table>
@@ -102,11 +104,7 @@ var attributes = {
       <tr style="text-align:center">
         <td><i>Combat Style: 1 selection</i></td>
       </tr><tr style="text-align:center">
-        <td>Guarded Lands: May gain +2 Favored Terrain and +2 Favored Enemy bonuses in 2 chosen 1 mile sq areas</td>
-      </tr><tr style="text-align:center">
-        <td>Survivalist (Nature Warden): Suffers no penalty for improvised weapon and tool use/Improvised weapons and tools are considered masterwork after 1 min examination</td>
-      </tr><tr style="text-align:center">
-        <td>Wild Stride: Self and an animal companion may move normally through natural hazards while in a favored terrain</td>
+        <td>Guarded Lands: Can study 2 mile-square areas for 24 hr each to gain a +2 Favored Enemy bonus against a chosen creature type and a +2 Favored Terrain bonus when within; allies within sight and hearing in a guarded land gain +2 Initiative</td>
       </tr></table>
 </td>
     </tr></table>
@@ -181,7 +179,9 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>Link: +4 Handle Animal and Wild Empathy with companion, and can command companion as a free action</td>
       </tr><tr style="text-align:center">
-        <td>Natural Empathy: +10 Wild Empathy checks when in a favored terrain/May use Wild Empathy to demoralize/May use Wild Empathy w/magical beasts, vermin, and plant creatures w/out penalty</td>
+        <td>Natural Empathy: +10 Wild Empathy checks when in a favored terrain/Can use Wild Empathy to demoralize animals, vermin, plant creatures, and magical beasts without penalty</td>
+      </tr><tr style="text-align:center">
+        <td>Survivalist (Nature Warden): Suffers no penalty for improvised tool use and can use a 1 min process to give masterwork properties to an improvised tool</td>
       </tr><tr style="text-align:center">
         <td>Terrain Bond: Allies within sight and hearing gain +2 Perception, Stealth, and Survival and leave no trail in a favored terrain</td>
       </tr><tr style="text-align:center">
@@ -213,7 +213,7 @@ var attributes = {
       <td>      <table id="Proficiencies" style="width:100%">
       <tr style="text-align:center">
         <td><b>Armor Proficiency</b>: Light; Medium; Shield</td>
-        <td><b>Weapon Proficiency</b>: Martial Weapons; Simple Weapons</td>
+        <td><b>Weapon Proficiency</b>: Improvised; Martial Weapons; Simple Weapons</td>
       </tr></table>
 </td>
     </tr><tr style="text-align:center">
@@ -221,7 +221,7 @@ var attributes = {
       <tr style="text-align:center">
         <td><b>Armor</b>: Hide</td>
         <td><b>Shield</b>: Heavy Wooden</td>
-        <td><b>Weapons</b>: Heavy Spiked Shield (+14 d6 x2@20); Light Mace (+14 d6 x2@20); Unarmed Strike (+14 d3 x2@20)</td>
+        <td><b>Weapons</b>: Heavy Spiked Shield (+14 d6 x2@20); Improvised (+13 d4 x2@20 R10'); Light Mace (+14 d6 x2@20); Unarmed Strike (+14 d3 x2@20)</td>
       </tr></table>
 </td>
     </tr><tr style="text-align:center">
@@ -233,17 +233,21 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Dexterity Attack Adjustment: -1</i></td>
       </tr><tr style="text-align:center">
+        <td><i>Survivalist (Nature Warden): Suffers no penalty for improvised weapon use</i></td>
+      </tr><tr style="text-align:center">
         <td>Favored Terrain: Has 5 +2 Initiative bonuses distributed among 3 terrain types</td>
       </tr><tr style="text-align:center">
         <td>Heart Of The Streets: +1 Armor Class when adjacent to 2 allies</td>
       </tr><tr style="text-align:center">
         <td>Mounted Shield: +2 mount Armor Class</td>
       </tr><tr style="text-align:center">
-        <td>Mystic Harmony: Adds half favored terrain bonus to Armor Class</td>
+        <td>Mystic Harmony: Adds half of favored terrain bonus to Armor Class when in a favored terrain</td>
       </tr><tr style="text-align:center">
         <td>Ranger's Focus: Can gain +4 attacks and damage vs. a chosen target until it surrenders or is reduced to 0 or negative hit points 3 times per day</td>
       </tr><tr style="text-align:center">
         <td>Sickening Critical: Critical hits can also inflict sickened for 1 min</td>
+      </tr><tr style="text-align:center">
+        <td>Survivalist (Nature Warden): Can use a 1 min process to give masterwork properties to an improvised weapon</td>
       </tr><tr style="text-align:center">
         <td>Swap Places: Can swap places with an adjacent ally who also has this feat; the ally provokes no AOO</td>
       </tr><tr style="text-align:center">
@@ -306,25 +310,25 @@ var attributes = {
   </tr><tr style="text-align:center">
     <td><b>Magic Notes</b>:     <table id="MagicNotes" style="width:100%">
     <tr style="text-align:center">
-      <td><i>Caster Level Bonus: +7 base class level for spells known and spells per day</i></td>
+      <td><i>Divine Caster Level Bonus: +7 divine base class level for spells known and spells per day</i></td>
     </tr><tr style="text-align:center">
       <td><i>Spell Focus (Conjuration): +1 Spell DC (Conjuration)</i></td>
     </tr><tr style="text-align:center">
       <td><i>Wisdom Ranger Spell Slot Bonus: Spell level R1, R2</i></td>
     </tr><tr style="text-align:center">
-      <td>Animal Speech: May use <i>Speak With Animals</i> effects at will in a favored terrain, 1/dy elsewhere</td>
+      <td>Animal Speech: Can use <i>Speak With Animals</i> effects at will in a favored terrain and once per day elsewhere</td>
     </tr><tr style="text-align:center">
-      <td>Companion Soul: May use <i>Scrying</i> and <i>Raise Dead</i> effects on animal companion</td>
+      <td>Companion Soul: Can use <i>Scrying</i> effects on an animal companion once per day and <i>Raise Dead</i> effects on one via an 8 hr ritual</td>
     </tr><tr style="text-align:center">
       <td>Extend Spell: Can cast a spell using a spell slot 1 level higher than normal to double its duration</td>
     </tr><tr style="text-align:center">
-      <td>Ironpaw: May give summoned creatures DR 10/cold iron/Natural weapons are considered cold iron for overcoming DR</td>
+      <td>Ironpaw: Can give summoned creatures DR 10/cold iron and cold iron natural weapons instead of Silverclaw benefits</td>
     </tr><tr style="text-align:center">
-      <td>Plant Speech: May use <i>Speak With Plants</i> effects at will in a favored terrain, 1/dy elsewhere</td>
+      <td>Plant Speech: Can use <i>Speak With Plants</i> effects at will in a favored terrain and once per day elsewhere</td>
     </tr><tr style="text-align:center">
-      <td>Silverclaw: Summoned creatures gain DR 10/silver/Natural weapons are considered silver for overcoming DR</td>
+      <td>Silverclaw: Summoned creatures have DR 10/silver, and their natural weapons are considered silver for overcoming DR</td>
     </tr><tr style="text-align:center">
-      <td>Woodforging: May combine <i>Wood Shape</i> and <i>Ironwood</i> effects 1/dy</td>
+      <td>Woodforging: Can combine <i>Wood Shape</i> and <i>Ironwood</i> effects to create masterwork items once per day</td>
     </tr></table>
 </td>
   </tr></table>
@@ -367,7 +371,9 @@ var attributes = {
   </tr><tr style="text-align:center">
     <td><b>Companion Notes</b>:     <table id="CompanionNotes" style="width:100%">
     <tr style="text-align:center">
-      <td><i>Companion Bond (Nature Warden): Has Empathic Link feature</i></td>
+      <td><i>Companion Bond (Nature Warden): Has the Empathic Link feature</i></td>
+    </tr><tr style="text-align:center">
+      <td><i>Companion Soul: Has increased Devotion effects</i></td>
     </tr><tr style="text-align:center">
       <td>Ability Score Increase: Companion has 3 ability increases to assign</td>
     </tr><tr style="text-align:center">
@@ -377,11 +383,9 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td>Companion Bond (Nature Warden): Companion shares Favored Terrain benefits</td>
     </tr><tr style="text-align:center">
-      <td>Companion Soul: Additional +4 Will vs. enchantment</td>
+      <td>Companion Walk: Can share travel and polymorph spells with an animal companion</td>
     </tr><tr style="text-align:center">
-      <td>Companion Walk: May affect an animal companion w/self travel and polymorph spells</td>
-    </tr><tr style="text-align:center">
-      <td>Devotion: Companion has +4 Will vs. enchantment</td>
+      <td>Devotion: Companion has +8 Will vs. enchantment</td>
     </tr><tr style="text-align:center">
       <td>Empathic Link: Can communicate emotions with companion when within 1 mile</td>
     </tr><tr style="text-align:center">
@@ -389,13 +393,13 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td>Eye For Talent: Animal companion, bonded mount, cohort, or familiar gains +2 on choice of ability</td>
     </tr><tr style="text-align:center">
-      <td>Ironpaw: May give an animal companion DR 10/cold iron/Natural weapons are considered cold iron for overcoming DR</td>
+      <td>Ironpaw: Can use 1 hr processes to switch between a companion's Silverclaw benefits and DR 10/cold iron and cold iron natural weapons</td>
     </tr><tr style="text-align:center">
       <td>Multiattack: Reduces the penalty for additional attacks to -2 or gives a second attack at -5</td>
     </tr><tr style="text-align:center">
       <td>Share Spells: Can cast a personal spell on an adjacent companion</td>
     </tr><tr style="text-align:center">
-      <td>Silverclaw: Animal companion gains DR 10/silver/Natural weapons are considered silver for overcoming DR</td>
+      <td>Silverclaw: Companion has DR 10/silver, and its natural weapons are considered silver for overcoming DR</td>
     </tr></table>
 </td>
   </tr></table>

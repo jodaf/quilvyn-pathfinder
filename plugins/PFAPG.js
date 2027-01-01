@@ -5065,63 +5065,65 @@ PFAPG.FEATURES = {
   // Nature Warden
   'Animal Speech':
     'Section=magic ' +
-    'Note=' +
-      '"May use <i>Speak With Animals</i> effects at will in a favored terrain, 1/dy elsewhere" ' +
+    'Note="Can use <i>Speak With Animals</i> effects at will in a favored terrain and once per day elsewhere" ' +
     'Spells="Speak With Animals" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel="levels.Nature Warden"',
-  // Caster Level Bonus as above
+  // Divine Caster Level Bonus as above
   'Companion Bond (Nature Warden)':
     'Section=companion,companion ' +
     'Note=' +
-      '"Has Empathic Link feature",' +
+      '"Has the Empathic Link feature",' +
       '"Companion shares Favored Terrain benefits"',
   'Companion Soul':
     'Section=companion,magic ' +
     'Note=' +
-      '"Additional +4 Will vs. enchantment",' +
-      '"May use <i>Scrying</i> and <i>Raise Dead</i> effects on animal companion" ' +
+      '"Has increased Devotion effects",' +
+      '"Can use <i>Scrying</i> effects on an animal companion once per day and <i>Raise Dead</i> effects on one via an 8 hr ritual" ' +
     'Spells="Scrying","Raise Dead" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel="levels.Nature Warden"',
   'Companion Walk':
     'Section=companion ' +
-    'Note="May affect an animal companion w/self travel and polymorph spells"',
+    'Note="Can share travel and polymorph spells with an animal companion"',
   'Favored Terrain':Pathfinder.FEATURES['Favored Terrain'],
   'Guarded Lands':
     'Section=feature ' +
-    'Note="May gain +2 Favored Terrain and +2 Favored Enemy bonuses in %{wisdomModifier>?1} chosen 1 mile sq areas"',
+    'Note="Can study %{wisdomModifier>1?wisdomModifier:\'a\'} mile-square area%{wisdomModifier>1?\'s\':\'\'} for 24 hr %{wisdomModifier>1?\'each\':\'\'} to gain a +2 Favored Enemy bonus against a chosen creature type and a +2 Favored Terrain bonus when within; allies within sight and hearing in a guarded land gain +2 Initiative"',
   'Ironpaw':
     'Section=companion,magic ' +
     'Note=' +
-      '"May give an animal companion DR %{$\'levels.Nature Warden\'}/cold iron/Natural weapons are considered cold iron for overcoming DR",' +
-      '"May give summoned creatures DR %{$\'levels.Nature Warden\'}/cold iron/Natural weapons are considered cold iron for overcoming DR"',
+      '"Can use 1 hr processes to switch between a companion\'s Silverclaw benefits and DR %{$\'levels.Nature Warden\'}/cold iron and cold iron natural weapons",' +
+      '"Can give summoned creatures DR %{$\'levels.Nature Warden\'}/cold iron and cold iron natural weapons instead of Silverclaw benefits"',
   'Mystic Harmony':
-    'Section=combat Note="Adds half favored terrain bonus to Armor Class"',
+    'Section=combat ' +
+    'Note="Adds half of favored terrain bonus to Armor Class when in a favored terrain"',
   'Natural Empathy':
     'Section=skill ' +
-    'Note="+%V Wild Empathy checks when in a favored terrain/May use Wild Empathy to demoralize%1"',
+    'Note="+%V Wild Empathy checks when in a favored terrain/Can use Wild Empathy to demoralize animals%{$\'levels.Nature Warden\'>6?\', vermin,\':\'\'}%{$\'levels.Nature Warden\'>9?\' plant creatures,\':\'\'} and magical beasts%{$\'levels.Nature Warden\'>3?\' without penalty\':\'\'}"',
   'Plant Speech':
     'Section=magic ' +
-    'Note=' +
-      '"May use <i>Speak With Plants</i> effects at will in a favored terrain, 1/dy elsewhere" ' +
+    'Note="Can use <i>Speak With Plants</i> effects at will in a favored terrain and once per day elsewhere" ' +
     'Spells="Speak With Plants" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel="levels.Nature Warden"',
   'Silverclaw':
     'Section=companion,magic ' +
     'Note=' +
-      '"Animal companion gains DR %{$\'levels.Nature Warden\'}/silver/Natural weapons are considered silver for overcoming DR",' +
-      '"Summoned creatures gain DR %{$\'levels.Nature Warden\'}/silver/Natural weapons are considered silver for overcoming DR"',
+      '"Companion has DR %{$\'levels.Nature Warden\'}/silver, and its natural weapons are considered silver for overcoming DR",' +
+      '"Summoned creatures have DR %{$\'levels.Nature Warden\'}/silver, and their natural weapons are considered silver for overcoming DR"',
   'Survivalist (Nature Warden)':
-    'Section=feature ' +
-    'Note="Suffers no penalty for improvised weapon and tool use%1"',
+    'Section=combat,combat,skill ' +
+    'Note=' +
+      '"Suffers no penalty for improvised weapon use",' +
+      '"Can use a 1 min process to give masterwork properties to an improvised weapon",' +
+      '"Suffers no penalty for improvised tool use%{$\'levels.Nature Warden\'>9?\' and can use a 1 min process to give masterwork properties to an improvised tool\':\'\'}"',
   'Wild Stride':
-    'Section=feature ' +
-    'Note="Self and an animal companion may move normally through natural hazards while in a favored terrain"',
+    'Section=ability ' +
+    'Note="Self and companion can move normally through natural hazards while in a favored terrain"',
   'Woodforging':
     'Section=magic ' +
-    'Note="May combine <i>Wood Shape</i> and <i>Ironwood</i> effects 1/dy" ' +
+    'Note="Can combine <i>Wood Shape</i> and <i>Ironwood</i> effects to create masterwork items once per day" ' +
     'Spells="Wood Shape","Ironwood" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel="levels.Nature Warden"',
@@ -9377,7 +9379,7 @@ PFAPG.PRESTIGE_CLASSES = {
       '"Knowledge (Nature)",Perception,Ride,"Sense Motive",Survival,Swim ' +
     'Features=' +
       '"1:Companion Bond (Nature Warden)","1:Natural Empathy",' +
-      '"2:Mystic Harmony","2:Wild Stride","2:Caster Level Bonus",' +
+      '"2:Mystic Harmony","2:Wild Stride","2:Divine Caster Level Bonus",' +
       '"3:Animal Speech",4:Silverclaw,"5:Favored Terrain",' +
       '"5:Survivalist (Nature Warden)",6:Woodforging,"7:Companion Walk",' +
       '"7:Plant Speech",8:Ironpaw,' +
@@ -11966,25 +11968,22 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
     rules.defineRule('combatNotes.favoredTerrain',
       classLevel, '+=', 'Math.floor(source / 5)'
     );
+    rules.defineRule('combatNotes.survivalist(NatureWarden)-1',
+      classLevel, '?', 'source >= 10'
+    );
     rules.defineRule('companionMasterLevel', classLevel, '+', null);
     rules.defineRule('companionNotes.companionBond(NatureWarden)-1',
       classLevel, '?', 'source>=5'
     );
-    rules.defineRule('featureNotes.survivalist(NatureWarden).1',
-      classLevel, '=', 'source>=10 ? "/Improvised weapons and tools are considered masterwork after 1 min examination" : ""'
-    );
-    rules.defineRule('features.Empathic Link',
-      'companionNotes.companionBond(NatureWarden)', '=', '1'
-    );
-    rules.defineRule('magicNotes.casterLevelBonus',
+    rules.defineRule('magicNotes.divineCasterLevelBonus',
       classLevel, '+=', 'source - Math.floor((source + 3) / 4)'
     );
     rules.defineRule('skillNotes.favoredTerrain',
       classLevel, '+=', 'Math.floor(source / 5)'
     );
     rules.defineRule('skillNotes.naturalEmpathy', classLevel, '=', null);
-    rules.defineRule('skillNotes.naturalEmpathy.1',
-      classLevel, '=', 'source>=4 ? "/May use Wild Empathy w/magical beasts" + (source>=10 ? ", vermin, and plant creatures" : source>=7 ? " and vermin" : "") + " w/out penalty" : ""'
+    rules.defineRule('weaponProficiency.Improvised',
+      'combatNotes.survivalist(NatureWarden)', '=', '1'
     );
 
   } else if(name == 'Rage Prophet') {

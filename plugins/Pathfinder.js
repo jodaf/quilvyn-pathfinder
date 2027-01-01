@@ -1388,7 +1388,10 @@ Pathfinder.FEATURES = {
   'Bonus Tricks':SRD35.FEATURES['Bonus Tricks'],
   'Evasion (Companion)':SRD35.FEATURES['Evasion (Companion)'],
   'Improved Evasion (Companion)':SRD35.FEATURES['Improved Evasion (Companion)'],
-  'Devotion':SRD35.FEATURES.Devotion,
+  'Devotion':
+    SRD35.FEATURES.Devotion
+    // Support PFAPG Companion Soul feature
+    .replace('+4', '+%{4+(companionNotes.companionSoul?4:0)}'),
   'Link':SRD35.FEATURES.Link,
   'Multiattack':SRD35.FEATURES.Multiattack,
   'Share Spells':
