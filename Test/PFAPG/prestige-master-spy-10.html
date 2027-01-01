@@ -167,13 +167,13 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td>Heraldic Expertise: Can reroll Diplomacy, Knowledge (History), Knowledge (Local), or Knowledge (Nobility) 2 times per day</td>
       </tr><tr style="text-align:center">
-        <td>Master Of Disguise (Master Spy): May create a disguise in half time; reduces Disguise penalties by 1</td>
+        <td>Master Of Disguise (Master Spy): Can create a disguise in half the normal time and reduces the penalties for diguising as a different gender, race, age, or size by 1</td>
       </tr><tr style="text-align:center">
         <td>Mockery: Can use Bardic Performance to inflict -2 on the target's Charisma and Charisma-based skill checks</td>
       </tr><tr style="text-align:center">
-        <td>Quick Change (Master Spy): May suffer -5 penalty on Disguise to assume disguise in 2d4 rd</td>
+        <td>Quick Change (Master Spy): Can assume a disguise in 2d4 rd, taking a -5 penalty on the Disguise check</td>
       </tr><tr style="text-align:center">
-        <td>Superficial Knowledge: May make +5 untrained Knowledge and Profession checks related to cover identity</td>
+        <td>Superficial Knowledge: Can make +5 untrained Knowledge and Profession checks related to assumed identity</td>
       </tr><tr style="text-align:center">
         <td>Versatile Skill (Comedy): Can use Perform (Comedy) in place of Bluff and Intimidate</td>
       </tr><tr style="text-align:center">
@@ -255,21 +255,17 @@ var attributes = {
       </tr><tr style="text-align:center">
         <td><i>Wisdom Will Adjustment: +2</i></td>
       </tr><tr style="text-align:center">
-        <td>Concealed Thoughts: May control effect of spells that detect surface thoughts when cast on self</td>
+        <td>Concealed Thoughts: Can control the surface thoughts revealed by mind-reading directed at self</td>
       </tr><tr style="text-align:center">
-        <td>Elude Detection: May gain SR 25 vs. divination at will; must wait 1d4 rd between uses</td>
+        <td>Fool Casting: Successful save vs. a control spell gives partial effects, dismissible at will, that make the spell appear successful</td>
       </tr><tr style="text-align:center">
-        <td>Fool Casting: Successful save vs. control spell allows partial effects, dismissible at will</td>
-      </tr><tr style="text-align:center">
-        <td>Glib Lie: Truth-detecting magic requires DC 25 caster level check to be effective</td>
+        <td>Glib Lie: Truth-detecting magic requires a successful DC 25 caster level check to be effective</td>
       </tr><tr style="text-align:center">
         <td>Heart Of The Streets: +1 Reflex when adjacent to 2 allies</td>
       </tr><tr style="text-align:center">
-        <td>Hidden Mind: May gain immunity to divination and +8 vs. mental effects at will; must wait 1d4 rd between uses</td>
+        <td>Mask Alignment: Can cause alignment detection spells directed at self to report a chosen alignment or no alignment</td>
       </tr><tr style="text-align:center">
-        <td>Mask Alignment: May cause alignment detection spells directed at self to report choice of alignment</td>
-      </tr><tr style="text-align:center">
-        <td>Shift Alignment: May modify alignment to change alignment-specific effects of magic directed at self</td>
+        <td>Shift Alignment: Can have alignment-specific magic effects affect self as a chosen alignment</td>
       </tr><tr style="text-align:center">
         <td>Slippery Mind: Can attempt a second save vs. enchantment in the following rd</td>
       </tr><tr style="text-align:center">
@@ -289,13 +285,21 @@ var attributes = {
       <tr style="text-align:center">
         <td><b>Spells Known/Prepared</b>: B0: 6; B1: 4; B2: 3</td>
         <td><b>Spell Slots</b>: B0: 6; B1: 5; B2: 3</td>
-        <td><b>Spell DC</b>: B: 12; Nonmagical Aura: 12</td>
+        <td><b>Spell DC</b>: B: 12; Elude Detection: 12; Hidden Mind: 12; Nonmagical Aura: 12</td>
       </tr></table>
 </td>
     </tr></table>
 </td>
   </tr><tr style="text-align:center">
-    <td><b>Spells</b>:<br/>Magic Aura (Nonmagical Aura1 Illu): Alters the magical aura of an object weighing up to 75 lb for 15 days; <i>Identify</i> and a successful Will save reveals the true aura</td>
+    <td><b>Spells</b>:<br/>    <table id="Spells" style="width:100%">
+    <tr style="text-align:left">
+      <td>Magic Aura (Nonmagical Aura1 Illu): Alters the magical aura of an object weighing up to 75 lb for 15 days; <i>Identify</i> and a successful Will save reveals the true aura</td>
+    </tr><tr style="text-align:left">
+      <td>Mind Blank (Hidden Mind8 Abju): R60' Gives the target immunity to divination and scrying and +8 vs. mental effects (<b>save Will</b> DC 20 negates) for 24 hr</td>
+    </tr><tr style="text-align:left">
+      <td>Nondetection (Elude Detection3 Abju): Gives touched SR 26 vs. divination (<b>save Will</b> DC 15 negates), or self or a possession SR 30, for 15 hr</td>
+    </tr></table>
+</td>
   </tr><tr style="text-align:center">
     <td><b>Magic Notes</b>:     <table id="MagicNotes" style="width:100%">
     <tr style="text-align:center">
@@ -305,9 +309,13 @@ var attributes = {
     </tr><tr style="text-align:center">
       <td><i>Spell Focus (Illusion): +1 Spell DC (Illusion)</i></td>
     </tr><tr style="text-align:center">
-      <td>Assumption: May copy aura of touched helpless creature, redirecting detection spells to self</td>
+      <td>Assumption: Can use a full-rd action to copy the aura of a touched helpless creature, redirecting detection spells to self</td>
     </tr><tr style="text-align:center">
-      <td>Nonmagical Aura: May use <i>Magic Aura</i> effects to mask aura 2/dy</td>
+      <td>Elude Detection: Can use <i>Nondetection</i> effects on self at will</td>
+    </tr><tr style="text-align:center">
+      <td>Hidden Mind: Can use <i>Mind Blank</i> effects on self at will</td>
+    </tr><tr style="text-align:center">
+      <td>Nonmagical Aura: Can use <i>Magic Aura</i> effects to mask auras 2 times per day</td>
     </tr><tr style="text-align:center">
       <td>Still Spell: Can cast a spell using a spell slot 1 level higher than normal to cast it without somatic components</td>
     </tr></table>

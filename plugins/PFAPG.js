@@ -5015,45 +5015,52 @@ PFAPG.FEATURES = {
     'Section=skill Note="+%V Bluff/+%V Disguise/+%V Sense Motive"',
   'Assumption':
     'Section=magic ' +
-    'Note="May copy aura of touched helpless creature, redirecting detection spells to self"',
+    'Note="Can use a full-rd action to copy the aura of a touched helpless creature, redirecting detection spells to self"',
   'Concealed Thoughts':
     'Section=save ' +
-    'Note="May control effect of spells that detect surface thoughts when cast on self"',
-  // Death Attack from Pathfinder
+    'Note="Can control the surface thoughts revealed by mind-reading directed at self"',
+  'Death Attack':Pathfinder.FEATURES['Death Attack'],
   'Elude Detection':
-    'Section=save ' +
-    'Note="May gain SR %{$\'levels.Master Spy\'+15} vs. divination at will; must wait 1d4 rd between uses"',
+    'Section=magic ' +
+    'Note="Can use <i>Nondetection</i> effects on self at will" ' +
+    'Spells=Nondetection ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel="level"',
   'Fool Casting':
     'Section=save ' +
-    'Note="Successful save vs. control spell allows partial effects, dismissible at will"',
+    'Note="Successful save vs. a control spell gives partial effects, dismissible at will, that make the spell appear successful"',
   'Glib Lie':
     'Section=save ' +
-    'Note="Truth-detecting magic requires DC %{$\'levels.Master Spy\'+15} caster level check to be effective"',
+    'Note="Truth-detecting magic requires a successful DC %{$\'levels.Master Spy\'+15} caster level check to be effective"',
   'Hidden Mind':
-    'Section=save ' +
-    'Note="May gain immunity to divination and +8 vs. mental effects at will; must wait 1d4 rd between uses"',
+    'Section=magic ' +
+    'Note="Can use <i>Mind Blank</i> effects on self at will" ' +
+    'Spells="Mind Blank" ' +
+    'SpellAbility=Charisma ' +
+    'SpellLevel=level',
   'Mask Alignment':
     'Section=save ' +
-    'Note="May cause alignment detection spells directed at self to report choice of alignment"',
+    'Note="Can cause alignment detection spells directed at self to report a chosen alignment or no alignment"',
   'Master Of Disguise (Master Spy)':
     'Section=skill ' +
-    'Note="May create a disguise in half time; reduces Disguise penalties by 1"',
+    'Note="Can create a disguise in half the normal time and reduces the penalties for diguising as a different gender, race, age, or size by 1"',
   'Nonmagical Aura':
     'Section=magic ' +
-    'Note="May use <i>Magic Aura</i> effects to mask aura 2/dy" ' +
+    'Note="Can use <i>Magic Aura</i> effects to mask auras 2 times per day" ' +
     'Spells="Magic Aura" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel=level',
   'Quick Change (Master Spy)':
     'Section=skill ' +
-    'Note="May suffer %{$\'levels.Master Spy\'<8 ? -10 : -5} penalty on Disguise to assume disguise in 2d4 rd"',
+    'Note="Can assume a disguise in 2d4 rd, taking a %{$\'levels.Master Spy\'<8?-10:-5} penalty on the Disguise check"',
   'Shift Alignment':
     'Section=save ' +
-    'Note="May modify alignment to change alignment-specific effects of magic directed at self"',
+    'Note="Can have alignment-specific magic effects affect self as a chosen alignment"',
   'Slippery Mind':Pathfinder.FEATURES['Slippery Mind'],
+  // Sneak Attack as above
   'Superficial Knowledge':
     'Section=skill ' +
-    'Note="May make +%{$\'levels.Master Spy\'//2} untrained Knowledge and Profession checks related to cover identity"',
+    'Note="Can make +%{$\'levels.Master Spy\'//2} untrained Knowledge and Profession checks related to assumed identity"',
 
   // Nature Warden
   'Animal Speech':
@@ -11931,8 +11938,6 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
 
   } else if(name == 'Master Spy') {
 
-    rules.defineRule('combatNotes.deathAttack', classLevel, '+=', null);
-    rules.defineRule('combatNotes.deathAttack.1', classLevel, '+=', null);
     rules.defineRule('skillNotes.artOfDeception', classLevel, '=', null);
     rules.defineRule
       ('sneakAttack', classLevel, '+=', 'Math.floor((source + 2) / 3)');
