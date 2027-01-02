@@ -5164,47 +5164,51 @@ PFAPG.FEATURES = {
 
   // Stalwart Defender
   'Armor Class Bonus (Stalwart Defender)':
-    'Section=combat Note="+%V Armor Class"',
-  'Bulwark':
-    'Section=skill ' +
-    'Note="+%V foe DC for Bluff and movement Acrobatics during stance"',
-  'Clear Mind':Pathfinder.FEATURES['Clear Mind'],
+    'Section=combat Note="+%V dodge bonus to Armor Class"',
   'Damage Reduction':Pathfinder.FEATURES['Damage Reduction'],
   'Defensive Powers':'Section=feature Note="%V selections"',
   'Defensive Stance':
     'Section=combat ' +
-    'Note="Voluntary immobility gives +2 Armor Class, +4 Strength, +4 Constitution, and +2 Will for %{($\'levels.Stalwart Defender\' - 1) * 2 + constitutionModifier + 4} rd/8 hr rest; fatigued afterward for 2 rd per rd in stance"',
+    'Note="Can use a free action to become immobile and gain a +2 dodge bonus to Armor Class, +4 Strength, +4 Constitution, and +2 Will for %{$\'levels.Stalwart Defender\'*2+constitutionModifier+2} rd per 8 hr rest, suffering fatigued afterward for 2 rd per rd immobile; cannot enter Defensive Stance while raging or when fatigued or exhausted"',
+  'Improved Uncanny Dodge':Pathfinder.FEATURES['Improved Uncanny Dodge'],
+  'Last Word':
+    'Section=combat ' +
+    'Note="Can make an extra attack, inflicting double damage, when a hit to self results in negative hit points or unconsciousness once per day during Defensive Stance"',
+  'Mobile Defense':
+    'Section=combat Note="Can take a 5\' step each rd during Defensive Stance"',
+  'Uncanny Dodge':Pathfinder.FEATURES['Uncanny Dodge'],
+  // Defensive Powers
+  'Bulwark':
+    'Section=skill ' +
+    'Note="+%{-(skillNotes.armorSkillCheckPenalty||0)} foe DC for Bluff and Acrobatics to avoid movement AOO during Defensive Stance"',
+  'Clear Mind':Pathfinder.FEATURES['Clear Mind'],
   'Fearless Defense':
-    'Section=save Note="Immune to shaken and frightened during stance"',
+    'Section=save ' +
+    'Note="Immune to shaken and frightened during Defensive Stance"',
   'Halting Blow':
-    'Section=combat Note="Successful movement AOO halts foe during stance"',
+    'Section=combat ' +
+    'Note="Successful movement AOO halts foe during Defensive Stance"',
   'Immobile':
     'Section=combat ' +
-    'Note="+%{$\'levels.Stalwart Defender\'} CMD vs. bull rush, overrun, pull, push, and movement grapple during stance"',
-  'Improved Uncanny Dodge':Pathfinder.FEATURES['Improved Uncanny Dodge'],
+    'Note="+%{$\'levels.Stalwart Defender\'} CMD vs. Bull Rush, Overrun, pulling, pushing, and Grapple movement during Defensive Stance"',
   'Increased Damage Reduction':
     Pathfinder.FEATURES['Increased Damage Reduction'],
   'Intercept':
     'Section=combat ' +
-    'Note="May suffer damage from an attack directed at an adjacent ally during stance 1/rd"',
+    'Note="Can use an immediate action to suffer the damage from an attack directed at an adjacent ally once per rd during Defensive Stance"',
   'Internal Fortitude':Pathfinder.FEATURES['Internal Fortitude'],
-  'Last Word':
-    'Section=combat ' +
-    'Note="May make an extra attack w/dbl damage when a hit to self results in negative hit points or unconsciousness 1/dy"',
   'Mighty Resilience':
     'Section=combat ' +
-    'Note="May negate extra damage and effects from crit or sneak attack 1/stance"',
-  'Mobile Defense':'Section=combat Note="May take a 5\' step during stance"',
+    'Note="Can negate the extra damage and effects from a critical hit or Sneak Attack once per Defensive Stance"',
   'Renewed Defense':
     'Section=combat ' +
-    'Note="May regain %{$\'levels.Stalwart Defender\'//2}d8+%{constitutionModifier} hit points during stance 1/dy"',
+    'Note="Can use a standard action to regain %{$\'levels.Stalwart Defender\'//2}d8+%{constitutionModifier} hit points once per day during Defensive Stance"',
   'Roused Defense':
     'Section=combat ' +
-    'Note="May use stance while fatigued; immune to fatigued during stance, exhausted afterward for 10 min per rd in stance"',
+    'Note="Can enter a Defensive Stance while fatigued, gaining immunity to fatigued while in it; suffers exhausted afterward for 10 min per rd immobile"',
   'Smash (Stalwart Defender)':
     'Section=combat ' +
-    'Note="May make an extra shield bash or slam attack for 1d%{features.Small ? 3 : 4}+%{strengthModifier//2} HP 1/rd during stance"',
-  'Uncanny Dodge':Pathfinder.FEATURES['Uncanny Dodge'],
+    'Note="Can make an extra shield bash or slam attack that inflicts 1d%{size==\'Small\'?3:4}+%{strengthModifier//2} HP once per rd during Defensive Stance; this attack is made at +%{baseAttack-5} if part of a full attack action and gives a +2 bonus on attempts to break a grapple"',
   'Unexpected Strike':Pathfinder.FEATURES['Unexpected Strike'],
 
   // Feats
@@ -12019,17 +12023,15 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
       'featureNotes.defensivePowers', '=', null
     );
     rules.defineRule
-      ('skillNotes.bulwark', 'skillNotes.armorSkillCheckPenalty', '=', null);
-    rules.defineRule
       ('uncannyDodgeSources', classLevel, '+=', 'source>=3 ? 1 : null');
-    // Extend notes for rage features reused for defensive stance
+    // Extend notes for rage features reused for Defensive Stance
     ['Clear Mind', 'Increased Damage Reduction', 'Internal Fortitude',
      'Unexpected Strike'].forEach(f => {
       let section =
         QuilvynUtils.getAttrValue(Pathfinder.FEATURES[f], 'Section');
       let note = section + 'Notes.' + f.charAt(0).toLowerCase() + f.substring(1).replaceAll(' ', '');
       if(note in rules.getChoices('notes'))
-        rules.getChoices('notes')[note] += ' or stance';
+        rules.getChoices('notes')[note] += ' or Defensive Stance';
       else
         console.log('Cannot find note ' + note);
     });
