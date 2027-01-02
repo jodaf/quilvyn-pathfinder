@@ -5129,34 +5129,38 @@ PFAPG.FEATURES = {
     'SpellLevel="levels.Nature Warden"',
 
   // Rage Prophet
-  // Caster Level Bonus as above
+  // Divine Caster Level Bonus as above
   'Enduring Rage':
-    'Section=magic ' +
-    'Note="May spend a spell slot to extend rage 1 rd/spell level"',
+    'Section=combat ' +
+    'Note="Can expend a spell slot to extend rage for 1 rd per spell level"',
   'Greater Rage':Pathfinder.FEATURES['Greater Rage'],
   'Indomitable Caster':
     'Section=magic Note="+%{constitutionModifier} concentration checks"',
   'Rage Prophet Mystery':'Section=magic Note="Has access to additional spells"',
   'Ragecaster':
-    'Section=magic Note="+%{levels.Barbarian} caster level during Moment Of Clarity%{$\'levels.Rage Prophet\'>=7 ? \'/+\' + constitutionModifier + \' spell DC during rage\' : \'\'}"',
+    'Section=magic ' +
+    'Note="+%{levels.Barbarian} caster level during Moment Of Clarity%{$\'levels.Rage Prophet\'>6?\' and adds \'+(constitutionModifier+(combatNotes.mightyRage?4:combatNotes.greaterRage?3:2))+\' to spell DC during rage\':\'\'}"',
   'Raging Healer':
-    'Section=magic Note="May cast self <i>Cure</i> spells while raging"',
+    'Section=magic Note="Can cast <i>Cure</i> spells on self during rage"',
   'Raging Spellstrength':
-    'Section=magic Note="May cast self personal spells while raging"',
+    'Section=magic Note="Can cast personal spells during rage"',
   'Savage Seer':'Section=combat Note="+%V Rage Power Level/+%V Mystery Level"',
   'Spirit Guardian':
-    'Section=magic ' +
-    'Note="Increases Spirit Guide <i>Guidance</i> bonus to +%{$\'levels.Rage Prophet\'//2} vs. fey, outsider, undead, or incorporeal/May use 1 rd of rage for a swift action that allows armor and weapons to inflict full damage on incorporeal creatures for 1 rd"',
+    'Section=combat,magic ' +
+    'Note=' +
+      '"Can use %{combatNotes.spiritWarrior?\'an immediate\':\'a swift\'} action and expend 1 rd of rage to give armor and weapons the <i>ghost touch</i> property for 1 rd",' +
+      '"Spirit Guide <i>Guidance</i> bonus increases to +%{$\'levels.Rage Prophet\'//(magicNotes.spiritWarrior?1:2)} vs. feys, outsiders, undead, or incorporeal creatures"',
   'Spirit Guide':
     'Section=magic ' +
-    'Note=' +
-      '"May use effects of <i>Dancing Lights</i>, <i>Ghost Sound</i>, and <i>Mage Hand</i> 1/dy and <i>Guidance</i> 1/rage" ' +
+    'Note="Can use <i>Dancing Lights</i>, <i>Ghost Sound</i>, and <i>Mage Hand</i> effects once per day and <i>Guidance</i> effects once per rage" ' +
     'Spells="Guidance","Dancing Lights","Ghost Sound","Mage Hand" ' +
     'SpellAbility=Charisma ' +
     'SpellLevel="levels.Rage Prophet"',
   'Spirit Warrior':
-    'Section=magic ' +
-    'Note="Increases Spirit Guide <i>Guidance</i> bonus to +%{$\'levels.Rage Prophet\'} vs. fey, outsider, undead, or incorporeal/May use 1 rd of rage for an immediate action that allows armor and weapons to inflict full damage on incorporeal creatures for 1 rd"',
+    'Section=combat,magic ' +
+    'Note=' +
+      '"Has increased Spirit Guardian effects",' +
+      '"Has increased Spirit Guardian effects"',
 
   // Stalwart Defender
   'Armor Class Bonus (Stalwart Defender)':
@@ -9396,9 +9400,10 @@ PFAPG.PRESTIGE_CLASSES = {
       '"Sense Motive",Spellcraft,Swim ' +
     'Features=' +
       '"1:Savage Seer","1:Spirit Guide","2:Rage Prophet Mystery",' +
-      '"2:Raging Healer","2:Caster Level Bonus","3:Indomitable Caster",' +
-      '4:Ragecaster,"5:Spirit Guardian","6:Enduring Rage",' +
-      '"8:Raging Spellstrength","9:Spirit Warrior","10:Greater Rage"',
+      '"2:Raging Healer","2:Divine Caster Level Bonus",' +
+      '"3:Indomitable Caster","4:Ragecaster","5:Spirit Guardian",' +
+      '"6:Enduring Rage","8:Raging Spellstrength","9:Spirit Warrior",' +
+      '"10:Greater Rage"',
   'Stalwart Defender':
     'Require=' +
       '"baseAttack >= 7",' +
@@ -11989,7 +11994,7 @@ PFAPG.classRulesExtra = function(rules, name, attrs) {
   } else if(name == 'Rage Prophet') {
 
     rules.defineRule('combatNotes.savageSeer', classLevel, '=', null);
-    rules.defineRule('magicNotes.casterLevelBonus',
+    rules.defineRule('magicNotes.divineCasterLevelBonus',
       classLevel, '+=', 'source - 1 - (source>=8 ? 2 : source>=5 ? 1 : 0)'
     );
 
